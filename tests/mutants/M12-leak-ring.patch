@@ -1,0 +1,10 @@
+Go module quen giai phong ring
+
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -277,5 +277,4 @@
+ 	device_destroy(sbpipe_class, sbpipe_base + i);
+ 	cdev_del(&sbpipes[i].cdev);
+-	kvfree(sbpipes[i].ring);
+ 	mutex_destroy(&sbpipes[i].lock);
+ }

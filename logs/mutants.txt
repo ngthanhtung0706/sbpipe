@@ -1,0 +1,12 @@
+M01-nolock                 BAT DUOC                     C2 C3 C4 K1 W4 
+M02-sleep-holding-mutex    BAT DUOC                     C1 C2 C3 C4 N2 R2 R3 S1 W4 
+M03-copy-under-spinlock    BAT DUOC                     C1 C2 C3 C4 K1 N1 N2 N3 P1 P2 R1 R2 R3 S1 W1 W2 W3 W4 
+M04-no-recheck             BAT DUOC                     C2 C3 C4 
+M05-small-write-split      BAT DUOC                     R1 W3 W4 
+M06-efault-consumes        BAT DUOC                     N3 
+M07-no-eof-wakeup          BAT DUOC                     P2 R3 
+M08-no-writer-wakeup       BAT DUOC                     C1 C2 C3 C4 N2 P2 W2 W3 W4 
+M09-eintr                  BAT DUOC                     N2 
+M10-poll-no-register       BAT DUOC                     P2 
+M11-no-owner               BAT DUOC (may ao chet/treo)  L1 
+M12-leak-ring              BAT DUOC                     L3 

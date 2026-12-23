@@ -1,0 +1,14 @@
+EFAULT van tieu thu du lieu
+
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -181,6 +181,8 @@
+ 	n = min_t(size_t, len, sb_used(sb));
+ 	ret = sb_peek(sb, ubuf, n);
+-	if (ret)
++	if (ret) {
++		WRITE_ONCE(sb->rpos, sb->rpos + n);
+ 		goto out;
++	}
+ 
+ 	WRITE_ONCE(sb->rpos, sb->rpos + n);

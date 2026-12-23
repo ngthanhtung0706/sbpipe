@@ -1,0 +1,27 @@
+copy_to_user khi dang giu spinlock
+
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -43,4 +43,5 @@
+ 
+ static struct sbpipe sbpipes[SBPIPE_NDEV];
++static DEFINE_SPINLOCK(bad_spin);
+ static struct class *sbpipe_class;
+ static dev_t sbpipe_base;
+@@ -74,11 +75,14 @@
+ {
+ 	u32 off, first;
++	int ret = 0;
+ 
+ 	div_u64_rem(sb->rpos, capacity, &off);
+ 	first = min(n, capacity - off);
++	spin_lock(&bad_spin);
+ 	if (copy_to_user(ubuf, sb->ring + off, first) ||
+ 	    copy_to_user(ubuf + first, sb->ring, n - first))
+-		return -EFAULT;
+-	return 0;
++		ret = -EFAULT;
++	spin_unlock(&bad_spin);
++	return ret;
+ }
+ 

@@ -1,0 +1,446 @@
+# capacity=4096 seed=0x5b91e0
+ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (1468 ms)
+#   15/60 s
+#   30/60 s
+#   45/60 s
+#   60/60 s
+#   60080 ms; sbpipe0: 298204 goi ghi = 298204 goi doc (19085056 byte), mat 0, trung 0
+#   moi writer: 76632 76181 74564 70827; moi reader: 73673 74667 76494 73370
+#   sbpipe1: 196338109 byte khop tung byte; EAGAIN 13361, EINTR 0
+ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (60218 ms)
+# dat 2/2
+=== MA THOAT 0 ===
+=== DMESG ===
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+[    0.000000] Linux version 7.0.0-sbp-kcsan (root@vm) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT Wed Dec 16 22:21:10 +07 2026 ()
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000040000000-0x000000009fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000009fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000009fffffff]
+[    0.000000] percpu: Embedded 16 pages/cpu s24800 r8192 d32544 u65536
+[    0.000000] pcpu-alloc: s24800 r8192 d32544 u65536 alloc=16*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 loglevel=4 rdinit=/init sbjob=kcsan kasan_multi_shot kmemleak=on
+[    0.000000] Unknown kernel command line parameters "kasan_multi_shot sbjob=kcsan kmemleak=on", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 1048576 + 3670016 = 4718592 bytes
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 2MB
+[    0.000000] software IO TLB: mapped [mem 0x000000009df00000-0x000000009e100000] (2MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 393216
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000126] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.007311] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.007597] pid_max: default: 32768 minimum: 301
+[    0.011535] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.011707] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.025758] VFS: Finished mounting rootfs on nullfs
+[    0.032631] kcsan: strict mode configured
+[    0.047512] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.066370] rcu: Hierarchical SRCU implementation.
+[    0.066487] rcu: 	Max phase no-delay instances is 1000.
+[    0.075711] smp: Bringing up secondary CPUs ...
+[    0.081303] Detected PIPT I-cache on CPU1
+[    0.083324] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
+[    0.092651] Detected PIPT I-cache on CPU2
+[    0.093450] CPU2: Booted secondary processor 0x0000000002 [0x411fd070]
+[    0.097828] Detected PIPT I-cache on CPU3
+[    0.098569] CPU3: Booted secondary processor 0x0000000003 [0x411fd070]
+[    0.099782] smp: Brought up 1 node, 4 CPUs
+[    0.099966] SMP: Total of 4 processors activated.
+[    0.100038] CPU: All CPU(s) started at EL1
+[    0.100163] CPU features: detected: 32-bit EL0 Support
+[    0.100278] CPU features: detected: CRC32 instructions
+[    0.137312] alternatives: applying system-wide alternatives
+[    0.229420] Memory: 1522852K/1572864K available (3584K kernel code, 3734K rwdata, 896K rodata, 448K init, 1157K bss, 45804K reserved, 0K cma-reserved)
+[    0.252239] devtmpfs: initialized
+[    0.290697] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.292133] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.293202] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.293355] 30256 pages in range for non-PLT usage
+[    0.293447] 521776 pages in range for PLT usage
+[    0.306123] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.310654] ASID allocator initialised with 65536 entries
+[    0.311594] Serial: AMBA PL011 UART driver
+[    0.378746] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.383410] printk: console [ttyAMA0] enabled
+[    0.445909] clocksource: Switched to clocksource arch_sys_counter
+[    0.473167] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[    0.478690] Unpacking initramfs...
+[    0.508795] rtc-pl031 9010000.pl031: registered as rtc0
+[    0.512652] rtc-pl031 9010000.pl031: setting system clock to 2026-12-16T16:25:57 UTC (1797438357)
+[    0.592066] hrtimer: interrupt took 15793504 ns
+[    0.724683] clk: Disabling unused clocks
+[    1.426450] Freeing initrd memory: 1548K
+[    1.490095] Freeing unused kernel memory: 448K
+[    1.495396] Run /init as init process
+[    1.495660]   with arguments:
+[    1.495743]     /init
+[    1.495826]     kasan_multi_shot
+[    1.495871]   with environment:
+[    1.495948]     HOME=/
+[    1.496007]     TERM=linux
+[    1.496043]     sbjob=kcsan
+[    1.496076]     kmemleak=on
+[    1.903180] sbpipe: loading out-of-tree module taints kernel.
+[    1.931619] sbpipe: nap xong, major=254 capacity=4096
+[   21.622019] ==================================================================
+[   21.622398] BUG: KCSAN: data-race in __delay_cycles / ipi_handler
+[   21.622543] 
+[   21.622614] read (marked) to 0xffff000001640b48 of 8 bytes by interrupt on cpu 2:
+[   21.622731]  __delay_cycles+0x50/0x90
+[   21.622901]  __delay+0x14/0xc4
+[   21.622988]  __udelay+0x38/0x44
+[   21.623072]  kcsan_setup_watchpoint+0x1b0/0x534
+[   21.623172]  __tsan_unaligned_write4+0x160/0x198
+[   21.623277]  ipi_handler+0xb4/0x148
+[   21.623357]  handle_percpu_devid_irq+0x138/0x208
+[   21.623437]  handle_irq_desc+0x70/0x88
+[   21.623526]  generic_handle_domain_irq+0x14/0x1c
+[   21.623619]  gic_handle_irq+0x5c/0x10c
+[   21.623685]  call_on_irq_stack+0x30/0x4c
+[   21.623757]  do_interrupt_handler+0xb8/0xc8
+[   21.623835]  el1_interrupt+0x38/0x58
+[   21.623904]  el1h_64_irq_handler+0x14/0x1c
+[   21.624633]  el1h_64_irq+0x6c/0x70
+[   21.624704]  __tsan_unaligned_write8+0xf8/0x198
+[   21.624783]  __mutex_unlock_slowpath.isra.0+0x1c/0x2dc
+[   21.624874]  mutex_unlock+0x98/0xa4
+[   21.624954]  sbpipe_read+0x31c/0x398 [sbpipe]
+[   21.625591]  vfs_read+0xdc/0x3d0
+[   21.625666]  ksys_read+0xfc/0x128
+[   21.625734]  __arm64_sys_read+0x40/0x50
+[   21.625804]  do_el0_svc+0xa0/0x178
+[   21.625882]  el0_svc+0x20/0x60
+[   21.625944]  el0t_64_sync_handler+0x98/0xdc
+[   21.626016]  el0t_64_sync+0x154/0x158
+[   21.626094] 
+[   21.626146] write to 0xffff000001640b4c of 4 bytes by interrupt on cpu 2:
+[   21.626212]  ipi_handler+0xb4/0x148
+[   21.626321]  handle_percpu_devid_irq+0x138/0x208
+[   21.626399]  handle_irq_desc+0x70/0x88
+[   21.626488]  generic_handle_domain_irq+0x14/0x1c
+[   21.626582]  gic_handle_irq+0x5c/0x10c
+[   21.626648]  call_on_irq_stack+0x30/0x4c
+[   21.626721]  do_interrupt_handler+0xb8/0xc8
+[   21.626799]  el1_interrupt+0x38/0x58
+[   21.626865]  el1h_64_irq_handler+0x14/0x1c
+[   21.626936]  el1h_64_irq+0x6c/0x70
+[   21.626997]  __tsan_unaligned_write8+0xf8/0x198
+[   21.627074]  __mutex_unlock_slowpath.isra.0+0x1c/0x2dc
+[   21.627161]  mutex_unlock+0x98/0xa4
+[   21.627264]  sbpipe_read+0x31c/0x398 [sbpipe]
+[   21.627375]  vfs_read+0xdc/0x3d0
+[   21.627447]  ksys_read+0xfc/0x128
+[   21.627515]  __arm64_sys_read+0x40/0x50
+[   21.627584]  do_el0_svc+0xa0/0x178
+[   21.627684]  el0_svc+0x20/0x60
+[   21.627754]  el0t_64_sync_handler+0x98/0xdc
+[   21.627827]  el0t_64_sync+0x154/0x158
+[   21.627985] 
+[   21.628028] Reported by Kernel Concurrency Sanitizer on:
+[   21.628900] CPU: 2 UID: 0 PID: 73 Comm: sbtest Tainted: G           O        7.0.0-sbp-kcsan #1 PREEMPT 
+[   21.629186] Tainted: [O]=OOT_MODULE
+[   21.629267] Hardware name: linux,dummy-virt (DT)
+[   21.629414] ==================================================================
+[   33.256321] ==================================================================
+[   33.256607] BUG: KCSAN: data-race in osq_lock / osq_wait_next
+[   33.256742] 
+[   33.256811] write (marked) to 0xffff00005fcc3d80 of 8 bytes by task 71 on cpu 1:
+[   33.256873]  osq_lock+0xcc/0x1fc
+[   33.256972]  __mutex_lock.constprop.0+0x4e4/0xd68
+[   33.257066]  __mutex_lock_interruptible_slowpath+0x10/0x18
+[   33.257157]  mutex_lock_interruptible+0xb4/0xc0
+[   33.257271]  sbpipe_write+0x44/0x3f8 [sbpipe]
+[   33.257411]  vfs_write+0x114/0x4a0
+[   33.257486]  ksys_write+0xfc/0x128
+[   33.257556]  __arm64_sys_write+0x40/0x50
+[   33.257626]  do_el0_svc+0xa0/0x178
+[   33.257707]  el0_svc+0x20/0x60
+[   33.257765]  el0t_64_sync_handler+0x98/0xdc
+[   33.257834]  el0t_64_sync+0x154/0x158
+[   33.257901] 
+[   33.257950] read to 0xffff00005fcc3d80 of 8 bytes by task 69 on cpu 2:
+[   33.258003]  osq_wait_next+0x64/0xf8
+[   33.258091]  osq_unlock+0x124/0x194
+[   33.258176]  __mutex_lock.constprop.0+0xcac/0xd68
+[   33.258289]  __mutex_lock_interruptible_slowpath+0x10/0x18
+[   33.258384]  mutex_lock_interruptible+0xb4/0xc0
+[   33.258470]  sbpipe_write+0x44/0x3f8 [sbpipe]
+[   33.258576]  vfs_write+0x114/0x4a0
+[   33.258645]  ksys_write+0xfc/0x128
+[   33.258711]  __arm64_sys_write+0x40/0x50
+[   33.258778]  do_el0_svc+0xa0/0x178
+[   33.258851]  el0_svc+0x20/0x60
+[   33.258910]  el0t_64_sync_handler+0x98/0xdc
+[   33.258980]  el0t_64_sync+0x154/0x158
+[   33.259047] 
+[   33.259079] value changed: 0x0000000000000000 -> 0xffff00005fcb3d80
+[   33.259136] 
+[   33.259160] Reported by Kernel Concurrency Sanitizer on:
+[   33.259249] CPU: 2 UID: 0 PID: 69 Comm: sbtest Tainted: G           O        7.0.0-sbp-kcsan #1 PREEMPT 
+[   33.259367] Tainted: [O]=OOT_MODULE
+[   33.259408] Hardware name: linux,dummy-virt (DT)
+[   33.259456] ==================================================================
+[   33.852364] ==================================================================
+[   33.852609] BUG: KCSAN: data-race in osq_lock / osq_wait_next
+[   33.852740] 
+[   33.852777] write (marked) to 0xffff00005fcd3d80 of 8 bytes by task 73 on cpu 2:
+[   33.852835]  osq_lock+0x1b4/0x1fc
+[   33.852927]  __mutex_lock.constprop.0+0x4e4/0xd68
+[   33.853019]  __mutex_lock_interruptible_slowpath+0x10/0x18
+[   33.853118]  mutex_lock_interruptible+0xb4/0xc0
+[   33.853292]  sbpipe_read+0x4c/0x398 [sbpipe]
+[   33.853499]  vfs_read+0xdc/0x3d0
+[   33.853614]  ksys_read+0xfc/0x128
+[   33.853728]  __arm64_sys_read+0x40/0x50
+[   33.853842]  do_el0_svc+0xa0/0x178
+[   33.853977]  el0_svc+0x20/0x60
+[   33.854080]  el0t_64_sync_handler+0x98/0xdc
+[   33.854207]  el0t_64_sync+0x154/0x158
+[   33.854369] 
+[   33.855026] read to 0xffff00005fcd3d80 of 8 bytes by task 70 on cpu 3:
+[   33.855115]  osq_wait_next+0x64/0xf8
+[   33.855258]  osq_unlock+0x124/0x194
+[   33.855354]  __mutex_lock.constprop.0+0x598/0xd68
+[   33.855442]  __mutex_lock_interruptible_slowpath+0x10/0x18
+[   33.855532]  mutex_lock_interruptible+0xb4/0xc0
+[   33.855615]  sbpipe_write+0x44/0x3f8 [sbpipe]
+[   33.855720]  vfs_write+0x114/0x4a0
+[   33.855787]  ksys_write+0xfc/0x128
+[   33.855851]  __arm64_sys_write+0x40/0x50
+[   33.855952]  do_el0_svc+0xa0/0x178
+[   33.856036]  el0_svc+0x20/0x60
+[   33.856097]  el0t_64_sync_handler+0x98/0xdc
+[   33.856172]  el0t_64_sync+0x154/0x158
+[   33.856541] 
+[   33.856574] value changed: 0x0000000000000000 -> 0xffff00005fca3d80
+[   33.856621] 
+[   33.856645] Reported by Kernel Concurrency Sanitizer on:
+[   33.856706] CPU: 3 UID: 0 PID: 70 Comm: sbtest Tainted: G           O        7.0.0-sbp-kcsan #1 PREEMPT 
+[   33.856805] Tainted: [O]=OOT_MODULE
+[   33.856841] Hardware name: linux,dummy-virt (DT)
+[   33.856880] ==================================================================
+[   39.023498] ==================================================================
+[   39.023695] BUG: KCSAN: data-race in osq_lock / osq_wait_next
+[   39.023827] 
+[   39.023864] write (marked) to 0xffff00005fcc3d80 of 8 bytes by task 72 on cpu 0:
+[   39.023959]  osq_lock+0xcc/0x1fc
+[   39.024078]  __mutex_lock.constprop.0+0x4e4/0xd68
+[   39.024175]  __mutex_lock_interruptible_slowpath+0x10/0x18
+[   39.024318]  mutex_lock_interruptible+0xb4/0xc0
+[   39.024411]  sbpipe_write+0x44/0x3f8 [sbpipe]
+[   39.024536]  vfs_write+0x114/0x4a0
+[   39.024609]  ksys_write+0xfc/0x128
+[   39.024679]  __arm64_sys_write+0x40/0x50
+[   39.024785]  do_el0_svc+0xa0/0x178
+[   39.024866]  el0_svc+0x20/0x60
+[   39.024928]  el0t_64_sync_handler+0x98/0xdc
+[   39.024999]  el0t_64_sync+0x154/0x158
+[   39.025064] 
+[   39.025096] read to 0xffff00005fcc3d80 of 8 bytes by task 75 on cpu 2:
+[   39.025149]  osq_wait_next+0x64/0xf8
+[   39.025259]  osq_unlock+0x124/0x194
+[   39.025353]  __mutex_lock.constprop.0+0xcac/0xd68
+[   39.025443]  __mutex_lock_interruptible_slowpath+0x10/0x18
+[   39.025534]  mutex_lock_interruptible+0xb4/0xc0
+[   39.025621]  sbpipe_read+0x4c/0x398 [sbpipe]
+[   39.025723]  vfs_read+0xdc/0x3d0
+[   39.025802]  ksys_read+0xfc/0x128
+[   39.025891]  __arm64_sys_read+0x40/0x50
+[   39.025961]  do_el0_svc+0xa0/0x178
+[   39.026034]  el0_svc+0x20/0x60
+[   39.026093]  el0t_64_sync_handler+0x98/0xdc
+[   39.026162]  el0t_64_sync+0x154/0x158
+[   39.026249] 
+[   39.026279] value changed: 0x0000000000000000 -> 0xffff00005fca3d80
+[   39.026326] 
+[   39.026352] Reported by Kernel Concurrency Sanitizer on:
+[   39.026413] CPU: 2 UID: 0 PID: 75 Comm: sbtest Tainted: G           O        7.0.0-sbp-kcsan #1 PREEMPT 
+[   39.026513] Tainted: [O]=OOT_MODULE
+[   39.026550] Hardware name: linux,dummy-virt (DT)
+[   39.026605] ==================================================================
+[   44.388961] ==================================================================
+[   44.389190] BUG: KCSAN: data-race in __delay_cycles / ipi_handler
+[   44.389344] 
+[   44.389375] read (marked) to 0xffff000001586548 of 8 bytes by interrupt on cpu 1:
+[   44.389434]  __delay_cycles+0x50/0x90
+[   44.389526]  __delay+0x14/0xc4
+[   44.389607]  __udelay+0x38/0x44
+[   44.389688]  kcsan_setup_watchpoint+0x1b0/0x534
+[   44.389783]  __tsan_unaligned_write4+0x160/0x198
+[   44.389858]  ipi_handler+0xb4/0x148
+[   44.389927]  handle_percpu_devid_irq+0x138/0x208
+[   44.389997]  handle_irq_desc+0x70/0x88
+[   44.390074]  generic_handle_domain_irq+0x14/0x1c
+[   44.390156]  gic_handle_irq+0x5c/0x10c
+[   44.390238]  call_on_irq_stack+0x30/0x4c
+[   44.390321]  do_interrupt_handler+0xb8/0xc8
+[   44.390401]  el1_interrupt+0x38/0x58
+[   44.390469]  el1h_64_irq_handler+0x14/0x1c
+[   44.390538]  el1h_64_irq+0x6c/0x70
+[   44.390598]  __tsan_unaligned_volatile_read8+0x0/0x19c
+[   44.390680]  __mutex_lock.constprop.0+0xbb0/0xd68
+[   44.390765]  __mutex_lock_slowpath+0x10/0x18
+[   44.390846]  mutex_lock+0xa4/0xb0
+[   44.390922]  sbpipe_poll+0x7c/0x128 [sbpipe]
+[   44.391040]  do_sys_poll+0x308/0x548
+[   44.391132]  __arm64_sys_ppoll+0xe4/0x15c
+[   44.391268]  do_el0_svc+0xa0/0x178
+[   44.391352]  el0_svc+0x20/0x60
+[   44.391413]  el0t_64_sync_handler+0x98/0xdc
+[   44.391506]  el0t_64_sync+0x154/0x158
+[   44.391571] 
+[   44.391599] write to 0xffff00000158654c of 4 bytes by interrupt on cpu 1:
+[   44.391652]  ipi_handler+0xb4/0x148
+[   44.391724]  handle_percpu_devid_irq+0x138/0x208
+[   44.391794]  handle_irq_desc+0x70/0x88
+[   44.391871]  generic_handle_domain_irq+0x14/0x1c
+[   44.391993]  gic_handle_irq+0x5c/0x10c
+[   44.392066]  call_on_irq_stack+0x30/0x4c
+[   44.392139]  do_interrupt_handler+0xb8/0xc8
+[   44.394484]  el1_interrupt+0x38/0x58
+[   44.394589]  el1h_64_irq_handler+0x14/0x1c
+[   44.394662]  el1h_64_irq+0x6c/0x70
+[   44.394725]  __tsan_unaligned_volatile_read8+0x0/0x19c
+[   44.394806]  __mutex_lock.constprop.0+0xbb0/0xd68
+[   44.394890]  __mutex_lock_slowpath+0x10/0x18
+[   44.394972]  mutex_lock+0xa4/0xb0
+[   44.395048]  sbpipe_poll+0x7c/0x128 [sbpipe]
+[   44.395151]  do_sys_poll+0x308/0x548
+[   44.395265]  __arm64_sys_ppoll+0xe4/0x15c
+[   44.395359]  do_el0_svc+0xa0/0x178
+[   44.395444]  el0_svc+0x20/0x60
+[   44.395534]  el0t_64_sync_handler+0x98/0xdc
+[   44.395608]  el0t_64_sync+0x154/0x158
+[   44.395672] 
+[   44.395699] Reported by Kernel Concurrency Sanitizer on:
+[   44.395761] CPU: 1 UID: 0 PID: 76 Comm: sbtest Tainted: G           O        7.0.0-sbp-kcsan #1 PREEMPT 
+[   44.395861] Tainted: [O]=OOT_MODULE
+[   44.395898] Hardware name: linux,dummy-virt (DT)
+[   44.395980] ==================================================================
+[   45.020281] ==================================================================
+[   45.020475] BUG: KCSAN: data-race in __delay_cycles / ipi_handler
+[   45.020592] 
+[   45.020624] read (marked) to 0xffff000001640b48 of 8 bytes by interrupt on cpu 3:
+[   45.020684]  __delay_cycles+0x50/0x90
+[   45.020777]  __delay+0x14/0xc4
+[   45.020858]  __udelay+0x38/0x44
+[   45.020939]  kcsan_setup_watchpoint+0x1b0/0x534
+[   45.021035]  __tsan_unaligned_write4+0x160/0x198
+[   45.021115]  ipi_handler+0xb4/0x148
+[   45.021208]  handle_percpu_devid_irq+0x138/0x208
+[   45.021310]  handle_irq_desc+0x70/0x88
+[   45.021392]  generic_handle_domain_irq+0x14/0x1c
+[   45.021477]  gic_handle_irq+0x5c/0x10c
+[   45.021543]  call_on_irq_stack+0x30/0x4c
+[   45.021614]  do_interrupt_handler+0xb8/0xc8
+[   45.021693]  el1_interrupt+0x38/0x58
+[   45.021765]  el1h_64_irq_handler+0x14/0x1c
+[   45.021833]  el1h_64_irq+0x6c/0x70
+[   45.021895]  _raw_spin_unlock_irqrestore+0x18/0x64
+[   45.021988]  prepare_to_wait_event+0x7c/0x198
+[   45.022065]  sbpipe_read+0x130/0x398 [sbpipe]
+[   45.022184]  vfs_read+0xdc/0x3d0
+[   45.022283]  ksys_read+0xfc/0x128
+[   45.022352]  __arm64_sys_read+0x40/0x50
+[   45.022420]  do_el0_svc+0xa0/0x178
+[   45.022495]  el0_svc+0x20/0x60
+[   45.022553]  el0t_64_sync_handler+0x98/0xdc
+[   45.022623]  el0t_64_sync+0x154/0x158
+[   45.022686] 
+[   45.022712] write to 0xffff000001640b4c of 4 bytes by interrupt on cpu 3:
+[   45.022764]  ipi_handler+0xb4/0x148
+[   45.022836]  handle_percpu_devid_irq+0x138/0x208
+[   45.022906]  handle_irq_desc+0x70/0x88
+[   45.022982]  generic_handle_domain_irq+0x14/0x1c
+[   45.023063]  gic_handle_irq+0x5c/0x10c
+[   45.023125]  call_on_irq_stack+0x30/0x4c
+[   45.023195]  do_interrupt_handler+0xb8/0xc8
+[   45.023298]  el1_interrupt+0x38/0x58
+[   45.023367]  el1h_64_irq_handler+0x14/0x1c
+[   45.023438]  el1h_64_irq+0x6c/0x70
+[   45.023600]  _raw_spin_unlock_irqrestore+0x18/0x64
+[   45.023777]  prepare_to_wait_event+0x7c/0x198
+[   45.023869]  sbpipe_read+0x130/0x398 [sbpipe]
+[   45.024631]  vfs_read+0xdc/0x3d0
+[   45.024705]  ksys_read+0xfc/0x128
+[   45.024772]  __arm64_sys_read+0x40/0x50
+[   45.024886]  do_el0_svc+0xa0/0x178
+[   45.024966]  el0_svc+0x20/0x60
+[   45.025026]  el0t_64_sync_handler+0x98/0xdc
+[   45.025096]  el0t_64_sync+0x154/0x158
+[   45.025159] 
+[   45.025186] Reported by Kernel Concurrency Sanitizer on:
+[   45.025273] CPU: 3 UID: 0 PID: 73 Comm: sbtest Tainted: G           O        7.0.0-sbp-kcsan #1 PREEMPT 
+[   45.025380] Tainted: [O]=OOT_MODULE
+[   45.025417] Hardware name: linux,dummy-virt (DT)
+[   45.025459] ==================================================================
+[   60.096399] ==================================================================
+[   60.096629] BUG: KCSAN: data-race in osq_lock / osq_wait_next
+[   60.096760] 
+[   60.096799] write (marked) to 0xffff00005fcc3d80 of 8 bytes by task 72 on cpu 1:
+[   60.096856]  osq_lock+0xcc/0x1fc
+[   60.096949]  __mutex_lock.constprop.0+0x4e4/0xd68
+[   60.097038]  __mutex_lock_interruptible_slowpath+0x10/0x18
+[   60.097129]  mutex_lock_interruptible+0xb4/0xc0
+[   60.097212]  sbpipe_write+0x44/0x3f8 [sbpipe]
+[   60.097367]  vfs_write+0x114/0x4a0
+[   60.097440]  ksys_write+0xfc/0x128
+[   60.097505]  __arm64_sys_write+0x40/0x50
+[   60.097574]  do_el0_svc+0xa0/0x178
+[   60.097650]  el0_svc+0x20/0x60
+[   60.097710]  el0t_64_sync_handler+0x98/0xdc
+[   60.097780]  el0t_64_sync+0x154/0x158
+[   60.097844] 
+[   60.097875] read to 0xffff00005fcc3d80 of 8 bytes by task 70 on cpu 2:
+[   60.097927]  osq_wait_next+0x64/0xf8
+[   60.098012]  osq_unlock+0x124/0x194
+[   60.098100]  __mutex_lock.constprop.0+0x598/0xd68
+[   60.098183]  __mutex_lock_interruptible_slowpath+0x10/0x18
+[   60.098302]  mutex_lock_interruptible+0xb4/0xc0
+[   60.098390]  sbpipe_write+0x44/0x3f8 [sbpipe]
+[   60.098505]  vfs_write+0x114/0x4a0
+[   60.098574]  ksys_write+0xfc/0x128
+[   60.098639]  __arm64_sys_write+0x40/0x50
+[   60.098706]  do_el0_svc+0xa0/0x178
+[   60.098779]  el0_svc+0x20/0x60
+[   60.098837]  el0t_64_sync_handler+0x98/0xdc
+[   60.098906]  el0t_64_sync+0x154/0x158
+[   60.098970] 
+[   60.098995] Reported by Kernel Concurrency Sanitizer on:
+[   60.099061] CPU: 2 UID: 0 PID: 70 Comm: sbtest Tainted: G           O        7.0.0-sbp-kcsan #1 PREEMPT 
+[   60.099162] Tainted: [O]=OOT_MODULE
+[   60.099198] Hardware name: linux,dummy-virt (DT)
+[   60.099265] ==================================================================
+[   63.697113] sbpipe: da go
+=== HET ===
+[   64.160758] reboot: Power down

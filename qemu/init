@@ -1,0 +1,29 @@
+#!/bin/sh
+# /init của initramfs: gắn hệ thống file, chạy việc được yêu cầu, rồi tắt máy.
+export PATH=/bin
+/bin/busybox --install -s /bin
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev 2>/dev/null
+mount -t tmpfs tmp /tmp; mount -t debugfs dbg /sys/kernel/debug
+[ -e /sys/kernel/debug/kcsan ] && echo on > /sys/kernel/debug/kcsan
+exec </dev/console >/dev/console 2>&1
+job=$(sed -n 's/.*sbjob=\([^ ]*\).*/\1/p' /proc/cmdline)
+cd /sbpipe
+case "$job" in
+shell)	dmesg -n 1
+	setsid sh -c 'exec sh </dev/ttyAMA0 >/dev/ttyAMA0 2>&1' ;;
+kcsan)	dmesg -n 1	# tìm data race: theo dõi dày hơn mặc định (4000) để dễ bắt gặp
+	. ./job.env
+	echo 500 > /sys/module/kcsan/parameters/skip_watch
+	i=0; while [ $i -lt "${REPEAT:-1}" ]; do
+		insmod driver/sbpipe.ko
+		tests/sbtest -k -t W4,C3 -s "${STRESS:-30}"
+		rmmod sbpipe; i=$((i + 1)); done
+	echo "=== MA THOAT 0 ==="
+	echo "=== DMESG ==="; dmesg; echo "=== HET ===" ;;
+*)	dmesg -n 1
+	. ./job.env
+	./run_tests.sh --no-build; rc=$?
+	echo "=== MA THOAT $rc ==="
+	echo "=== DMESG ==="; dmesg; echo "=== HET ===" ;;
+esac
+poweroff -f

@@ -1,0 +1,11 @@
+Thuc day khong kiem tra lai dieu kien (if thay cho while)
+
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -163,5 +163,5 @@
+ 		return ret;
+ 
+-	while (!sb_used(sb)) {
++	if (!sb_used(sb)) {
+ 		ret = 0;
+ 		if (!sb->nwriters)

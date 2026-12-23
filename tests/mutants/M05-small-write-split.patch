@@ -1,0 +1,11 @@
+Ghi nho khong doi du cho
+
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -200,5 +200,5 @@
+ 	struct sbpipe *sb = filp->private_data;
+ 	/* Ghi nhỏ cần đủ chỗ cho cả gói; ghi lớn chỉ cần một byte trống. */
+-	u32 need = len <= SBPIPE_ATOMIC ? len : 1;
++	u32 need = 1;
+ 	ssize_t ret;
+ 	u32 n;

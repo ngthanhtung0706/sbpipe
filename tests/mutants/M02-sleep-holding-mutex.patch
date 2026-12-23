@@ -1,0 +1,19 @@
+Reader ngu ma khong nha mutex
+
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -171,10 +171,8 @@
+ 			goto out;
+ 
+-		mutex_unlock(&sb->lock);
+-		if (wait_event_interruptible(sb->readq, sb_may_read(sb)))
+-			return -ERESTARTSYS;
+-		ret = sb_lock(sb);
+-		if (ret)
+-			return ret;
++		if (wait_event_interruptible(sb->readq, sb_may_read(sb))) {
++			ret = -ERESTARTSYS;
++			goto out;
++		}
+ 	}
+ 

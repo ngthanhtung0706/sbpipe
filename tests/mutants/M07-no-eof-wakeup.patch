@@ -1,0 +1,10 @@
+release() quen danh thuc reader
+
+--- a/sbpipe.c
++++ b/sbpipe.c
+@@ -144,5 +144,4 @@
+ 		mutex_unlock(&sb->lock);
+ 		/* Writer cuối cùng rời đi: reader đang ngủ phải dậy để nhận EOF. */
+-		wake_up_interruptible_poll(&sb->readq, EPOLLHUP);
+ 	}
+ 	return 0;

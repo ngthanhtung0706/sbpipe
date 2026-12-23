@@ -1,0 +1,139 @@
+# capacity=4096 seed=0x5b91e0
+#   dong 506: writer 1 goi 19: byte 40 bi tron
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (76 ms)
+#   dong 861: reader 0: w0 seq 14 den sau 70
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (84 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 126: header hong 79 20 c7 6e
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (33 ms)
+#   dong 861: reader 1: w1 seq 41 den sau 66
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (57 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 29: header hong 33 da 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (51 ms)
+#   dong 866: w1/31 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (76 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 100: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (33 ms)
+#   dong 861: reader 2: w2 seq 28 den sau 41
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (49 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 75: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (41 ms)
+#   dong 866: w1/57 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (65 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 47: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (41 ms)
+#   dong 866: w0/34 bi doc hai lan
+#   dong 861: reader 0: w0 seq 39 den sau 63
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (54 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 35: header hong 54 fb a2 49
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (59 ms)
+#   dong 866: w0/220 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (152 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 133: header hong 93 c7 6e 15
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (76 ms)
+#   dong 861: reader 0: w0 seq 54 den sau 102
+#   dong 866: w2/5 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (89 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 14: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (25 ms)
+#   dong 866: w0/8 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (80 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 18: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (27 ms)
+#   dong 866: w1/34 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (48 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 126: header hong 45 ec a5 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (46 ms)
+#   dong 861: reader 2: w0 seq 29 den sau 65
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (88 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 147: header hong e3 8a 31 d8
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (51 ms)
+#   dong 861: reader 1: w0 seq 64 den sau 104
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (74 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 0: header hong af 56 fd a4
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (62 ms)
+#   dong 866: w0/11 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (67 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 58: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (47 ms)
+#   dong 866: w0/39 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (45 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 502: writer 0: nhan goi 1, mong doi 0
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (43 ms)
+#   dong 861: reader 1: w3 seq 0 den sau 3
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (81 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 32: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (28 ms)
+#   dong 861: reader 0: w2 seq 148 den sau 171
+#   dong 861: reader 1: w3 seq 138 den sau 201
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (71 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 125: header hong 2d d4 a5 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (57 ms)
+#   dong 861: reader 1: w3 seq 19 den sau 25
+#   dong 861: reader 2: w0 seq 131 den sau 183
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (68 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 506: writer 2 goi 22: byte 52 bi tron
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (74 ms)
+#   dong 866: w1/0 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (138 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 141: header hong 5a 16 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (41 ms)
+#   dong 866: w0/94 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (52 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 0: header hong 00 00 00 7b
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (59 ms)
+#   dong 861: reader 0: w0 seq 437 den sau 455
+#   dong 861: reader 2: w0 seq 1281 den sau 1308
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (119 ms)
+# dat 0/2
+So bao cao KCSAN nhac toi sbpipe: 20
+      3 BUG: KCSAN: data-race in sbpipe_read [sbpipe] / sbpipe_read [sbpipe]
+      2 BUG: KCSAN: data-race in sbpipe_read [sbpipe] / sbpipe_write [sbpipe]
+     15 BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+  11 lan  sbpipe_write+0x2c4     sbpipe.c:231
+   8 lan  sbpipe_write+0x358     sbpipe.c:95 sbpipe.c:227
+   7 lan  sbpipe_write+0x90      sbpipe.c:53 sbpipe.c:58 sbpipe.c:213
+   4 lan  sbpipe_read+0x278      sbpipe.c:186
+   3 lan  sbpipe_write+0x2b8     sbpipe.c:231
+   2 lan  sbpipe_write+0x29c     sbpipe.c:96 sbpipe.c:227
+   2 lan  sbpipe_read+0x68       sbpipe.c:53 sbpipe.c:165
+   1 lan  sbpipe_write+0x9c      sbpipe.c:53 sbpipe.c:58 sbpipe.c:213
+   1 lan  sbpipe_read+0x268      sbpipe.c:186
+   1 lan  sbpipe_read+0x13c      sbpipe.c:53 sbpipe.c:165

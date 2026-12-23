@@ -1,0 +1,12 @@
+# capacity=4096 seed=0x5b91e0
+ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (1468 ms)
+#   15/60 s
+#   30/60 s
+#   45/60 s
+#   60/60 s
+#   60080 ms; sbpipe0: 298204 goi ghi = 298204 goi doc (19085056 byte), mat 0, trung 0
+#   moi writer: 76632 76181 74564 70827; moi reader: 73673 74667 76494 73370
+#   sbpipe1: 196338109 byte khop tung byte; EAGAIN 13361, EINTR 0
+ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (60218 ms)
+# dat 2/2
+So bao cao KCSAN nhac toi sbpipe: 0

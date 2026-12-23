@@ -1,0 +1,1572 @@
+# capacity=4096 seed=0x5b91e0
+#   dong 506: writer 1 goi 19: byte 40 bi tron
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (76 ms)
+#   dong 861: reader 0: w0 seq 14 den sau 70
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (84 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 126: header hong 79 20 c7 6e
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (33 ms)
+#   dong 861: reader 1: w1 seq 41 den sau 66
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (57 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 29: header hong 33 da 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (51 ms)
+#   dong 866: w1/31 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (76 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 100: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (33 ms)
+#   dong 861: reader 2: w2 seq 28 den sau 41
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (49 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 75: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (41 ms)
+#   dong 866: w1/57 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (65 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 47: header hong 00 00 00 00
+** replaying previous printk message **
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (41 ms)
+#   dong 866: w0/34 bi doc hai lan
+#   dong 861: reader 0: w0 seq 39 den sau 63
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (54 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 35: header hong 54 fb a2 49
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (59 ms)
+#   dong 866: w0/220 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (152 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 133: header hong 93 c7 6e 15
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (76 ms)
+#   dong 861: reader 0: w0 seq 54 den sau 102
+#   dong 866: w2/5 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (89 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 14: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (25 ms)
+#   dong 866: w0/8 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (80 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 18: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (27 ms)
+#   dong 866: w1/34 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (48 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 126: header hong 45 ec a5 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (46 ms)
+#   dong 861: reader 2: w0 seq 29 den sau 65
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (88 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 147: header hong e3 8a 31 d8
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (51 ms)
+#   dong 861: reader 1: w0 seq 64 den sau 104
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (74 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 0: header hong af 56 fd a4
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (62 ms)
+#   dong 866: w0/11 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (67 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 58: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (47 ms)
+#   dong 866: w0/39 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (45 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 502: writer 0: nhan goi 1, mong doi 0
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (43 ms)
+#   dong 861: reader 1: w3 seq 0 den sau 3
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (81 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 32: header hong 00 00 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (28 ms)
+#   dong 861: reader 0: w2 seq 148 den sau 171
+#   dong 861: reader 1: w3 seq 138 den sau 201
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (71 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 125: header hong 2d d4 a5 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (57 ms)
+#   dong 861: reader 1: w3 seq 19 den sau 25
+#   dong 861: reader 2: w0 seq 131 den sau 183
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (68 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 506: writer 2 goi 22: byte 52 bi tron
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (74 ms)
+#   dong 866: w1/0 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (138 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 141: header hong 5a 16 00 00
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (41 ms)
+#   dong 866: w0/94 bi doc hai lan
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (52 ms)
+# dat 0/2
+# capacity=4096 seed=0x5b91e0
+#   dong 498: goi 0: header hong 00 00 00 7b
+not ok 1 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (59 ms)
+#   dong 861: reader 0: w0 seq 437 den sau 455
+#   dong 861: reader 2: w0 seq 1281 den sau 1308
+not ok 2 - C3 [DD1,HV6] stress 4 writer + 4 reader (119 ms)
+# dat 0/2
+=== MA THOAT 0 ===
+=== DMESG ===
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+[    0.000000] Linux version 7.0.0-sbp-kcsan (root@vm) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT Wed Dec 16 22:21:10 +07 2026 ()
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000040000000-0x000000009fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000009fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000009fffffff]
+[    0.000000] percpu: Embedded 16 pages/cpu s24800 r8192 d32544 u65536
+[    0.000000] pcpu-alloc: s24800 r8192 d32544 u65536 alloc=16*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 loglevel=4 rdinit=/init sbjob=kcsan kasan_multi_shot kmemleak=on
+[    0.000000] Unknown kernel command line parameters "kasan_multi_shot sbjob=kcsan kmemleak=on", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 1048576 + 3670016 = 4718592 bytes
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 2MB
+[    0.000000] software IO TLB: mapped [mem 0x000000009df00000-0x000000009e100000] (2MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 393216
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000130] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.006929] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.007208] pid_max: default: 32768 minimum: 301
+[    0.011185] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.011337] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.024529] VFS: Finished mounting rootfs on nullfs
+[    0.031247] kcsan: strict mode configured
+[    0.045608] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.063702] rcu: Hierarchical SRCU implementation.
+[    0.063842] rcu: 	Max phase no-delay instances is 1000.
+[    0.072818] smp: Bringing up secondary CPUs ...
+[    0.078056] Detected PIPT I-cache on CPU1
+[    0.080231] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
+[    0.089215] Detected PIPT I-cache on CPU2
+[    0.090011] CPU2: Booted secondary processor 0x0000000002 [0x411fd070]
+[    0.093826] Detected PIPT I-cache on CPU3
+[    0.094678] CPU3: Booted secondary processor 0x0000000003 [0x411fd070]
+[    0.095801] smp: Brought up 1 node, 4 CPUs
+[    0.095912] SMP: Total of 4 processors activated.
+[    0.095974] CPU: All CPU(s) started at EL1
+[    0.096109] CPU features: detected: 32-bit EL0 Support
+[    0.096195] CPU features: detected: CRC32 instructions
+[    0.119970] alternatives: applying system-wide alternatives
+[    0.193502] Memory: 1523076K/1572864K available (3584K kernel code, 3734K rwdata, 896K rodata, 448K init, 1157K bss, 45804K reserved, 0K cma-reserved)
+[    0.214188] devtmpfs: initialized
+[    0.253124] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.254533] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.255611] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.255756] 30256 pages in range for non-PLT usage
+[    0.255853] 521776 pages in range for PLT usage
+[    0.267020] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.271173] ASID allocator initialised with 65536 entries
+[    0.272107] Serial: AMBA PL011 UART driver
+[    0.336273] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.341030] printk: console [ttyAMA0] enabled
+[    0.395953] clocksource: Switched to clocksource arch_sys_counter
+[    0.425922] Unpacking initramfs...
+[    0.435217] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[    0.470053] rtc-pl031 9010000.pl031: registered as rtc0
+[    0.472175] rtc-pl031 9010000.pl031: setting system clock to 2026-12-16T16:25:47 UTC (1797438347)
+[    0.662093] clk: Disabling unused clocks
+[    1.424773] Freeing initrd memory: 1548K
+[    1.492174] Freeing unused kernel memory: 448K
+[    1.497725] Run /init as init process
+[    1.498055]   with arguments:
+[    1.498140]     /init
+[    1.498211]     kasan_multi_shot
+[    1.498300]   with environment:
+[    1.498363]     HOME=/
+[    1.498414]     TERM=linux
+[    1.498487]     sbjob=kcsan
+[    1.498526]     kmemleak=on
+[    1.910510] sbpipe: loading out-of-tree module taints kernel.
+[    1.937368] sbpipe: nap xong, major=254 capacity=4096
+[    2.013339] ------------[ cut here ]------------
+[    2.013607] sbpipe: bat bien sai: wpos=9084 rpos=4979 capacity=4096
+[    2.032766] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#3: sbtest/63
+[    2.035968] Modules linked in: sbpipe(O)
+[    2.040587] CPU: 3 UID: 0 PID: 63 Comm: sbtest Tainted: G           O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    2.041129] Tainted: [O]=OOT_MODULE
+[    2.041308] Hardware name: linux,dummy-virt (DT)
+[    2.041616] pstate: 80000005 (Nzcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    2.042046] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    2.042384] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    2.043815] sp : ffff800080c23c20
+[    2.044024] x29: ffff800080c23c20 x28: 0000ffff9006dbc8 x27: ffff0000015ebbd2
+[    2.044585] x26: ffff8000789d4138 x25: 0000000000000009 x24: ffff0000015eb000
+[    2.045094] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    2.045566] x20: 0000000000001373 x19: 000000000000237c x18: 0000000000000000
+[    2.046070] x17: 0000000000000000 x16: 0000000000000000 x15: 0000ffff9006dbd1
+[    2.046548] x14: 00007f263f1735a3 x13: 008ca556b312f827 x12: 00000000b504f333
+[    2.047295] x11: 00000000000000c0 x10: 0001000000dae54b x9 : 0001000000dae54f
+[    2.047843] x8 : 0001000000dae548 x7 : ffffffffffffffff x6 : 0000000000000000
+[    2.048711] x5 : 0000000000000000 x4 : ffff8000809a27c8 x3 : 0000000000000000
+[    2.049267] x2 : 0000000000000000 x1 : 0000000000000001 x0 : 0000000000000000
+[    2.049900] Call trace:
+[    2.050227]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    2.051015]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    2.051600]  vfs_write+0x114/0x4a0
+[    2.052218]  ksys_write+0xfc/0x128
+[    2.052508]  __arm64_sys_write+0x40/0x50
+[    2.052900]  do_el0_svc+0xa0/0x178
+[    2.053205]  el0_svc+0x20/0x60
+[    2.053489]  el0t_64_sync_handler+0x98/0xdc
+[    2.054082]  el0t_64_sync+0x154/0x158
+[    2.054623] ---[ end trace 0000000000000000 ]---
+[    2.135258] ==================================================================
+[    2.135547] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    2.135731] 
+[    2.135858] write to 0xffff0000015eb79e of 64 bytes by task 66 on cpu 2:
+[    2.135971]  sbpipe_write+0x358/0x3cc [sbpipe]
+[    2.136146]  vfs_write+0x114/0x4a0
+[    2.136224]  ksys_write+0xfc/0x128
+[    2.136291]  __arm64_sys_write+0x40/0x50
+[    2.136359]  do_el0_svc+0xa0/0x178
+[    2.136434]  el0_svc+0x20/0x60
+[    2.136501]  el0t_64_sync_handler+0x98/0xdc
+[    2.136570]  el0t_64_sync+0x154/0x158
+[    2.136656] 
+[    2.136711] write to 0xffff0000015eb79e of 64 bytes by task 67 on cpu 3:
+[    2.136797]  sbpipe_write+0x358/0x3cc [sbpipe]
+[    2.136913]  vfs_write+0x114/0x4a0
+[    2.136982]  ksys_write+0xfc/0x128
+[    2.137048]  __arm64_sys_write+0x40/0x50
+[    2.137116]  do_el0_svc+0xa0/0x178
+[    2.137188]  el0_svc+0x20/0x60
+[    2.137246]  el0t_64_sync_handler+0x98/0xdc
+[    2.137315]  el0t_64_sync+0x154/0x158
+[    2.137391] 
+[    2.137420] Reported by Kernel Concurrency Sanitizer on:
+[    2.137486] CPU: 3 UID: 0 PID: 67 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    2.137591] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    2.137630] Hardware name: linux,dummy-virt (DT)
+[    2.137674] ==================================================================
+[    2.176148] sbpipe: da go
+[    2.243863] sbpipe: nap xong, major=254 capacity=4096
+[    2.286924] ==================================================================
+[    2.287127] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    2.287298] 
+[    2.287339] write (marked) to 0xffff8000789d2058 of 8 bytes by task 81 on cpu 2:
+[    2.287397]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    2.287516]  vfs_write+0x114/0x4a0
+[    2.287665]  ksys_write+0xfc/0x128
+[    2.287739]  __arm64_sys_write+0x40/0x50
+[    2.288059]  do_el0_svc+0xa0/0x178
+[    2.288144]  el0_svc+0x20/0x60
+[    2.288205]  el0t_64_sync_handler+0x98/0xdc
+[    2.288276]  el0t_64_sync+0x154/0x158
+[    2.288339] 
+[    2.288377] read to 0xffff8000789d2058 of 8 bytes by task 80 on cpu 0:
+[    2.288429]  sbpipe_write+0x90/0x3cc [sbpipe]
+[    2.288542]  vfs_write+0x114/0x4a0
+[    2.288609]  ksys_write+0xfc/0x128
+[    2.288674]  __arm64_sys_write+0x40/0x50
+[    2.288740]  do_el0_svc+0xa0/0x178
+[    2.288850]  el0_svc+0x20/0x60
+[    2.288911]  el0t_64_sync_handler+0x98/0xdc
+[    2.288983]  el0t_64_sync+0x154/0x158
+[    2.289070] 
+[    2.289102] value changed: 0x0000000000000216 -> 0x000000000000089d
+[    2.289148] 
+[    2.289171] Reported by Kernel Concurrency Sanitizer on:
+[    2.289230] CPU: 0 UID: 0 PID: 80 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    2.289343] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    2.289381] Hardware name: linux,dummy-virt (DT)
+[    2.289422] ==================================================================
+[    2.381059] sbpipe: da go
+[    2.440698] sbpipe: nap xong, major=254 capacity=4096
+[    2.613302] sbpipe: da go
+[    2.687803] sbpipe: nap xong, major=254 capacity=4096
+[    2.731383] ==================================================================
+[    2.731606] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    2.731802] 
+[    2.731841] write (marked) to 0xffff8000789d2058 of 8 bytes by task 120 on cpu 0:
+[    2.731899]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    2.732021]  vfs_write+0x114/0x4a0
+[    2.732095]  ksys_write+0xfc/0x128
+[    2.732163]  __arm64_sys_write+0x40/0x50
+[    2.732231]  do_el0_svc+0xa0/0x178
+[    2.732307]  el0_svc+0x20/0x60
+[    2.732369]  el0t_64_sync_handler+0x98/0xdc
+[    2.732439]  el0t_64_sync+0x154/0x158
+[    2.732502] 
+[    2.732531] read to 0xffff8000789d2058 of 8 bytes by task 119 on cpu 2:
+[    2.732585]  sbpipe_write+0x90/0x3cc [sbpipe]
+[    2.732698]  vfs_write+0x114/0x4a0
+[    2.732792]  ksys_write+0xfc/0x128
+[    2.732865]  __arm64_sys_write+0x40/0x50
+[    2.732939]  do_el0_svc+0xa0/0x178
+[    2.733023]  el0_svc+0x20/0x60
+[    2.733081]  el0t_64_sync_handler+0x98/0xdc
+[    2.733152]  el0t_64_sync+0x154/0x158
+[    2.733219] 
+[    2.733245] value changed: 0x00000000000001ea -> 0x0000000000000662
+[    2.733289] 
+[    2.733314] Reported by Kernel Concurrency Sanitizer on:
+[    2.733377] CPU: 2 UID: 0 PID: 119 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    2.733484] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    2.733522] Hardware name: linux,dummy-virt (DT)
+[    2.733563] ==================================================================
+[    2.785495] ==================================================================
+[    2.785716] BUG: KCSAN: data-race in sbpipe_read [sbpipe] / sbpipe_read [sbpipe]
+[    2.785929] 
+[    2.785969] write (marked) to 0xffff8000789d2060 of 8 bytes by task 129 on cpu 1:
+[    2.786028]  sbpipe_read+0x278/0x388 [sbpipe]
+[    2.788505]  vfs_read+0xdc/0x3d0
+[    2.788587]  ksys_read+0xfc/0x128
+[    2.788655]  __arm64_sys_read+0x40/0x50
+[    2.788725]  do_el0_svc+0xa0/0x178
+[    2.788853]  el0_svc+0x20/0x60
+[    2.789017]  el0t_64_sync_handler+0x98/0xdc
+[    2.789098]  el0t_64_sync+0x154/0x158
+[    2.789165] 
+[    2.789202] read to 0xffff8000789d2060 of 8 bytes by task 128 on cpu 0:
+[    2.789257]  sbpipe_read+0x268/0x388 [sbpipe]
+[    2.789372]  vfs_read+0xdc/0x3d0
+[    2.789439]  ksys_read+0xfc/0x128
+[    2.789504]  __arm64_sys_read+0x40/0x50
+[    2.789570]  do_el0_svc+0xa0/0x178
+[    2.789643]  el0_svc+0x20/0x60
+[    2.789702]  el0t_64_sync_handler+0x98/0xdc
+[    2.789800]  el0t_64_sync+0x154/0x158
+[    2.789872] 
+[    2.789899] Reported by Kernel Concurrency Sanitizer on:
+[    2.789965] CPU: 0 UID: 0 PID: 128 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    2.790074] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    2.790113] Hardware name: linux,dummy-virt (DT)
+[    2.790155] ==================================================================
+[    2.822072] sbpipe: da go
+[    2.883273] sbpipe: nap xong, major=254 capacity=4096
+[    3.033202] sbpipe: da go
+[    3.100589] sbpipe: nap xong, major=254 capacity=4096
+[    3.142294] ==================================================================
+[    3.142542] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    3.142722] 
+[    3.143002] write to 0xffff0000015ef803 of 53 bytes by task 154 on cpu 2:
+[    3.143067]  sbpipe_write+0x358/0x3cc [sbpipe]
+[    3.143194]  vfs_write+0x114/0x4a0
+[    3.143270]  ksys_write+0xfc/0x128
+[    3.143338]  __arm64_sys_write+0x40/0x50
+[    3.143405]  do_el0_svc+0xa0/0x178
+[    3.144132]  el0_svc+0x20/0x60
+[    3.144204]  el0t_64_sync_handler+0x98/0xdc
+[    3.144365]  el0t_64_sync+0x154/0x158
+[    3.144434] 
+[    3.144468] write to 0xffff0000015ef803 of 53 bytes by task 155 on cpu 1:
+[    3.144524]  sbpipe_write+0x358/0x3cc [sbpipe]
+[    3.144642]  vfs_write+0x114/0x4a0
+[    3.144918]  ksys_write+0xfc/0x128
+[    3.144987]  __arm64_sys_write+0x40/0x50
+[    3.145055]  do_el0_svc+0xa0/0x178
+[    3.145198]  el0_svc+0x20/0x60
+[    3.145341]  el0t_64_sync_handler+0x98/0xdc
+[    3.145419]  el0t_64_sync+0x154/0x158
+[    3.145517] 
+[    3.145546] Reported by Kernel Concurrency Sanitizer on:
+[    3.146065] CPU: 1 UID: 0 PID: 155 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.146197] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.146238] Hardware name: linux,dummy-virt (DT)
+[    3.146280] ==================================================================
+[    3.146920] ------------[ cut here ]------------
+[    3.146978] sbpipe: bat bien sai: wpos=5900 rpos=1754 capacity=4096
+[    3.147824] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#1: sbtest/155
+[    3.153652] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    3.154258] CPU: 1 UID: 0 PID: 155 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.154670] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.154991] Hardware name: linux,dummy-virt (DT)
+[    3.155201] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    3.155486] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    3.155919] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    3.156312] sp : ffff800080d7bc20
+[    3.156382] x29: ffff800080d7bc20 x28: 0000ffffbe552bc8 x27: ffff0000015ef803
+[    3.156955] x26: ffff8000789d4138 x25: 0000000000000035 x24: ffff0000015ef000
+[    3.157430] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    3.157927] x20: 00000000000006da x19: 000000000000170c x18: 0000000000000000
+[    3.158399] x17: 3d3d3d3d3d3d3d3d x16: 3d3d3d3d3d3d3d3d x15: 0000ffffbe552bfd
+[    3.159395] x14: 0000000000000000 x13: 3d736f7077203a69 x12: 6173206e65696220
+[    3.159900] x11: 656820747563205b x10: 000100000162f08b x9 : 000100000162f08f
+[    3.160374] x8 : 000100000162f088 x7 : ffffffffffffffff x6 : 0000000000000000
+[    3.160857] x5 : 0000000000000000 x4 : ffff8000809a27d0 x3 : 0000000000000000
+[    3.161333] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000100000000
+[    3.161819] Call trace:
+[    3.161983]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    3.162413]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    3.163039]  vfs_write+0x114/0x4a0
+[    3.163361]  ksys_write+0xfc/0x128
+[    3.163654]  __arm64_sys_write+0x40/0x50
+[    3.164047]  do_el0_svc+0xa0/0x178
+[    3.164397]  el0_svc+0x20/0x60
+[    3.164699]  el0t_64_sync_handler+0x98/0xdc
+[    3.165001]  el0t_64_sync+0x154/0x158
+[    3.165292] ---[ end trace 0000000000000000 ]---
+[    3.242212] sbpipe: da go
+[    3.315277] sbpipe: nap xong, major=254 capacity=4096
+[    3.358264] ==================================================================
+[    3.358544] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    3.359015] 
+[    3.359063] write (marked) to 0xffff8000789d2058 of 8 bytes by task 173 on cpu 2:
+[    3.359126]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    3.359254]  vfs_write+0x114/0x4a0
+[    3.359331]  ksys_write+0xfc/0x128
+[    3.359410]  __arm64_sys_write+0x40/0x50
+[    3.359483]  do_el0_svc+0xa0/0x178
+[    3.359606]  el0_svc+0x20/0x60
+[    3.359682]  el0t_64_sync_handler+0x98/0xdc
+[    3.359775]  el0t_64_sync+0x154/0x158
+[    3.359849] 
+[    3.359884] read to 0xffff8000789d2058 of 8 bytes by task 172 on cpu 1:
+[    3.359937]  sbpipe_write+0x90/0x3cc [sbpipe]
+[    3.360047]  vfs_write+0x114/0x4a0
+[    3.360113]  ksys_write+0xfc/0x128
+[    3.360175]  __arm64_sys_write+0x40/0x50
+[    3.360238]  do_el0_svc+0xa0/0x178
+[    3.360308]  el0_svc+0x20/0x60
+[    3.360363]  el0t_64_sync_handler+0x98/0xdc
+[    3.360434]  el0t_64_sync+0x154/0x158
+[    3.360495] 
+[    3.360520] value changed: 0x0000000000000efb -> 0x0000000000000f5e
+[    3.360562] 
+[    3.360585] Reported by Kernel Concurrency Sanitizer on:
+[    3.360645] CPU: 1 UID: 0 PID: 172 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.360770] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.360815] Hardware name: linux,dummy-virt (DT)
+[    3.360857] ==================================================================
+[    3.368560] ------------[ cut here ]------------
+[    3.368559] ------------[ cut here ]------------
+[    3.368840] sbpipe: bat bien sai: wpos=5878 rpos=1754 capacity=4096
+[    3.368968] sbpipe: bat bien sai: wpos=5895 rpos=1754 capacity=4096
+[    3.370260] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#1: sbtest/175
+[    3.370797] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#2: sbtest/174
+[    3.371680] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    3.372161] CPU: 2 UID: 0 PID: 174 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.372541] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.372682] Hardware name: linux,dummy-virt (DT)
+[    3.372759] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    3.373031] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    3.373410] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    3.373704] sp : ffff800080d73c20
+[    3.373859] x29: ffff800080d73c20 x28: 0000ffff9d1cfbc8 x27: ffff0000018b269a
+[    3.374239] x26: ffff8000789d4138 x25: 000000000000001e
+[    3.375241] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    3.375628] CPU: 1 UID: 0 PID: 175 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.376021] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.376161] Hardware name: linux,dummy-virt (DT)
+[    3.376218] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    3.376478] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    3.376878] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    3.377173] sp : ffff800080d6bc20
+[    3.377309] x29: ffff800080d6bc20 x28: 0000ffff9c9bfbc8 x27: ffff0000018b26f6
+[    3.377674] x26: ffff8000789d4138 x25: 0000000000000011 x24: ffff0000018b2000
+[    3.378135] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    3.378938] x20: 00000000000006da x19: 0000000000001707 x18: 0000000000000000
+[    3.379255] x17: 0000000000000000 x16: 0000000000000000 x15: 0000ffff9c9bfbd9
+[    3.379561] x14: 0000000000000000 x13: 3d736f7077203a69 x12: 6173206e65696220
+[    3.379881] x11: 656820747563205b x10: 000100000176000b x9 : 000100000176000f
+[    3.380193] x8 : 0001000001760008 x7 : ffffffffffffffff x6 : 0000000000000000
+[    3.380497] x5 : 0000000000000000 x4 : ffff8000809a2758 x3 : 0000000000000000
+[    3.380913] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000100000000
+[    3.381228] Call trace:
+[    3.381280]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    3.381686]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    3.382083]  vfs_write+0x114/0x4a0
+[    3.383642]  x24: ffff0000018b2000
+[    3.384051] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    3.384584] x20: 00000000000006da x19: 00000000000016f6 x18: 0000000000000000
+[    3.385119] x17: 0000000000000000 x16: 0000000000000000 x15: 0000ffff9d1cfbe6
+[    3.385595] x14: 0000000000000000 x13: 3d736f7077203a69 x12: 6173206e65696220
+[    3.386096] x11: 656820747563205b x10: 00010000015b708b x9 : 00010000015b708f
+[    3.382417]  ksys_write+0xfc/0x128
+[    3.386655]  __arm64_sys_write+0x40/0x50
+[    3.387086] x8 : 00010000015b7088
+[    3.387046]  do_el0_svc+0xa0/0x178
+[    3.387176]  x7 : ffffffffffffffff
+[    3.387428]  el0_svc+0x20/0x60
+[    3.387519]  x6 : 0000000000000000
+[    3.387652] 
+[    3.387805]  el0t_64_sync_handler+0x98/0xdc
+[    3.387865] x5 : 0000000000000000 x4 : ffff8000809a2810 x3 : 0000000000000000
+[    3.388200]  el0t_64_sync+0x154/0x158
+[    3.388188] 
+[    3.388579] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000100000000
+[    3.389090] Call trace:
+[    3.389239] ---[ end trace 0000000000000000 ]---
+[    3.389255]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    3.389724]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    3.390163]  vfs_write+0x114/0x4a0
+[    3.390489]  ksys_write+0xfc/0x128
+[    3.390849]  __arm64_sys_write+0x40/0x50
+[    3.391285]  do_el0_svc+0xa0/0x178
+[    3.391686]  el0_svc+0x20/0x60
+[    3.391979]  el0t_64_sync_handler+0x98/0xdc
+[    3.392271]  el0t_64_sync+0x154/0x158
+[    3.392561] ---[ end trace 0000000000000000 ]---
+[    3.570420] sbpipe: da go
+[    3.639889] sbpipe: nap xong, major=254 capacity=4096
+[    3.777840] ==================================================================
+[    3.778073] BUG: KCSAN: data-race in sbpipe_read [sbpipe] / sbpipe_write [sbpipe]
+[    3.778247] 
+[    3.778294] write (marked) to 0xffff8000789d2060 of 8 bytes by task 200 on cpu 1:
+[    3.778369]  sbpipe_read+0x278/0x388 [sbpipe]
+[    3.778931]  vfs_read+0xdc/0x3d0
+[    3.779216]  ksys_read+0xfc/0x128
+[    3.779287]  __arm64_sys_read+0x40/0x50
+[    3.779358]  do_el0_svc+0xa0/0x178
+[    3.779440]  el0_svc+0x20/0x60
+[    3.779504]  el0t_64_sync_handler+0x98/0xdc
+[    3.779578]  el0t_64_sync+0x154/0x158
+[    3.779650] 
+[    3.779686] read to 0xffff8000789d2060 of 8 bytes by task 197 on cpu 2:
+[    3.779759]  sbpipe_write+0x9c/0x3cc [sbpipe]
+[    3.779887]  vfs_write+0x114/0x4a0
+[    3.779960]  ksys_write+0xfc/0x128
+[    3.780028]  __arm64_sys_write+0x40/0x50
+[    3.780098]  do_el0_svc+0xa0/0x178
+[    3.780180]  el0_svc+0x20/0x60
+[    3.780241]  el0t_64_sync_handler+0x98/0xdc
+[    3.780316]  el0t_64_sync+0x154/0x158
+[    3.780384] 
+[    3.780409] value changed: 0x0000000000003e0b -> 0x00000000000041cb
+[    3.780453] 
+[    3.780477] Reported by Kernel Concurrency Sanitizer on:
+[    3.780539] CPU: 2 UID: 0 PID: 197 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.780645] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.780683] Hardware name: linux,dummy-virt (DT)
+[    3.780724] ==================================================================
+[    3.791012] ==================================================================
+[    3.791204] BUG: KCSAN: data-race in sbpipe_read [sbpipe] / sbpipe_read [sbpipe]
+[    3.791379] 
+[    3.791417] write (marked) to 0xffff8000789d2060 of 8 bytes by task 202 on cpu 3:
+[    3.791476]  sbpipe_read+0x278/0x388 [sbpipe]
+[    3.791594]  vfs_read+0xdc/0x3d0
+[    3.791666]  ksys_read+0xfc/0x128
+[    3.791734]  __arm64_sys_read+0x40/0x50
+[    3.791834]  do_el0_svc+0xa0/0x178
+[    3.791916]  el0_svc+0x20/0x60
+[    3.791980]  el0t_64_sync_handler+0x98/0xdc
+[    3.792053]  el0t_64_sync+0x154/0x158
+[    3.792118] 
+[    3.792152] read to 0xffff8000789d2060 of 8 bytes by task 203 on cpu 0:
+[    3.792207]  sbpipe_read+0x68/0x388 [sbpipe]
+[    3.792321]  vfs_read+0xdc/0x3d0
+[    3.792389]  ksys_read+0xfc/0x128
+[    3.792454]  __arm64_sys_read+0x40/0x50
+[    3.792528]  do_el0_svc+0xa0/0x178
+[    3.792604]  el0_svc+0x20/0x60
+[    3.792664]  el0t_64_sync_handler+0x98/0xdc
+[    3.792735]  el0t_64_sync+0x154/0x158
+[    3.792829] 
+[    3.792863] value changed: 0x00000000000067cb -> 0x0000000000006e4b
+[    3.792910] 
+[    3.792937] Reported by Kernel Concurrency Sanitizer on:
+[    3.793000] CPU: 0 UID: 0 PID: 203 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.793110] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.793152] Hardware name: linux,dummy-virt (DT)
+[    3.795493] ==================================================================
+[    3.797142] ==================================================================
+[    3.797385] BUG: KCSAN: data-race in sbpipe_read [sbpipe] / sbpipe_write [sbpipe]
+[    3.797633] 
+[    3.797685] write (marked) to 0xffff8000789d2058 of 8 bytes by task 196 on cpu 1:
+[    3.797814]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    3.797999]  vfs_write+0x114/0x4a0
+[    3.798112]  ksys_write+0xfc/0x128
+[    3.798212]  __arm64_sys_write+0x40/0x50
+[    3.798318]  do_el0_svc+0xa0/0x178
+[    3.800183]  el0_svc+0x20/0x60
+[    3.800383]  el0t_64_sync_handler+0x98/0xdc
+[    3.800507]  el0t_64_sync+0x154/0x158
+[    3.800650] 
+[    3.800689] read to 0xffff8000789d2058 of 8 bytes by task 202 on cpu 3:
+[    3.800770]  sbpipe_read+0x13c/0x388 [sbpipe]
+[    3.800899]  vfs_read+0xdc/0x3d0
+[    3.800970]  ksys_read+0xfc/0x128
+[    3.801038]  __arm64_sys_read+0x40/0x50
+[    3.801147]  do_el0_svc+0xa0/0x178
+[    3.801236]  el0_svc+0x20/0x60
+[    3.801299]  el0t_64_sync_handler+0x98/0xdc
+[    3.801369]  el0t_64_sync+0x154/0x158
+[    3.801433] 
+[    3.801459] value changed: 0x000000000000838b -> 0x00000000000092cb
+[    3.801501] 
+[    3.801526] Reported by Kernel Concurrency Sanitizer on:
+[    3.801585] CPU: 3 UID: 0 PID: 202 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.801691] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.801735] Hardware name: linux,dummy-virt (DT)
+[    3.801805] ==================================================================
+[    3.803817] ------------[ cut here ]------------
+[    3.803856] ------------[ cut here ]------------
+[    3.803973] sbpipe: bat bien sai: wpos=41739 rpos=37579 capacity=4096
+[    3.803937] sbpipe: bat bien sai: wpos=41803 rpos=37579 capacity=4096
+[    3.804788] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#0: sbtest/199
+[    3.804727] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#3: sbtest/198
+[    3.805238] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    3.805607] CPU: 0 UID: 0 PID: 199 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.805923] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.806055] Hardware name: linux,dummy-virt (DT)
+[    3.806188] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    3.806359] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    3.811218] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    3.811524] sp : ffff800080c1bc20
+[    3.811569] x29: ffff800080c1bc20 x28: 0000ffff8b7a3be8 x27: ffff0000015ef30b
+[    3.811944] x26: ffff8000789d4138 x25: 0000000000000040 x24: ffff0000015ef000
+[    3.812350] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    3.812676] x20: 00000000000092cb x19: 000000000000a34b
+[    3.812796] Modules linked in:
+[    3.812860]  x18: 0000000000000000
+[    3.812992]  sbpipe(O)
+[    3.813034] 
+[    3.813313]  [last unloaded: sbpipe(O)]
+[    3.814123] x17: 0000000000000000 x16: 0000000000000000 x15: 0000ffff8b7a3c28
+[    3.815189] CPU: 3 UID: 0 PID: 198 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.815827] x14: 0000000000000000 x13: 3d736f7077203a69
+[    3.815537] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.816120] Hardware name: linux,dummy-virt (DT)
+[    3.816332]  x12: 6173206e65696220
+[    3.816262] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    3.816508] 
+[    3.816557] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    3.817190] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    3.818226] x11: 656820747563205b x10: 00010000015fda0b x9 : 00010000015fda0f
+[    3.818693] x8 : 00010000015fda08
+[    3.818715] sp : ffff800080d1bc20
+[    3.818912]  x7 : ffffffffffffffff
+[    3.818962] x29: ffff800080d1bc20
+[    3.819082]  x6 : 0000000000000000
+[    3.819128]  x28: 0000ffff8bfb3be8
+[    3.819237] 
+[    3.819284]  x27: ffff0000015ef28b
+[    3.819431] x5 : 0000000000000000
+[    3.819480] x26: ffff8000789d4138
+[    3.819576]  x4 : ffff8000809a2840 x3 : 0000000000000000
+[    3.819762]  x25: 0000000000000040
+[    3.819894] 
+[    3.819941] x2 : 0000000000000000
+[    3.819977]  x24: ffff0000015ef000
+[    3.820080]  x1 : 0000000000000000 x0 : 0000000100000000
+[    3.820260] 
+[    3.820384] x23: ffff8000789d21ec
+[    3.820426] Call trace:
+[    3.820440]  x22: ffff8000789d2000 x21: 0000000000001000
+[    3.820776] x20: 00000000000092cb
+[    3.820709]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    3.820953]  x19: 000000000000a30b x18: 0000000000000000
+[    3.821175]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    3.821377] x17: 0000000000000000 x16: 0000000000000000 x15: 0000ffff8bfb3c28
+[    3.821604]  vfs_write+0x114/0x4a0
+[    3.821887] x14: 0000000000000000
+[    3.821900]  ksys_write+0xfc/0x128
+[    3.822069]  x13: 3d736f7077203a69 x12: 6173206e65696220
+[    3.822198]  __arm64_sys_write+0x40/0x50
+[    3.822766]  do_el0_svc+0xa0/0x178
+[    3.823119]  el0_svc+0x20/0x60
+[    3.822428] x11: 656820747563205b x10: 00010000015fe54b
+[    3.823416]  el0t_64_sync_handler+0x98/0xdc
+[    3.823529]  x9 : 00010000015fe54f
+[    3.823696]  el0t_64_sync+0x154/0x158
+[    3.823722] 
+[    3.823898] x8 : 00010000015fe548 x7 : ffffffffffffffff
+[    3.824114] ---[ end trace 0000000000000000 ]---
+[    3.824214]  x6 : 0000000000000000
+[    3.824538] x5 : 0000000000000000 x4 : ffff8000809a2848 x3 : 0000000000000000
+[    3.825054] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000100000000
+[    3.825542] Call trace:
+[    3.825702]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    3.826141]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    3.826556]  vfs_write+0x114/0x4a0
+[    3.826896]  ksys_write+0xfc/0x128
+[    3.827316]  __arm64_sys_write+0x40/0x50
+[    3.827686]  do_el0_svc+0xa0/0x178
+[    3.827994]  el0_svc+0x20/0x60
+[    3.828273]  el0t_64_sync_handler+0x98/0xdc
+[    3.828561]  el0t_64_sync+0x154/0x158
+[    3.828858] ---[ end trace 0000000000000000 ]---
+[    3.853887] sbpipe: da go
+[    3.929078] sbpipe: nap xong, major=254 capacity=4096
+[    3.968854] ==================================================================
+[    3.970038] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    3.970237] 
+[    3.970281] write (marked) to 0xffff8000789d2058 of 8 bytes by task 210 on cpu 1:
+[    3.970360]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    3.970531]  vfs_write+0x114/0x4a0
+[    3.970613]  ksys_write+0xfc/0x128
+[    3.970858]  __arm64_sys_write+0x40/0x50
+[    3.970966]  do_el0_svc+0xa0/0x178
+[    3.971063]  el0_svc+0x20/0x60
+[    3.971130]  el0t_64_sync_handler+0x98/0xdc
+[    3.971203]  el0t_64_sync+0x154/0x158
+[    3.971269] 
+[    3.971302] read to 0xffff8000789d2058 of 8 bytes by task 212 on cpu 0:
+[    3.971354]  sbpipe_write+0x2b8/0x3cc [sbpipe]
+[    3.971469]  vfs_write+0x114/0x4a0
+[    3.971537]  ksys_write+0xfc/0x128
+[    3.971603]  __arm64_sys_write+0x40/0x50
+[    3.971714]  do_el0_svc+0xa0/0x178
+[    3.971817]  el0_svc+0x20/0x60
+[    3.971880]  el0t_64_sync_handler+0x98/0xdc
+[    3.972014]  el0t_64_sync+0x154/0x158
+[    3.972109] 
+[    3.972139] value changed: 0x0000000000000294 -> 0x00000000000002c4
+[    3.974508] 
+[    3.974539] Reported by Kernel Concurrency Sanitizer on:
+[    3.974688] CPU: 0 UID: 0 PID: 212 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    3.975022] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    3.975065] Hardware name: linux,dummy-virt (DT)
+[    3.975108] ==================================================================
+[    3.996966] ==================================================================
+[    3.997189] BUG: KCSAN: data-race in __delay_cycles / ipi_handler
+[    3.997306] 
+[    3.997350] read (marked) to 0xffff000000cfc388 of 8 bytes by interrupt on cpu 2:
+[    3.997413]  __delay_cycles+0x50/0x90
+[    3.997508]  __delay+0x14/0xc4
+[    3.997592]  __udelay+0x38/0x44
+[    3.997674]  kcsan_setup_watchpoint+0x1b0/0x534
+[    3.997799]  __tsan_unaligned_write4+0x160/0x198
+[    3.997884]  ipi_handler+0xb4/0x148
+[    3.997959]  handle_percpu_devid_irq+0x138/0x208
+[    3.998034]  handle_irq_desc+0x70/0x88
+[    3.998113]  generic_handle_domain_irq+0x14/0x1c
+[    3.998196]  gic_handle_irq+0x5c/0x10c
+[    3.998261]  call_on_irq_stack+0x30/0x4c
+[    3.998332]  do_interrupt_handler+0xb8/0xc8
+[    3.998409]  el1_interrupt+0x38/0x58
+[    3.999260]  el1h_64_irq_handler+0x14/0x1c
+[    3.999346]  el1h_64_irq+0x6c/0x70
+[    3.999413]  default_idle_call+0x24/0x34
+[    3.999490]  do_idle+0xa4/0xbc
+[    3.999573]  cpu_startup_entry+0x34/0x38
+[    3.999656]  secondary_start_kernel+0x1d8/0x20c
+[    4.000105]  __secondary_switched+0x74/0x78
+[    4.000203] 
+[    4.000235] write to 0xffff000000cfc38c of 4 bytes by interrupt on cpu 2:
+[    4.000290]  ipi_handler+0xb4/0x148
+[    4.000364]  handle_percpu_devid_irq+0x138/0x208
+[    4.000435]  handle_irq_desc+0x70/0x88
+[    4.000512]  generic_handle_domain_irq+0x14/0x1c
+[    4.000594]  gic_handle_irq+0x5c/0x10c
+[    4.000658]  call_on_irq_stack+0x30/0x4c
+[    4.000729]  do_interrupt_handler+0xb8/0xc8
+[    4.000846]  el1_interrupt+0x38/0x58
+[    4.000917]  el1h_64_irq_handler+0x14/0x1c
+[    4.000988]  el1h_64_irq+0x6c/0x70
+[    4.001051]  default_idle_call+0x24/0x34
+[    4.001126]  do_idle+0xa4/0xbc
+[    4.001208]  cpu_startup_entry+0x34/0x38
+[    4.001292]  secondary_start_kernel+0x1d8/0x20c
+[    4.001368]  __secondary_switched+0x74/0x78
+[    4.001451] 
+[    4.001477] Reported by Kernel Concurrency Sanitizer on:
+[    4.001540] CPU: 2 UID: 0 PID: 0 Comm: swapper/2 Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    4.001646] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    4.001684] Hardware name: linux,dummy-virt (DT)
+[    4.001725] ==================================================================
+[    4.007852] ------------[ cut here ]------------
+[    4.007937] sbpipe: bat bien sai: wpos=12777 rpos=8617 capacity=4096
+[    4.010841] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#0: sbtest/217
+[    4.011635] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    4.012179] CPU: 0 UID: 0 PID: 217 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    4.012576] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    4.012737] Hardware name: linux,dummy-virt (DT)
+[    4.012925] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    4.013210] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    4.013609] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    4.013946] sp : ffff800080c23c20
+[    4.014102] x29: ffff800080c23c20 x28: 0000ffffa22acbe8 x27: ffff0000015eb0a9
+[    4.015601] x26: ffff8000789d4138 x25: 0000000000000040 x24: ffff0000015eb000
+[    4.016475] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    4.017923] x20: 00000000000021a9 x19: 00000000000031e9 x18: 0000000000000000
+[    4.019196] x17: 0000000000000000 x16: 0000000000000000 x15: 0000ffffa22acc28
+[    4.019672] x14: 0000000000000000 x13: 3d736f7077203a69 x12: 6173206e65696220
+[    4.022719] x11: 656820747563205b x10: 000100000176438b x9 : 000100000176438f
+[    4.024175] x8 : 0001000001764388 x7 : ffffffffffffffff x6 : 0000000000000000
+[    4.024652] x5 : 0000000000000000 x4 : ffff8000809a2778 x3 : 0000000000000000
+[    4.026076] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000100000000
+[    4.027059] Call trace:
+[    4.027232]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    4.027686]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    4.028112]  vfs_write+0x114/0x4a0
+[    4.028410]  ksys_write+0xfc/0x128
+[    4.028695]  __arm64_sys_write+0x40/0x50
+[    4.029071]  do_el0_svc+0xa0/0x178
+[    4.029365]  el0_svc+0x20/0x60
+[    4.029647]  el0t_64_sync_handler+0x98/0xdc
+[    4.029954]  el0t_64_sync+0x154/0x158
+[    4.030249] ---[ end trace 0000000000000000 ]---
+[    4.082512] sbpipe: da go
+[    4.148529] sbpipe: nap xong, major=254 capacity=4096
+[    4.273298] sbpipe: da go
+[    4.343416] sbpipe: nap xong, major=254 capacity=4096
+[    4.394763] ==================================================================
+[    4.395456] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    4.395528] ------------[ cut here ]------------
+[    4.395639] 
+[    4.395637] sbpipe: bat bien sai: wpos=9272 rpos=5132 capacity=4096
+[    4.395681] write (marked) to 0xffff8000789d2058 of 8 bytes by task 250 on cpu 1:
+[    4.395739]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    4.395896]  vfs_write+0x114/0x4a0
+[    4.395980]  ksys_write+0xfc/0x128
+[    4.396049]  __arm64_sys_write+0x40/0x50
+[    4.396119]  do_el0_svc+0xa0/0x178
+[    4.396200]  el0_svc+0x20/0x60
+[    4.396264]  el0t_64_sync_handler+0x98/0xdc
+[    4.396336]  el0t_64_sync+0x154/0x158
+[    4.396399] 
+[    4.396432] read to 0xffff8000789d2058 of 8 bytes by task 249 on cpu 0:
+[    4.396486]  sbpipe_write+0x2b8/0x3cc [sbpipe]
+[    4.396605]  vfs_write+0x114/0x4a0
+[    4.396673]  ksys_write+0xfc/0x128
+[    4.396522] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#1: sbtest/250
+[    4.396740]  __arm64_sys_write+0x40/0x50
+[    4.396845]  do_el0_svc+0xa0/0x178
+[    4.396939]  el0_svc+0x20/0x60
+[    4.397005]  el0t_64_sync_handler+0x98/0xdc
+[    4.397079]  el0t_64_sync+0x154/0x158
+[    4.397158] 
+[    4.397191] value changed: 0x0000000000001d1a -> 0x0000000000001d93
+[    4.397242] 
+[    4.397269] Reported by Kernel Concurrency Sanitizer on:
+[    4.397342] CPU: 0 UID: 0 PID: 249 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    4.397494] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    4.397537] Hardware name: linux,dummy-virt (DT)
+[    4.397585] ==================================================================
+[    4.400851] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    4.402377] CPU: 1 UID: 0 PID: 250 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    4.402920] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    4.403118] Hardware name: linux,dummy-virt (DT)
+[    4.403282] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    4.403587] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    4.404040] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    4.404351] sp : ffff800080c93c20
+[    4.404505] x29: ffff800080c93c20 x28: 0000ffff9ccabbc8 x27: ffff000000c51152
+[    4.405024] x26: ffff8000789d4138 x25: 0000000000000039 x24: ffff000000c51000
+[    4.405528] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    4.406023] x20: 000000000000140c x19: 0000000000002438 x18: 0000000000000000
+[    4.407415] x17: 0000000000000000 x16: 0000000000000000 x15: 0000ffff9ccabc01
+[    4.408046] x14: 0000000000000000 x13: 3d736f7077203a69 x12: 6173206e65696220
+[    4.408550] x11: 656820747563205b x10: 0001000000dada0b x9 : 0001000000dada0f
+[    4.409059] x8 : 0001000000dada08 x7 : ffffffffffffffff x6 : 0000000000000000
+[    4.409575] x5 : 0000000000000000 x4 : ffff8000809a27c0 x3 : 0000000000000000
+[    4.410069] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000100000000
+[    4.410545] Call trace:
+[    4.410970]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    4.411424]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    4.411839]  vfs_write+0x114/0x4a0
+[    4.412138]  ksys_write+0xfc/0x128
+[    4.412435]  __arm64_sys_write+0x40/0x50
+[    4.412729]  do_el0_svc+0xa0/0x178
+[    4.413134]  el0_svc+0x20/0x60
+[    4.413419]  el0t_64_sync_handler+0x98/0xdc
+[    4.413722]  el0t_64_sync+0x154/0x158
+[    4.414046] ---[ end trace 0000000000000000 ]---
+[    4.493664] ==================================================================
+[    4.493970] BUG: KCSAN: data-race in sbpipe_read [sbpipe] / sbpipe_read [sbpipe]
+[    4.494156] 
+[    4.494207] write (marked) to 0xffff8000789d2060 of 8 bytes by task 256 on cpu 1:
+[    4.494265]  sbpipe_read+0x278/0x388 [sbpipe]
+[    4.494387]  vfs_read+0xdc/0x3d0
+[    4.495692]  ksys_read+0xfc/0x128
+[    4.496044]  __arm64_sys_read+0x40/0x50
+[    4.496125]  do_el0_svc+0xa0/0x178
+[    4.496208]  el0_svc+0x20/0x60
+[    4.496274]  el0t_64_sync_handler+0x98/0xdc
+[    4.496345]  el0t_64_sync+0x154/0x158
+[    4.496410] 
+[    4.496446] read to 0xffff8000789d2060 of 8 bytes by task 257 on cpu 3:
+[    4.496501]  sbpipe_read+0x68/0x388 [sbpipe]
+[    4.496625]  vfs_read+0xdc/0x3d0
+[    4.496691]  ksys_read+0xfc/0x128
+[    4.496782]  __arm64_sys_read+0x40/0x50
+[    4.496862]  do_el0_svc+0xa0/0x178
+[    4.496939]  el0_svc+0x20/0x60
+[    4.497000]  el0t_64_sync_handler+0x98/0xdc
+[    4.497071]  el0t_64_sync+0x154/0x158
+[    4.497137] 
+[    4.497163] value changed: 0x000000000000487f -> 0x0000000000004b3f
+[    4.497206] 
+[    4.497230] Reported by Kernel Concurrency Sanitizer on:
+[    4.497301] CPU: 3 UID: 0 PID: 257 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    4.497411] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    4.497455] Hardware name: linux,dummy-virt (DT)
+[    4.497496] ==================================================================
+[    4.529980] sbpipe: da go
+[    4.592080] sbpipe: nap xong, major=254 capacity=4096
+[    4.681328] ==================================================================
+[    4.681557] BUG: KCSAN: data-race in __delay_cycles / ipi_handler
+[    4.681673] 
+[    4.681704] read (marked) to 0xffff000000cfc388 of 8 bytes by interrupt on cpu 2:
+[    4.681798]  __delay_cycles+0x50/0x90
+[    4.681897]  __delay+0x14/0xc4
+[    4.681978]  __udelay+0x38/0x44
+[    4.682059]  kcsan_setup_watchpoint+0x1b0/0x534
+[    4.682156]  __tsan_unaligned_write4+0x160/0x198
+[    4.682231]  ipi_handler+0xb4/0x148
+[    4.682301]  handle_percpu_devid_irq+0x138/0x208
+[    4.682374]  handle_irq_desc+0x70/0x88
+[    4.682502]  generic_handle_domain_irq+0x14/0x1c
+[    4.682592]  gic_handle_irq+0x5c/0x10c
+[    4.682658]  do_interrupt_handler+0x74/0xc8
+[    4.683120]  el1_interrupt+0x38/0x58
+[    4.683207]  el1h_64_irq_handler+0x14/0x1c
+[    4.683279]  el1h_64_irq+0x6c/0x70
+[    4.683342]  handle_softirqs+0x98/0x224
+[    4.683429]  __do_softirq+0x10/0x18
+[    4.683494]  ____do_softirq+0xc/0x14
+[    4.683565]  call_on_irq_stack+0x30/0x4c
+[    4.683635]  do_softirq_own_stack+0x18/0x20
+[    4.683707]  irq_exit_rcu+0x98/0xbc
+[    4.683820]  el1_interrupt+0x3c/0x58
+[    4.683888]  el1h_64_irq_handler+0x14/0x1c
+[    4.683958]  el1h_64_irq+0x6c/0x70
+[    4.684021]  default_idle_call+0x24/0x34
+[    4.684096]  do_idle+0xa4/0xbc
+[    4.684178]  cpu_startup_entry+0x30/0x38
+[    4.684260]  secondary_start_kernel+0x1d8/0x20c
+[    4.684350]  __secondary_switched+0x74/0x78
+[    4.684453] 
+[    4.684480] write to 0xffff000000cfc38c of 4 bytes by interrupt on cpu 2:
+[    4.684535]  ipi_handler+0xb4/0x148
+[    4.684606]  handle_percpu_devid_irq+0x138/0x208
+[    4.684675]  handle_irq_desc+0x70/0x88
+[    4.684774]  generic_handle_domain_irq+0x14/0x1c
+[    4.684867]  gic_handle_irq+0x5c/0x10c
+[    4.684934]  do_interrupt_handler+0x74/0xc8
+[    4.685012]  el1_interrupt+0x38/0x58
+[    4.685077]  el1h_64_irq_handler+0x14/0x1c
+[    4.685145]  el1h_64_irq+0x6c/0x70
+[    4.685207]  handle_softirqs+0x98/0x224
+[    4.685289]  __do_softirq+0x10/0x18
+[    4.685350]  ____do_softirq+0xc/0x14
+[    4.685418]  call_on_irq_stack+0x30/0x4c
+[    4.685487]  do_softirq_own_stack+0x18/0x20
+[    4.685558]  irq_exit_rcu+0x98/0xbc
+[    4.685639]  el1_interrupt+0x3c/0x58
+[    4.685702]  el1h_64_irq_handler+0x14/0x1c
+[    4.685803]  el1h_64_irq+0x6c/0x70
+[    4.685872]  default_idle_call+0x24/0x34
+[    4.686323]  do_idle+0xa4/0xbc
+[    4.686414]  cpu_startup_entry+0x30/0x38
+[    4.686543]  secondary_start_kernel+0x1d8/0x20c
+[    4.686623]  __secondary_switched+0x74/0x78
+[    4.686800] 
+[    4.687030] Reported by Kernel Concurrency Sanitizer on:
+[    4.687108] CPU: 2 UID: 0 PID: 0 Comm: swapper/2 Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    4.687223] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    4.687263] Hardware name: linux,dummy-virt (DT)
+[    4.687335] ==================================================================
+[    4.717307] ------------[ cut here ]------------
+[    4.717334] ------------[ cut here ]------------
+[    4.717512] sbpipe: bat bien sai: wpos=21746 rpos=17586 capacity=4096
+[    4.717668] sbpipe: bat bien sai: wpos=21810 rpos=17586 capacity=4096
+[    4.724290] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#0: sbtest/271
+[    4.725340] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    4.726174] CPU: 0 UID: 0 PID: 271 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    4.727776] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#2: sbtest/274
+[    4.728282] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    4.728809] CPU: 2 UID: 0 PID: 274 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    4.729112] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    4.729253] Hardware name: linux,dummy-virt (DT)
+[    4.729397] pstate: 80000005 (Nzcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    4.729669] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    4.731075] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    4.729982] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    4.731489] Hardware name: linux,dummy-virt (DT)
+[    4.731566] sp : ffff800080d1bc20
+[    4.731778] x29: ffff800080d1bc20
+[    4.731699] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    4.731942]  x28: 0000ffffb77d9be8 x27: ffff0000018b74f2
+[    4.732249] x26: ffff8000789d4138 x25: 0000000000000040 x24: ffff0000018b7000
+[    4.732307] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    4.734680] x23: ffff8000789d21ec x22: ffff8000789d2000
+[    4.735079] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    4.735227]  x21: 0000000000001000
+[    4.735396] sp : ffff800080dabc20
+[    4.735530] x29: ffff800080dabc20
+[    4.735549] 
+[    4.735680] x20: 00000000000044b2
+[    4.735730]  x28: 0000ffffb9009be8
+[    4.735739]  x19: 0000000000005532
+[    4.735915]  x27: ffff0000018b7372
+[    4.736055]  x18: 0000000000000000
+[    4.736067] 
+[    4.736220] x26: ffff8000789d4138
+[    4.736252] 
+[    4.736280]  x25: 0000000000000040 x24: ffff0000018b7000
+[    4.736515] x17: 0000000000000000
+[    4.736600] 
+[    4.736648] x23: ffff8000789d21ec x22: ffff8000789d2000
+[    4.736824]  x16: 0000000000000000
+[    4.736846]  x21: 0000000000001000
+[    4.737023]  x15: 0000000000000000
+[    4.737135] x20: 00000000000044b2
+[    4.737183] 
+[    4.737312] x14: 0000930c301b7e63
+[    4.737329]  x19: 00000000000054f2
+[    4.737371]  x13: 00409c4f02a58321 x12: 00000000d2a81d91
+[    4.737605]  x18: 0000000000000000
+[    4.737661] 
+[    4.737770] 
+[    4.737789] x11: 00000000000000c0 x10: 00010000015b168b x9 : 00010000015b168f
+[    4.737974] x17: 0000000000000000
+[    4.738424] 
+[    4.738421]  x16: 0000000000000000 x15: 0000ffffb9009c28
+[    4.738695] x14: 0000000000000000 x13: 3d736f7077203a69
+[    4.738864] x8 : 00010000015b1688
+[    4.738983]  x12: 6173206e65696220
+[    4.739041]  x7 : ffffffffffffffff
+[    4.739177] 
+[    4.739196]  x6 : 0000000000000000
+[    4.739356] x11: 656820747563205b x10: 00010000015b21cb
+[    4.739510] x5 : 0000000000000000 x4 : ffff8000809a27e0
+[    4.739643]  x9 : 00010000015b21cf
+[    4.739698]  x3 : 0000000000000000
+[    4.739983] 
+[    4.740096] 
+[    4.740138] x2 : 0000000000000000 x1 : 0000000000000000
+[    4.740320] x8 : 00010000015b21c8
+[    4.740394]  x0 : 0000000000000010
+[    4.740578] Call trace:
+[    4.740538]  x7 : ffffffffffffffff x6 : 0000000000000000
+[    4.740766]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    4.740989] x5 : 0000000000000000 x4 : ffff8000809a27e8 x3 : 0000000000000000
+[    4.741240]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    4.741471] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000100000000
+[    4.741682]  vfs_write+0x114/0x4a0
+[    4.741927] 
+[    4.741988] Call trace:
+[    4.742071]  ksys_write+0xfc/0x128
+[    4.742158]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    4.742478]  __arm64_sys_write+0x40/0x50
+[    4.742738]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    4.743013]  do_el0_svc+0xa0/0x178
+[    4.743279]  vfs_write+0x114/0x4a0
+[    4.743338]  el0_svc+0x20/0x60
+[    4.743604]  el0t_64_sync_handler+0x98/0xdc
+[    4.743616]  ksys_write+0xfc/0x128
+[    4.744134]  __arm64_sys_write+0x40/0x50
+[    4.744261]  el0t_64_sync+0x154/0x158
+[    4.744453] ---[ end trace 0000000000000000 ]---
+[    4.744461]  do_el0_svc+0xa0/0x178
+[    4.744896]  el0_svc+0x20/0x60
+[    4.745186]  el0t_64_sync_handler+0x98/0xdc
+[    4.745483]  el0t_64_sync+0x154/0x158
+[    4.745804] ---[ end trace 0000000000000000 ]---
+[    4.769985] sbpipe: da go
+[    4.848508] sbpipe: nap xong, major=254 capacity=4096
+[    4.903425] ==================================================================
+[    4.903679] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    4.903891] 
+[    4.903934] write to 0xffff0000018b4e2b of 22 bytes by task 285 on cpu 1:
+[    4.903991]  sbpipe_write+0x358/0x3cc [sbpipe]
+[    4.904113]  vfs_write+0x114/0x4a0
+[    4.904188]  ksys_write+0xfc/0x128
+[    4.904256]  __arm64_sys_write+0x40/0x50
+[    4.904323]  do_el0_svc+0xa0/0x178
+[    4.904400]  el0_svc+0x20/0x60
+[    4.904463]  el0t_64_sync_handler+0x98/0xdc
+[    4.904533]  el0t_64_sync+0x154/0x158
+[    4.904655] 
+[    4.904713] write to 0xffff0000018b4e2b of 34 bytes by task 284 on cpu 0:
+[    4.904797]  sbpipe_write+0x358/0x3cc [sbpipe]
+[    4.904913]  vfs_write+0x114/0x4a0
+[    4.904990]  ksys_write+0xfc/0x128
+[    4.905058]  __arm64_sys_write+0x40/0x50
+[    4.905128]  do_el0_svc+0xa0/0x178
+[    4.905203]  el0_svc+0x20/0x60
+[    4.905263]  el0t_64_sync_handler+0x98/0xdc
+[    4.905333]  el0t_64_sync+0x154/0x158
+[    4.905397] 
+[    4.905423] Reported by Kernel Concurrency Sanitizer on:
+[    4.905497] CPU: 0 UID: 0 PID: 284 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    4.905606] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    4.905644] Hardware name: linux,dummy-virt (DT)
+[    4.905685] ==================================================================
+[    4.907340] ------------[ cut here ]------------
+[    4.907516] sbpipe: bat bien sai: wpos=4128 rpos=0 capacity=4096
+[    4.908329] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#0: sbtest/284
+[    4.910282] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    4.911521] CPU: 0 UID: 0 PID: 284 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    4.911993] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    4.912177] Hardware name: linux,dummy-virt (DT)
+[    4.912346] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    4.912662] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    4.913113] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    4.913555] sp : ffff800080db3c20
+[    4.913635] x29: ffff800080db3c20 x28: 0000ffff96324bc8 x27: ffff0000018b4e2b
+[    4.914180] x26: ffff8000789d4138 x25: 0000000000000022 x24: ffff0000018b4000
+[    4.914816] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    4.915698] x20: 0000000000000000 x19: 0000000000001020 x18: 0000000000000000
+[    4.916474] x17: 3d3d3d3d3d3d3d3d x16: 3d3d3d3d3d3d3d3d x15: 0000ffff96324bea
+[    4.917564] x14: 0000000000000000 x13: 3d736f7077203a69 x12: 6173206e65696220
+[    4.918100] x11: 656820747563205b x10: 00010000015b168b x9 : 00010000015b168f
+[    4.918634] x8 : 00010000015b1688 x7 : ffffffffffffffff x6 : 0000000000000000
+[    4.919451] x5 : 0000000000000000 x4 : ffff8000809a27e0 x3 : 0000000000000000
+[    4.919962] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000100000000
+[    4.920440] Call trace:
+[    4.920611]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    4.922755]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    4.923265]  vfs_write+0x114/0x4a0
+[    4.923564]  ksys_write+0xfc/0x128
+[    4.923941]  __arm64_sys_write+0x40/0x50
+[    4.924231]  do_el0_svc+0xa0/0x178
+[    4.924526]  el0_svc+0x20/0x60
+[    4.924886]  el0t_64_sync_handler+0x98/0xdc
+[    4.925268]  el0t_64_sync+0x154/0x158
+[    4.925563] ---[ end trace 0000000000000000 ]---
+[    5.042510] sbpipe: da go
+[    5.116035] sbpipe: nap xong, major=254 capacity=4096
+[    5.260026] sbpipe: da go
+[    5.329463] sbpipe: nap xong, major=254 capacity=4096
+[    5.442621] ------------[ cut here ]------------
+[    5.445216] sbpipe: bat bien sai: wpos=10160 rpos=6000 capacity=4096
+[    5.447276] ==================================================================
+[    5.447501] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    5.447674] 
+[    5.447712] write (marked) to 0xffff8000789d2058 of 8 bytes by task 327 on cpu 2:
+[    5.447796]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    5.447919]  vfs_write+0x114/0x4a0
+[    5.447993]  ksys_write+0xfc/0x128
+[    5.448062]  __arm64_sys_write+0x40/0x50
+[    5.448132]  do_el0_svc+0xa0/0x178
+[    5.448210]  el0_svc+0x20/0x60
+[    5.448273]  el0t_64_sync_handler+0x98/0xdc
+[    5.448342]  el0t_64_sync+0x154/0x158
+[    5.448407] 
+[    5.448440] read to 0xffff8000789d2058 of 8 bytes by task 328 on cpu 0:
+[    5.448493]  sbpipe_write+0x90/0x3cc [sbpipe]
+[    5.448605]  vfs_write+0x114/0x4a0
+[    5.448675]  ksys_write+0xfc/0x128
+[    5.448740]  __arm64_sys_write+0x40/0x50
+[    5.448838]  do_el0_svc+0xa0/0x178
+[    5.448921]  el0_svc+0x20/0x60
+[    5.448981]  el0t_64_sync_handler+0x98/0xdc
+[    5.449052]  el0t_64_sync+0x154/0x158
+[    5.449117] 
+[    5.449142] value changed: 0x0000000000002870 -> 0x00000000000031b0
+[    5.449186] 
+[    5.449210] Reported by Kernel Concurrency Sanitizer on:
+[    5.449278] CPU: 0 UID: 0 PID: 328 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    5.449384] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    5.449423] Hardware name: linux,dummy-virt (DT)
+[    5.449464] ==================================================================
+[    5.450763] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#1: sbtest/326
+[    5.452777] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    5.453805] CPU: 1 UID: 0 PID: 326 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    5.456022] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    5.456196] Hardware name: linux,dummy-virt (DT)
+[    5.456442] pstate: 20000005 (nzCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    5.456721] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    5.457076] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    5.457473] sp : ffff800080d1bc20
+[    5.457625] x29: ffff800080d1bc20 x28: 0000ffff8e4e0be8 x27: ffff0000015eb730
+[    5.458129] x26: ffff8000789d4138 x25: 0000000000000040 x24: ffff0000015eb000
+[    5.463364] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    5.464052] x20: 0000000000001770 x19: 00000000000027b0 x18: 0000000000000000
+[    5.464554] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[    5.465111] x14: 00009f348c3c9cba x13: 014498f8c9302fc6 x12: 00000000fa83b2da
+[    5.465580] x11: 00000000000000c0 x10: 00010000018be54b x9 : 00010000018be54f
+[    5.466078] x8 : 00010000018be548 x7 : ffffffffffffffff x6 : 0000000000000000
+[    5.470890] x5 : 0000000000000000 x4 : ffff8000809a2848 x3 : 0000000000000000
+[    5.471439] x2 : 0000000000000000 x1 : 0000000000000001 x0 : 0000000000000010
+[    5.471997] Call trace:
+[    5.472176]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    5.472631]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    5.473113]  vfs_write+0x114/0x4a0
+[    5.473440]  ksys_write+0xfc/0x128
+[    5.473813]  __arm64_sys_write+0x40/0x50
+[    5.474106]  do_el0_svc+0xa0/0x178
+[    5.474402]  el0_svc+0x20/0x60
+[    5.474830]  el0t_64_sync_handler+0x98/0xdc
+[    5.475210]  el0t_64_sync+0x154/0x158
+[    5.475508] ---[ end trace 0000000000000000 ]---
+[    5.517297] sbpipe: da go
+[    5.579838] sbpipe: nap xong, major=254 capacity=4096
+[    5.638648] ==================================================================
+[    5.638907] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    5.639128] 
+[    5.639170] write to 0xffff0000015eb000 of 58 bytes by task 341 on cpu 2:
+[    5.639228]  sbpipe_write+0x29c/0x3cc [sbpipe]
+[    5.639347]  vfs_write+0x114/0x4a0
+[    5.639422]  ksys_write+0xfc/0x128
+[    5.639491]  __arm64_sys_write+0x40/0x50
+[    5.639774]  do_el0_svc+0xa0/0x178
+[    5.639874]  el0_svc+0x20/0x60
+[    5.639941]  el0t_64_sync_handler+0x98/0xdc
+[    5.640015]  el0t_64_sync+0x154/0x158
+[    5.640085] 
+[    5.640117] write to 0xffff0000015eb000 of 23 bytes by task 342 on cpu 1:
+[    5.640172]  sbpipe_write+0x29c/0x3cc [sbpipe]
+[    5.640286]  vfs_write+0x114/0x4a0
+[    5.640355]  ksys_write+0xfc/0x128
+[    5.640422]  __arm64_sys_write+0x40/0x50
+[    5.640492]  do_el0_svc+0xa0/0x178
+[    5.640567]  el0_svc+0x20/0x60
+[    5.640628]  el0t_64_sync_handler+0x98/0xdc
+[    5.640701]  el0t_64_sync+0x154/0x158
+[    5.640802] 
+[    5.640831] Reported by Kernel Concurrency Sanitizer on:
+[    5.640897] CPU: 1 UID: 0 PID: 342 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    5.641003] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    5.641043] Hardware name: linux,dummy-virt (DT)
+[    5.641084] ==================================================================
+[    5.664792] ------------[ cut here ]------------
+[    5.665039] sbpipe: bat bien sai: wpos=8699 rpos=4539 capacity=4096
+[    5.666875] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#1: sbtest/345
+[    5.669437] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    5.670150] CPU: 1 UID: 0 PID: 345 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    5.670965] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    5.673766] Hardware name: linux,dummy-virt (DT)
+[    5.674504] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    5.675485] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    5.676197] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    5.677095] sp : ffff800080c43c20
+[    5.679222] x29: ffff800080c43c20 x28: 0000ffffad8f5be8 x27: ffff0000015ebdfb
+[    5.681796] x26: ffff8000789d4138 x25: 0000000000000040
+[    5.685667] ==================================================================
+[    5.687052] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    5.687168]  x24: ffff0000015eb000
+[    5.687693] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    5.688711] x20: 00000000000011bb x19: 00000000000021fb x18: 0000000000000000
+[    5.687262] 
+[    5.689495] write (marked) to 0xffff8000789d2058 of 8 bytes by task 346 on cpu 0:
+[    5.689564]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    5.689709]  vfs_write+0x114/0x4a0
+[    5.689842]  ksys_write+0xfc/0x128
+[    5.689916]  __arm64_sys_write+0x40/0x50
+[    5.690023]  do_el0_svc+0xa0/0x178
+[    5.690114]  el0_svc+0x20/0x60
+[    5.690181]  el0t_64_sync_handler+0x98/0xdc
+[    5.690254]  el0t_64_sync+0x154/0x158
+[    5.690320] 
+[    5.690354] read to 0xffff8000789d2058 of 8 bytes by task 347 on cpu 2:
+[    5.690408]  sbpipe_write+0x90/0x3cc [sbpipe]
+[    5.690561]  vfs_write+0x114/0x4a0
+[    5.690632]  ksys_write+0xfc/0x128
+[    5.690702]  __arm64_sys_write+0x40/0x50
+[    5.690852]  do_el0_svc+0xa0/0x178
+[    5.690930]  el0_svc+0x20/0x60
+[    5.691025]  el0t_64_sync_handler+0x98/0xdc
+[    5.691104]  el0t_64_sync+0x154/0x158
+[    5.691172] 
+[    5.691202] value changed: 0x0000000000009f3b -> 0x000000000000a07b
+[    5.691246] 
+[    5.691272] Reported by Kernel Concurrency Sanitizer on:
+[    5.691341] CPU: 2 UID: 0 PID: 347 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    5.691454] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    5.691494] Hardware name: linux,dummy-virt (DT)
+[    5.691538] ==================================================================
+[    5.689206] x17: 0000000000000000 x16: 0000000000000000 x15: 0000ffffad8f5c28
+[    5.697820] x14: 0000000000000000 x13: 3d736f7077203a69 x12: 6173206e65696220
+[    5.699296] x11: 656820747563205b x10: 00010000018bcecb x9 : 00010000018bcecf
+[    5.700049] x8 : 00010000018bcec8 x7 : ffffffffffffffff x6 : 0000000000000000
+[    5.701708] x5 : 0000000000000000 x4 : ffff8000809a2838 x3 : 0000000000000000
+[    5.703394] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000100000000
+[    5.705348] Call trace:
+[    5.705599]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    5.707008]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    5.708053]  vfs_write+0x114/0x4a0
+[    5.709030]  ksys_write+0xfc/0x128
+[    5.709517]  __arm64_sys_write+0x40/0x50
+[    5.709821]  do_el0_svc+0xa0/0x178
+[    5.710127]  el0_svc+0x20/0x60
+[    5.710412]  el0t_64_sync_handler+0x98/0xdc
+[    5.710804]  el0t_64_sync+0x154/0x158
+[    5.711247] ---[ end trace 0000000000000000 ]---
+[    5.742651] sbpipe: da go
+[    5.802006] sbpipe: nap xong, major=254 capacity=4096
+[    5.984653] sbpipe: da go
+[    6.062306] sbpipe: nap xong, major=254 capacity=4096
+[    6.338610] sbpipe: da go
+[    6.430011] sbpipe: nap xong, major=254 capacity=4096
+[    6.496539] ==================================================================
+[    6.496839] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    6.497019] 
+[    6.497061] write (marked) to 0xffff8000789d2058 of 8 bytes by task 394 on cpu 3:
+[    6.497120]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    6.497243]  vfs_write+0x114/0x4a0
+[    6.497325]  ksys_write+0xfc/0x128
+[    6.497391]  __arm64_sys_write+0x40/0x50
+[    6.497459]  do_el0_svc+0xa0/0x178
+[    6.497535]  el0_svc+0x20/0x60
+[    6.497599]  el0t_64_sync_handler+0x98/0xdc
+[    6.497669]  el0t_64_sync+0x154/0x158
+[    6.497733] 
+[    6.497788] read to 0xffff8000789d2058 of 8 bytes by task 392 on cpu 2:
+[    6.497850]  sbpipe_write+0x90/0x3cc [sbpipe]
+[    6.498010]  vfs_write+0x114/0x4a0
+[    6.498087]  ksys_write+0xfc/0x128
+[    6.498154]  __arm64_sys_write+0x40/0x50
+[    6.498222]  do_el0_svc+0xa0/0x178
+[    6.498299]  el0_svc+0x20/0x60
+[    6.498359]  el0t_64_sync_handler+0x98/0xdc
+[    6.498430]  el0t_64_sync+0x154/0x158
+[    6.498535] 
+[    6.498563] Reported by Kernel Concurrency Sanitizer on:
+[    6.498630] CPU: 2 UID: 0 PID: 392 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    6.501217] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    6.501283] Hardware name: linux,dummy-virt (DT)
+[    6.501330] ==================================================================
+[    6.539544] ==================================================================
+[    6.539811] BUG: KCSAN: data-race in __delay_cycles / arch_dup_task_struct
+[    6.539963] 
+[    6.540002] write (marked) to 0xffff0000018b8b48 of 4 bytes by task 396 on cpu 3:
+[    6.540060]  __delay_cycles+0x2c/0x90
+[    6.540172]  __delay+0x14/0xc4
+[    6.540283]  __udelay+0x38/0x44
+[    6.540363]  kcsan_setup_watchpoint+0x1b0/0x534
+[    6.540459]  __tsan_read_range+0x16c/0x1a8
+[    6.540532]  arch_dup_task_struct+0x34/0x160
+[    6.540653]  copy_process+0x248/0x1fe4
+[    6.540730]  kernel_clone+0x54/0x3b4
+[    6.540831]  __do_sys_clone3+0xe4/0x130
+[    6.540924]  __arm64_sys_clone3+0x2c/0x38
+[    6.541016]  do_el0_svc+0xa0/0x178
+[    6.541091]  el0_svc+0x20/0x60
+[    6.541151]  el0t_64_sync_handler+0x98/0xdc
+[    6.541222]  el0t_64_sync+0x154/0x158
+[    6.541291] 
+[    6.541333] read to 0xffff0000018b8b40 of 2880 bytes by task 396 on cpu 3:
+[    6.541387]  arch_dup_task_struct+0x34/0x160
+[    6.541495]  copy_process+0x248/0x1fe4
+[    6.541568]  kernel_clone+0x54/0x3b4
+[    6.541639]  __do_sys_clone3+0xe4/0x130
+[    6.541989]  __arm64_sys_clone3+0x2c/0x38
+[    6.542093]  do_el0_svc+0xa0/0x178
+[    6.542179]  el0_svc+0x20/0x60
+[    6.542241]  el0t_64_sync_handler+0x98/0xdc
+[    6.542312]  el0t_64_sync+0x154/0x158
+[    6.542379] 
+[    6.542411] Reported by Kernel Concurrency Sanitizer on:
+[    6.542522] CPU: 3 UID: 0 PID: 396 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    6.542636] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    6.542677] Hardware name: linux,dummy-virt (DT)
+[    6.542972] ==================================================================
+[    6.586724] sbpipe: da go
+[    6.654010] sbpipe: nap xong, major=254 capacity=4096
+[    6.698326] ------------[ cut here ]------------
+[    6.698325] ------------[ cut here ]------------
+[    6.698546] sbpipe: bat bien sai: wpos=4115 rpos=0 capacity=4096
+[    6.698637] sbpipe: bat bien sai: wpos=4147 rpos=0 capacity=4096
+[    6.700038] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#0: sbtest/408
+[    6.700588] Modules linked in: sbpipe(O) [last unloaded: sbpipe(O)]
+[    6.703038] CPU: 0 UID: 0 PID: 408 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    6.702739] WARNING: sbpipe.c:64 at sb_check.isra.0+0x90/0x9c [sbpipe], CPU#1: sbtest/409
+[    6.703472] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    6.703604] Hardware name: linux,dummy-virt (DT)
+[    6.703665] Modules linked in: sbpipe(O)
+[    6.703791] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    6.703908]  [last unloaded: sbpipe(O)]
+[    6.704066] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    6.704373] CPU: 1 UID: 0 PID: 409 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    6.705131] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    6.705216] Hardware name: linux,dummy-virt (DT)
+[    6.705365] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    6.705670] pc : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    6.705999] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    6.706689] sp : ffff800080c9bc20
+[    6.706961] x29: ffff800080c9bc20 x28: 0000ffffa6738bc8 x27: ffff0000015eb013
+[    6.707719] x26: ffff8000789d4138
+[    6.707589] lr : sb_check.isra.0+0x90/0x9c [sbpipe]
+[    6.707946] sp : ffff800080d7bc20
+[    6.707958]  x25: 0000000000000020 x24: ffff0000015eb000
+[    6.708118] x29: ffff800080d7bc20
+[    6.708249] 
+[    6.708268]  x28: 0000ffffa6f48bc8 x27: ffff0000015ebfcb
+[    6.708429] x23: ffff8000789d21ec x22: ffff8000789d2000 x21: 0000000000001000
+[    6.709492] x20: 0000000000000000
+[    6.709594] 
+[    6.709647] x26: ffff8000789d4138
+[    6.709685]  x19: 0000000000001033
+[    6.709830]  x25: 0000000000000026
+[    6.709848]  x18: 0000000000000000
+[    6.709985]  x24: ffff0000015eb000
+[    6.710178] x23: ffff8000789d21ec
+[    6.710305] 
+[    6.710320]  x22: ffff8000789d2000 x21: 0000000000001000
+[    6.710499] x17: 0000000000000000 x16: 0000000000000000
+[    6.710658] 
+[    6.710704] x20: 0000000000000000
+[    6.710822]  x15: 0000ffffa6738be8
+[    6.710854]  x19: 0000000000001013 x18: 0000000000000000
+[    6.711015] 
+[    6.711146] x14: 0000000000000000
+[    6.711171] 
+[    6.711305]  x13: 3d736f7077203a69
+[    6.711330] x17: 0000000000000000
+[    6.711464]  x12: 6173206e65696220
+[    6.711480]  x16: 0000000000000000 x15: 0000ffffa6f48bee
+[    6.711667] 
+[    6.711808] x14: 0000000000000000
+[    6.711828] x11: 656820747563205b
+[    6.711968]  x13: 3d736f7077203a69
+[    6.711978]  x10: 00010000018bb84b
+[    6.712111]  x12: 6173206e65696220
+[    6.712422]  x9 : 00010000018bb84f
+[    6.712895] x8 : 00010000018bb848
+[    6.712810] x11: 656820747563205b x10: 000100000162f08b
+[    6.713076]  x7 : ffffffffffffffff
+[    6.713105]  x9 : 000100000162f08f
+[    6.713215]  x6 : 0000000000000000
+[    6.713408] 
+[    6.713417] x5 : 0000000000000000
+[    6.713569] x8 : 000100000162f088 x7 : ffffffffffffffff x6 : 0000000000000000
+[    6.714004]  x4 : ffff8000809a2830
+[    6.714078] x5 : 0000000000000000 x4 : ffff8000809a27d0
+[    6.714219]  x3 : 0000000000000000
+[    6.714328]  x3 : 0000000000000000
+[    6.714972] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000100000000
+[    6.715560] 
+[    6.715632] x2 : 0000000000000000
+[    6.715985] 
+[    6.716053] Call trace:
+[    6.716552]  x1 : 0000000000000000 x0 : 0000000100000000
+[    6.717162] Call trace:
+[    6.717333]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    6.718246] ==================================================================
+[    6.718518]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    6.718950]  vfs_write+0x114/0x4a0
+[    6.718500]  sb_check.isra.0+0x90/0x9c [sbpipe] (P)
+[    6.719674]  sbpipe_write+0x2e0/0x3cc [sbpipe]
+[    6.720163]  vfs_write+0x114/0x4a0
+[    6.720346]  ksys_write+0xfc/0x128
+[    6.720543]  __arm64_sys_write+0x40/0x50
+[    6.720565]  ksys_write+0xfc/0x128
+[    6.720848]  __arm64_sys_write+0x40/0x50
+[    6.720975]  do_el0_svc+0xa0/0x178
+[    6.721148]  do_el0_svc+0xa0/0x178
+[    6.721281]  el0_svc+0x20/0x60
+[    6.721537]  el0t_64_sync_handler+0x98/0xdc
+[    6.721553]  el0_svc+0x20/0x60
+[    6.721820]  el0t_64_sync_handler+0x98/0xdc
+[    6.721956]  el0t_64_sync+0x154/0x158
+[    6.722144] ---[ end trace 0000000000000000 ]---
+[    6.722145]  el0t_64_sync+0x154/0x158
+[    6.718427] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    6.722542] 
+[    6.722579] write (marked) to 0xffff8000789d2058 of 8 bytes by task 411 on cpu 2:
+[    6.722634]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    6.722768]  vfs_write+0x114/0x4a0
+[    6.722866]  ksys_write+0xfc/0x128
+[    6.722950]  __arm64_sys_write+0x40/0x50
+[    6.723017]  do_el0_svc+0xa0/0x178
+[    6.723089]  el0_svc+0x20/0x60
+[    6.723167]  el0t_64_sync_handler+0x98/0xdc
+[    6.723267]  el0t_64_sync+0x154/0x158
+[    6.723359] 
+[    6.723402] read to 0xffff8000789d2058 of 8 bytes by task 410 on cpu 3:
+[    6.723473]  sbpipe_write+0x2b8/0x3cc [sbpipe]
+[    6.723637]  vfs_write+0x114/0x4a0
+[    6.723737]  ksys_write+0xfc/0x128
+[    6.723887]  __arm64_sys_write+0x40/0x50
+[    6.723993]  do_el0_svc+0xa0/0x178
+[    6.724103]  el0_svc+0x20/0x60
+[    6.724193]  el0t_64_sync_handler+0x98/0xdc
+[    6.724301]  el0t_64_sync+0x154/0x158
+[    6.724401] 
+[    6.724434] Reported by Kernel Concurrency Sanitizer on:
+[    6.724506] CPU: 3 UID: 0 PID: 410 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    6.724613] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    6.724662] Hardware name: linux,dummy-virt (DT)
+[    6.724717] ==================================================================
+[    6.726677] ---[ end trace 0000000000000000 ]---
+[    6.730079] ==================================================================
+[    6.730275] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    6.730477] 
+[    6.730520] write to 0xffff0000015ebfb4 of 32 bytes by task 411 on cpu 2:
+[    6.730577]  sbpipe_write+0x358/0x3cc [sbpipe]
+[    6.730695]  vfs_write+0x114/0x4a0
+[    6.731009]  ksys_write+0xfc/0x128
+[    6.731095]  __arm64_sys_write+0x40/0x50
+[    6.731206]  do_el0_svc+0xa0/0x178
+[    6.731291]  el0_svc+0x20/0x60
+[    6.731354]  el0t_64_sync_handler+0x98/0xdc
+[    6.731424]  el0t_64_sync+0x154/0x158
+[    6.731489] 
+[    6.731521] write to 0xffff0000015ebfb4 of 42 bytes by task 408 on cpu 0:
+[    6.731574]  sbpipe_write+0x358/0x3cc [sbpipe]
+[    6.731687]  vfs_write+0x114/0x4a0
+[    6.731777]  ksys_write+0xfc/0x128
+[    6.731852]  __arm64_sys_write+0x40/0x50
+[    6.731922]  do_el0_svc+0xa0/0x178
+[    6.731998]  el0_svc+0x20/0x60
+[    6.732057]  el0t_64_sync_handler+0x98/0xdc
+[    6.732128]  el0t_64_sync+0x154/0x158
+[    6.732193] 
+[    6.732219] Reported by Kernel Concurrency Sanitizer on:
+[    6.732276] CPU: 0 UID: 0 PID: 408 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    6.732408] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    6.732448] Hardware name: linux,dummy-virt (DT)
+[    6.732489] ==================================================================
+[    6.785529] ==================================================================
+[    6.785816] BUG: KCSAN: data-race in sbpipe_write [sbpipe] / sbpipe_write [sbpipe]
+[    6.786042] 
+[    6.786083] write (marked) to 0xffff8000789d2058 of 8 bytes by task 413 on cpu 1:
+[    6.786144]  sbpipe_write+0x2c4/0x3cc [sbpipe]
+[    6.786296]  vfs_write+0x114/0x4a0
+[    6.786383]  ksys_write+0xfc/0x128
+[    6.789808]  __arm64_sys_write+0x40/0x50
+[    6.789968]  do_el0_svc+0xa0/0x178
+[    6.790066]  el0_svc+0x20/0x60
+[    6.790141]  el0t_64_sync_handler+0x98/0xdc
+[    6.790224]  el0t_64_sync+0x154/0x158
+[    6.790306] 
+[    6.790347] read to 0xffff8000789d2058 of 8 bytes by task 414 on cpu 3:
+[    6.790403]  sbpipe_write+0x90/0x3cc [sbpipe]
+[    6.790606]  vfs_write+0x114/0x4a0
+[    6.790688]  ksys_write+0xfc/0x128
+[    6.790794]  __arm64_sys_write+0x40/0x50
+[    6.790882]  do_el0_svc+0xa0/0x178
+[    6.790972]  el0_svc+0x20/0x60
+[    6.791044]  el0t_64_sync_handler+0x98/0xdc
+[    6.791129]  el0t_64_sync+0x154/0x158
+[    6.791205] 
+[    6.791232] Reported by Kernel Concurrency Sanitizer on:
+[    6.791304] CPU: 3 UID: 0 PID: 414 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-kcsan #1 PREEMPT 
+[    6.791413] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    6.791453] Hardware name: linux,dummy-virt (DT)
+[    6.791494] ==================================================================
+[    6.879811] sbpipe: da go
+=== HET ===
+[    8.195899] reboot: Power down
