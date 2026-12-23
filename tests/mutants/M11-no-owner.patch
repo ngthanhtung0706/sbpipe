@@ -1,16 +1,16 @@
-Thieu .owner nen rmmod duoc khi file dang mo
+Khong khai bao .owner
 
 --- a/sbpipe.c
 +++ b/sbpipe.c
-@@ -263,5 +263,4 @@
+@@ -256,5 +256,4 @@
  
  static const struct file_operations sbpipe_fops = {
--	.owner		= THIS_MODULE,	/* file còn mở thì rmmod bị từ chối */
- 	.open		= sbpipe_open,
- 	.release	= sbpipe_release,
-@@ -296,5 +295,4 @@
- 	/* Từ sau cdev_add() thiết bị có thể bị mở ngay, nên khởi tạo xong hết mới gọi. */
- 	cdev_init(&sb->cdev, &sbpipe_fops);
--	sb->cdev.owner = THIS_MODULE;
- 	ret = cdev_add(&sb->cdev, sbpipe_base + i, 1);
- 	if (ret) {
+-	.owner   = THIS_MODULE,
+ 	.open    = sbpipe_open,
+ 	.release = sbpipe_release,
+@@ -299,5 +298,4 @@
+ 		/* moi thiet bi co cdev rieng, dung chung sbpipe_fops */
+ 		cdev_init(&devices[i].cdev, &sbpipe_fops);
+-		devices[i].cdev.owner = THIS_MODULE;
+ 		ret = cdev_add(&devices[i].cdev, devices[i].devt, 1);
+ 		if (ret < 0) {

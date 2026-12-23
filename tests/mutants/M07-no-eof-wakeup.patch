@@ -1,10 +1,10 @@
-release() quen danh thuc reader
+release() khong danh thuc phia doc
 
 --- a/sbpipe.c
 +++ b/sbpipe.c
-@@ -144,5 +144,4 @@
- 		mutex_unlock(&sb->lock);
- 		/* Writer cuối cùng rời đi: reader đang ngủ phải dậy để nhận EOF. */
--		wake_up_interruptible_poll(&sb->readq, EPOLLHUP);
+@@ -138,5 +138,4 @@
+ 		mutex_unlock(&dev->lock);
+ 		/* neu la file ghi cuoi cung thi read() dang ngu phai tra ve 0 */
+-		wake_up_interruptible_poll(&dev->readq, EPOLLHUP);
  	}
  	return 0;

@@ -1,23 +1,23 @@
-copy_to_user khi dang giu spinlock
+Goi copy_to_user() khi giu spinlock
 
 --- a/sbpipe.c
 +++ b/sbpipe.c
-@@ -43,4 +43,5 @@
- 
- static struct sbpipe sbpipes[SBPIPE_NDEV];
+@@ -52,4 +52,5 @@
+ static dev_t first_dev;
+ static struct class *sbclass;
 +static DEFINE_SPINLOCK(bad_spin);
- static struct class *sbpipe_class;
- static dev_t sbpipe_base;
-@@ -74,11 +75,14 @@
+ 
+ /* so byte dang co trong buffer, phai giu lock khi goi */
+@@ -78,11 +79,14 @@
  {
  	u32 off, first;
 +	int ret = 0;
  
- 	div_u64_rem(sb->rpos, capacity, &off);
- 	first = min(n, capacity - off);
+ 	div_u64_rem(dev->rpos, capacity, &off);
+ 	first = min(count, capacity - off);	/* phan nam truoc cuoi buffer */
 +	spin_lock(&bad_spin);
- 	if (copy_to_user(ubuf, sb->ring + off, first) ||
- 	    copy_to_user(ubuf + first, sb->ring, n - first))
+ 	if (copy_to_user(buf, dev->buffer + off, first) ||
+ 	    copy_to_user(buf + first, dev->buffer, count - first))
 -		return -EFAULT;
 -	return 0;
 +		ret = -EFAULT;

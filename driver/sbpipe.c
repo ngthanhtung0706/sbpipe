@@ -1,358 +1,332 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * sbpipe - hai thiết bị ký tự /dev/sbpipe0, /dev/sbpipe1 hoạt động như pipe.
- *
- * Mỗi thiết bị giữ hai bộ đếm 64 bit chỉ tăng, không bao giờ quay vòng:
- *   wpos = tổng số byte đã từng ghi vào,  rpos = tổng số byte đã từng đọc ra.
- * Byte thứ p của luồng nằm ở ring[p % capacity]; số byte đang chứa = wpos - rpos.
- * Chỉ writer sửa wpos, chỉ reader sửa rpos, và luôn sửa khi đang giữ sb->lock.
+ * sbpipe: phat trien tu simplebuf.c (Lab 5 - Ex3).
+ * Hai thiet bi /dev/sbpipe0 va /dev/sbpipe1, moi thiet bi hoat dong nhu mot pipe.
  */
+#include <linux/module.h>
+#include <linux/init.h>
+#include <linux/kernel.h>
+#include <linux/version.h>
+#include <linux/fs.h>
 #include <linux/cdev.h>
 #include <linux/device.h>
-#include <linux/fs.h>
+#include <linux/err.h>
+#include <linux/uaccess.h>
+#include <linux/errno.h>
 #include <linux/math64.h>
-#include <linux/minmax.h>
 #include <linux/mm.h>
-#include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/poll.h>
 #include <linux/sched/signal.h>
-#include <linux/sizes.h>
-#include <linux/uaccess.h>
 #include <linux/wait.h>
 
-#define SBPIPE_NAME	"sbpipe"
-#define SBPIPE_NDEV	2
-#define SBPIPE_ATOMIC	64	/* write() tới cỡ này không bao giờ bị chia */
-#define SBPIPE_MAX_CAP	SZ_16M
+#define DEVICE_NAME  "sbpipe"
+#define DEVICE_COUNT 2
+#define ATOMIC_SIZE  64			/* goi toi da 64 byte phai ghi tron mot lan */
+#define MAX_CAPACITY (16 * 1024 * 1024)
+
+/* class_create() chi con 1 tham so tu kernel 6.4; kernel 5.15 can THIS_MODULE */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 4, 0)
+#define sb_class_create(name) class_create(name)
+#else
+#define sb_class_create(name) class_create(THIS_MODULE, name)
+#endif
 
 static unsigned int capacity = 4096;
 module_param(capacity, uint, 0444);
-MODULE_PARM_DESC(capacity, "Dung luong ring moi thiet bi, 64..16777216 byte (mac dinh 4096)");
+MODULE_PARM_DESC(capacity, "Dung luong buffer cua moi thiet bi (64 den 16777216 byte)");
 
-struct sbpipe {
-	struct mutex lock;		/* bảo vệ rpos, wpos, nwriters, nội dung ring */
-	u64 wpos;
-	u64 rpos;
-	unsigned int nwriters;		/* số file đang mở có quyền ghi */
-	u8 *ring;
-	wait_queue_head_t readq;	/* reader chờ dữ liệu hoặc EOF */
-	wait_queue_head_t writeq;	/* writer chờ chỗ trống */
+struct sbpipe_device {
 	struct cdev cdev;
+	dev_t devt;
+	char *buffer;			/* ring buffer, dai capacity byte */
+	u64 wpos;			/* tong so byte da ghi, chi tang */
+	u64 rpos;			/* tong so byte da doc, chi tang */
+	unsigned int nwriters;		/* so file dang mo de ghi */
+	struct mutex lock;		/* bao ve buffer, wpos, rpos, nwriters */
+	wait_queue_head_t readq;	/* tien trinh doc cho du lieu */
+	wait_queue_head_t writeq;	/* tien trinh ghi cho cho trong */
 };
 
-static struct sbpipe sbpipes[SBPIPE_NDEV];
-static struct class *sbpipe_class;
-static dev_t sbpipe_base;
+static struct sbpipe_device devices[DEVICE_COUNT];
+static dev_t first_dev;
+static struct class *sbclass;
 
-/* ---- Các hàm dưới đây cần giữ sb->lock ---- */
-
-static u32 sb_used(struct sbpipe *sb)
+/* so byte dang co trong buffer, phai giu lock khi goi */
+static u32 sb_used(struct sbpipe_device *dev)
 {
-	lockdep_assert_held(&sb->lock);
-	return sb->wpos - sb->rpos;
+	lockdep_assert_held(&dev->lock);
+	return dev->wpos - dev->rpos;
 }
 
-static u32 sb_free(struct sbpipe *sb)
+/* so byte con trong, phai giu lock khi goi */
+static u32 sb_free(struct sbpipe_device *dev)
 {
-	return capacity - sb_used(sb);
+	return capacity - sb_used(dev);
 }
 
-/* Kiểm tra bất biến sau mỗi lần đổi trạng thái; sai thì WARN làm test trượt. */
-static void sb_check(struct sbpipe *sb)
+/* so byte trong buffer khong duoc vuot qua capacity */
+static void sb_check(struct sbpipe_device *dev)
 {
-	WARN_ONCE(sb->wpos - sb->rpos > capacity,
-		  "sbpipe: bat bien sai: wpos=%llu rpos=%llu capacity=%u\n",
-		  sb->wpos, sb->rpos, capacity);
+	WARN_ONCE(dev->wpos - dev->rpos > capacity,
+		  "sbpipe: sai trang thai: wpos=%llu rpos=%llu capacity=%u\n",
+		  dev->wpos, dev->rpos, capacity);
 }
 
-/*
- * Chép n byte đầu tiên của luồng ra user mà chưa tiêu thụ chúng.
- * Vùng dữ liệu có thể vắt qua cuối ring nên gồm tối đa hai đoạn.
- */
-static int sb_peek(struct sbpipe *sb, char __user *ubuf, u32 n)
+/* chep count byte tu vi tri rpos ra user, chua tang rpos */
+static int sb_copy_out(struct sbpipe_device *dev, char __user *buf, u32 count)
 {
 	u32 off, first;
 
-	div_u64_rem(sb->rpos, capacity, &off);
-	first = min(n, capacity - off);
-	if (copy_to_user(ubuf, sb->ring + off, first) ||
-	    copy_to_user(ubuf + first, sb->ring, n - first))
+	div_u64_rem(dev->rpos, capacity, &off);
+	first = min(count, capacity - off);	/* phan nam truoc cuoi buffer */
+	if (copy_to_user(buf, dev->buffer + off, first) ||
+	    copy_to_user(buf + first, dev->buffer, count - first))
 		return -EFAULT;
 	return 0;
 }
 
-/*
- * Chép n byte từ user vào vùng trống ngay sau wpos. Trước khi wpos tăng,
- * không reader nào nhìn thấy các byte này, nên lỗi giữa chừng không để lại gì.
- */
-static int sb_fill(struct sbpipe *sb, const char __user *ubuf, u32 n)
+/* chep count byte tu user vao vi tri wpos, chua tang wpos */
+static int sb_copy_in(struct sbpipe_device *dev, const char __user *buf, u32 count)
 {
 	u32 off, first;
 
-	div_u64_rem(sb->wpos, capacity, &off);
-	first = min(n, capacity - off);
-	if (copy_from_user(sb->ring + off, ubuf, first) ||
-	    copy_from_user(sb->ring, ubuf + first, n - first))
+	div_u64_rem(dev->wpos, capacity, &off);
+	first = min(count, capacity - off);
+	if (copy_from_user(dev->buffer + off, buf, first) ||
+	    copy_from_user(dev->buffer, buf + first, count - first))
 		return -EFAULT;
 	return 0;
 }
 
-/* ---- Điều kiện chờ: đọc KHÔNG giữ lock, chỉ là gợi ý, luôn kiểm tra lại ---- */
-
-static bool sb_may_read(struct sbpipe *sb)
+/* Hai dieu kien cho duoi day doc khong giu lock, thuc day phai kiem tra lai. */
+static bool sb_can_read(struct sbpipe_device *dev)
 {
-	return READ_ONCE(sb->wpos) != READ_ONCE(sb->rpos) ||
-	       !READ_ONCE(sb->nwriters);
+	return READ_ONCE(dev->wpos) != READ_ONCE(dev->rpos) ||
+	       !READ_ONCE(dev->nwriters);
 }
 
-static bool sb_may_write(struct sbpipe *sb, u32 need)
+static bool sb_can_write(struct sbpipe_device *dev, u32 need)
 {
-	return READ_ONCE(sb->wpos) - READ_ONCE(sb->rpos) <= capacity - need;
+	return READ_ONCE(dev->wpos) - READ_ONCE(dev->rpos) <= capacity - need;
 }
-
-static int sb_lock(struct sbpipe *sb)
-{
-	return mutex_lock_interruptible(&sb->lock) ? -ERESTARTSYS : 0;
-}
-
-/* ---- file_operations ---- */
 
 static int sbpipe_open(struct inode *inode, struct file *filp)
 {
-	struct sbpipe *sb = container_of(inode->i_cdev, struct sbpipe, cdev);
-	int ret;
+	struct sbpipe_device *dev;
+
+	/* tu dia chi truong cdev suy ra struct sbpipe_device chua no */
+	dev = container_of(inode->i_cdev, struct sbpipe_device, cdev);
+	filp->private_data = dev;
 
 	if (filp->f_mode & FMODE_WRITE) {
-		ret = sb_lock(sb);
-		if (ret)
-			return ret;
-		WRITE_ONCE(sb->nwriters, sb->nwriters + 1);
-		mutex_unlock(&sb->lock);
+		if (mutex_lock_interruptible(&dev->lock))
+			return -ERESTARTSYS;
+		WRITE_ONCE(dev->nwriters, dev->nwriters + 1);
+		mutex_unlock(&dev->lock);
 	}
-	filp->private_data = sb;
 	return stream_open(inode, filp);
 }
 
 static int sbpipe_release(struct inode *inode, struct file *filp)
 {
-	struct sbpipe *sb = filp->private_data;
+	struct sbpipe_device *dev = filp->private_data;
 
 	if (filp->f_mode & FMODE_WRITE) {
-		mutex_lock(&sb->lock);
-		WRITE_ONCE(sb->nwriters, sb->nwriters - 1);
-		mutex_unlock(&sb->lock);
-		/* Writer cuối cùng rời đi: reader đang ngủ phải dậy để nhận EOF. */
-		wake_up_interruptible_poll(&sb->readq, EPOLLHUP);
+		mutex_lock(&dev->lock);
+		WRITE_ONCE(dev->nwriters, dev->nwriters - 1);
+		mutex_unlock(&dev->lock);
+		/* neu la file ghi cuoi cung thi read() dang ngu phai tra ve 0 */
+		wake_up_interruptible_poll(&dev->readq, EPOLLHUP);
 	}
 	return 0;
 }
 
-static ssize_t sbpipe_read(struct file *filp, char __user *ubuf,
-			   size_t len, loff_t *ppos)
+static ssize_t sbpipe_read(struct file *filp, char __user *buf,
+			   size_t count, loff_t *ppos)
 {
-	struct sbpipe *sb = filp->private_data;
-	ssize_t ret;
-	u32 n;
+	struct sbpipe_device *dev = filp->private_data;
+	size_t available;
+	int ret;
 
-	if (!len)
+	if (count == 0)
 		return 0;
+	if (mutex_lock_interruptible(&dev->lock))
+		return -ERESTARTSYS;
 
-	ret = sb_lock(sb);
-	if (ret)
-		return ret;
-
-	while (!sb_used(sb)) {
-		ret = 0;
-		if (!sb->nwriters)
+	while (sb_used(dev) == 0) {
+		ret = 0;		/* EOF */
+		if (dev->nwriters == 0)
 			goto out;
 		ret = -EAGAIN;
 		if (filp->f_flags & O_NONBLOCK)
 			goto out;
 
-		mutex_unlock(&sb->lock);
-		if (wait_event_interruptible(sb->readq, sb_may_read(sb)))
+		mutex_unlock(&dev->lock);	/* nha lock truoc khi ngu */
+		if (wait_event_interruptible(dev->readq, sb_can_read(dev)))
 			return -ERESTARTSYS;
-		ret = sb_lock(sb);
-		if (ret)
-			return ret;
+		if (mutex_lock_interruptible(&dev->lock))
+			return -ERESTARTSYS;
 	}
 
-	n = min_t(size_t, len, sb_used(sb));
-	ret = sb_peek(sb, ubuf, n);
+	available = sb_used(dev);
+	if (count > available)
+		count = available;
+
+	ret = sb_copy_out(dev, buf, count);
 	if (ret)
 		goto out;
 
-	WRITE_ONCE(sb->rpos, sb->rpos + n);
-	sb_check(sb);
-	mutex_unlock(&sb->lock);
+	WRITE_ONCE(dev->rpos, dev->rpos + count);
+	sb_check(dev);
+	mutex_unlock(&dev->lock);
 
-	wake_up_interruptible_poll(&sb->writeq, EPOLLOUT | EPOLLWRNORM);
-	return n;
+	wake_up_interruptible_poll(&dev->writeq, EPOLLOUT | EPOLLWRNORM);
+	return count;
 out:
-	mutex_unlock(&sb->lock);
+	mutex_unlock(&dev->lock);
 	return ret;
 }
 
-static ssize_t sbpipe_write(struct file *filp, const char __user *ubuf,
-			    size_t len, loff_t *ppos)
+static ssize_t sbpipe_write(struct file *filp, const char __user *buf,
+			    size_t count, loff_t *ppos)
 {
-	struct sbpipe *sb = filp->private_data;
-	/* Ghi nhỏ cần đủ chỗ cho cả gói; ghi lớn chỉ cần một byte trống. */
-	u32 need = len <= SBPIPE_ATOMIC ? len : 1;
-	ssize_t ret;
-	u32 n;
+	struct sbpipe_device *dev = filp->private_data;
+	/* goi nho phai doi du cho cho ca goi, goi lon chi can 1 byte trong */
+	u32 need = count <= ATOMIC_SIZE ? count : 1;
+	size_t available;
+	int ret;
 
-	if (!len)
+	if (count == 0)
 		return 0;
+	if (mutex_lock_interruptible(&dev->lock))
+		return -ERESTARTSYS;
 
-	ret = sb_lock(sb);
-	if (ret)
-		return ret;
-
-	while (sb_free(sb) < need) {
+	while (sb_free(dev) < need) {
 		ret = -EAGAIN;
 		if (filp->f_flags & O_NONBLOCK)
 			goto out;
 
-		mutex_unlock(&sb->lock);
-		if (wait_event_interruptible(sb->writeq, sb_may_write(sb, need)))
+		mutex_unlock(&dev->lock);	/* nha lock truoc khi ngu */
+		if (wait_event_interruptible(dev->writeq, sb_can_write(dev, need)))
 			return -ERESTARTSYS;
-		ret = sb_lock(sb);
-		if (ret)
-			return ret;
+		if (mutex_lock_interruptible(&dev->lock))
+			return -ERESTARTSYS;
 	}
 
-	n = min_t(size_t, len, sb_free(sb));
-	ret = sb_fill(sb, ubuf, n);
+	available = sb_free(dev);
+	if (count > available)
+		count = available;
+
+	ret = sb_copy_in(dev, buf, count);
 	if (ret)
 		goto out;
 
-	WRITE_ONCE(sb->wpos, sb->wpos + n);
-	sb_check(sb);
-	mutex_unlock(&sb->lock);
+	WRITE_ONCE(dev->wpos, dev->wpos + count);
+	sb_check(dev);
+	mutex_unlock(&dev->lock);
 
-	wake_up_interruptible_poll(&sb->readq, EPOLLIN | EPOLLRDNORM);
-	return n;
+	wake_up_interruptible_poll(&dev->readq, EPOLLIN | EPOLLRDNORM);
+	return count;
 out:
-	mutex_unlock(&sb->lock);
+	mutex_unlock(&dev->lock);
 	return ret;
 }
 
-static __poll_t sbpipe_poll(struct file *filp, poll_table *pt)
+static __poll_t sbpipe_poll(struct file *filp, poll_table *wait)
 {
-	struct sbpipe *sb = filp->private_data;
+	struct sbpipe_device *dev = filp->private_data;
 	__poll_t mask = 0;
 
-	/* Đăng ký vào cả hai hàng đợi TRƯỚC khi đọc trạng thái. */
-	poll_wait(filp, &sb->readq, pt);
-	poll_wait(filp, &sb->writeq, pt);
+	poll_wait(filp, &dev->readq, wait);
+	poll_wait(filp, &dev->writeq, wait);
 
-	mutex_lock(&sb->lock);
+	mutex_lock(&dev->lock);
 	if (filp->f_mode & FMODE_READ) {
-		if (sb_used(sb))
+		if (sb_used(dev) > 0)
 			mask |= EPOLLIN | EPOLLRDNORM;
-		if (!sb->nwriters)
+		if (dev->nwriters == 0)
 			mask |= EPOLLHUP;
 	}
-	if ((filp->f_mode & FMODE_WRITE) && sb_free(sb))
+	if ((filp->f_mode & FMODE_WRITE) && sb_free(dev) > 0)
 		mask |= EPOLLOUT | EPOLLWRNORM;
-	mutex_unlock(&sb->lock);
+	mutex_unlock(&dev->lock);
 	return mask;
 }
 
 static const struct file_operations sbpipe_fops = {
-	.owner		= THIS_MODULE,	/* file còn mở thì rmmod bị từ chối */
-	.open		= sbpipe_open,
-	.release	= sbpipe_release,
-	.read		= sbpipe_read,
-	.write		= sbpipe_write,
-	.poll		= sbpipe_poll,
+	.owner   = THIS_MODULE,
+	.open    = sbpipe_open,
+	.release = sbpipe_release,
+	.read    = sbpipe_read,
+	.write   = sbpipe_write,
+	.poll    = sbpipe_poll,
 };
-
-/* ---- Nạp và gỡ ---- */
-
-static void sbpipe_del_one(int i)
-{
-	device_destroy(sbpipe_class, sbpipe_base + i);
-	cdev_del(&sbpipes[i].cdev);
-	kvfree(sbpipes[i].ring);
-	mutex_destroy(&sbpipes[i].lock);
-}
-
-static int sbpipe_add_one(int i)
-{
-	struct sbpipe *sb = &sbpipes[i];
-	struct device *dev;
-	int ret;
-
-	sb->ring = kvzalloc(capacity, GFP_KERNEL);
-	if (!sb->ring)
-		return -ENOMEM;
-	mutex_init(&sb->lock);
-	init_waitqueue_head(&sb->readq);
-	init_waitqueue_head(&sb->writeq);
-
-	/* Từ sau cdev_add() thiết bị có thể bị mở ngay, nên khởi tạo xong hết mới gọi. */
-	cdev_init(&sb->cdev, &sbpipe_fops);
-	sb->cdev.owner = THIS_MODULE;
-	ret = cdev_add(&sb->cdev, sbpipe_base + i, 1);
-	if (ret) {
-		kobject_put(&sb->cdev.kobj);
-		goto err_ring;
-	}
-	dev = device_create(sbpipe_class, NULL, sbpipe_base + i, NULL,
-			    SBPIPE_NAME "%d", i);
-	if (IS_ERR(dev)) {
-		ret = PTR_ERR(dev);
-		goto err_cdev;
-	}
-	return 0;
-
-err_cdev:
-	cdev_del(&sb->cdev);
-err_ring:
-	kvfree(sb->ring);
-	mutex_destroy(&sb->lock);
-	return ret;
-}
 
 static int __init sbpipe_init(void)
 {
-	int i, ret;
+	struct device *d;
+	int ret, i;
 
-	BUILD_BUG_ON(!IS_ENABLED(CONFIG_64BIT)); /* READ_ONCE(u64) phải nguyên tử */
+	BUILD_BUG_ON(!IS_ENABLED(CONFIG_64BIT));	/* can doc u64 trong mot lan */
 
-	/* Ring nhỏ hơn 64 byte không thể giữ lời hứa ghi nguyên tử 64 byte. */
-	if (capacity < SBPIPE_ATOMIC || capacity > SBPIPE_MAX_CAP) {
-		pr_err("sbpipe: capacity=%u ngoai khoang [%d, %d]\n",
-		       capacity, SBPIPE_ATOMIC, SBPIPE_MAX_CAP);
+	if (capacity < ATOMIC_SIZE || capacity > MAX_CAPACITY) {
+		pr_err("sbpipe: capacity=%u khong hop le\n", capacity);
 		return -EINVAL;
 	}
 
-	ret = alloc_chrdev_region(&sbpipe_base, 0, SBPIPE_NDEV, SBPIPE_NAME);
-	if (ret)
+	ret = alloc_chrdev_region(&first_dev, 0, DEVICE_COUNT, DEVICE_NAME);
+	if (ret < 0)
 		return ret;
-	sbpipe_class = class_create(SBPIPE_NAME);
-	if (IS_ERR(sbpipe_class)) {
-		ret = PTR_ERR(sbpipe_class);
+
+	sbclass = sb_class_create(DEVICE_NAME);
+	if (IS_ERR(sbclass)) {
+		ret = PTR_ERR(sbclass);
 		goto err_region;
 	}
-	for (i = 0; i < SBPIPE_NDEV; i++) {
-		ret = sbpipe_add_one(i);
-		if (ret)
-			goto err_devs;
+
+	for (i = 0; i < DEVICE_COUNT; i++) {
+		devices[i].devt = MKDEV(MAJOR(first_dev), i);
+		mutex_init(&devices[i].lock);
+		init_waitqueue_head(&devices[i].readq);
+		init_waitqueue_head(&devices[i].writeq);
+		devices[i].buffer = kvzalloc(capacity, GFP_KERNEL);
+		if (!devices[i].buffer) {
+			ret = -ENOMEM;
+			goto err_devices;
+		}
+
+		/* moi thiet bi co cdev rieng, dung chung sbpipe_fops */
+		cdev_init(&devices[i].cdev, &sbpipe_fops);
+		devices[i].cdev.owner = THIS_MODULE;
+		ret = cdev_add(&devices[i].cdev, devices[i].devt, 1);
+		if (ret < 0) {
+			kvfree(devices[i].buffer);
+			goto err_devices;
+		}
+
+		d = device_create(sbclass, NULL, devices[i].devt, NULL,
+				  "sbpipe%d", i);
+		if (IS_ERR(d)) {
+			ret = PTR_ERR(d);
+			cdev_del(&devices[i].cdev);
+			kvfree(devices[i].buffer);
+			goto err_devices;
+		}
+		pr_info("sbpipe: registered sbpipe%d (major=%u, minor=%u, capacity=%u)\n",
+			i, MAJOR(devices[i].devt), MINOR(devices[i].devt), capacity);
 	}
-	pr_info("sbpipe: nap xong, major=%d capacity=%u\n",
-		MAJOR(sbpipe_base), capacity);
 	return 0;
 
-err_devs:
-	while (--i >= 0)
-		sbpipe_del_one(i);
-	class_destroy(sbpipe_class);
+err_devices:
+	while (--i >= 0) {	/* chi huy nhung thiet bi da tao xong */
+		device_destroy(sbclass, devices[i].devt);
+		cdev_del(&devices[i].cdev);
+		kvfree(devices[i].buffer);
+	}
+	class_destroy(sbclass);
 err_region:
-	unregister_chrdev_region(sbpipe_base, SBPIPE_NDEV);
+	unregister_chrdev_region(first_dev, DEVICE_COUNT);
 	return ret;
 }
 
@@ -360,15 +334,19 @@ static void __exit sbpipe_exit(void)
 {
 	int i;
 
-	for (i = SBPIPE_NDEV - 1; i >= 0; i--)
-		sbpipe_del_one(i);
-	class_destroy(sbpipe_class);
-	unregister_chrdev_region(sbpipe_base, SBPIPE_NDEV);
-	pr_info("sbpipe: da go\n");
+	for (i = DEVICE_COUNT - 1; i >= 0; i--) {
+		device_destroy(sbclass, devices[i].devt);
+		cdev_del(&devices[i].cdev);
+		kvfree(devices[i].buffer);
+	}
+	class_destroy(sbclass);
+	unregister_chrdev_region(first_dev, DEVICE_COUNT);
+	pr_info("sbpipe: unregistered\n");
 }
 
 module_init(sbpipe_init);
 module_exit(sbpipe_exit);
 
 MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Thiet bi ky tu kieu pipe, nhieu reader va nhieu writer");
+MODULE_AUTHOR("Nguyen Thanh Tung");
+MODULE_DESCRIPTION("Thiet bi ky tu kieu pipe cho nhieu tien trinh doc va ghi");

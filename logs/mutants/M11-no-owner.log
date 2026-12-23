@@ -1,69 +1,70 @@
-# 2026-12-16 16:44:18 UTC | Linux 7.0.0-sbp-lockdep aarch64 | 4 CPU | stress 5s
+# 2026-12-23 03:46:58 UTC | Linux 7.0.0-sbp-lockdep aarch64 | 4 CPU | stress 5s
 # nen: #1 SMP PREEMPT Wed Dec 16 22:17:26 +07 2026
 ## 1. capacity mac dinh
 ok - S3 [CT3] capacity mac dinh la 4096
 # capacity=4096 seed=0x5b91e1
-ok 1 - S1 [CT1-3] hai node doc lap, class/device, dung luong (138 ms)
-ok 2 - S2 [CT4] lseek/pread/pwrite tra ESPIPE (18 ms)
+ok 1 - S1 [CT1-3] hai node doc lap, class/device, dung luong (204 ms)
+ok 2 - S2 [CT4] lseek/pread/pwrite tra ESPIPE (37 ms)
 #   30000 buoc, 6195351 byte, vong qua cuoi ring 1512 lan
-ok 3 - R1 [HV1,4,6,7,10] 30000 thao tac ngau nhien khop mo hinh FIFO (2300 ms)
-ok 4 - R2 [HV2] read ngu khi rong, day khi co du lieu (80 ms)
-ok 5 - R3 [HV3] EOF dung luc, sau khi het du lieu (105 ms)
-ok 6 - W1 [HV4] write lon luu toi da va tra so byte (25 ms)
-ok 7 - W2 [HV5] write ngu khi day, day khi co cho (74 ms)
-ok 8 - W3 [HV6] write <= 64 byte: tron ven hoac khong (2634 ms)
-ok 9 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (2591 ms)
-ok 10 - N1 [HV7] O_NONBLOCK tra EAGAIN (18 ms)
-ok 11 - N2 [HV8] tin hieu: EINTR, va chay lai voi SA_RESTART (332 ms)
-ok 12 - N3 [HV9] con tro xau: EFAULT, buffer nguyen ven (82 ms)
-ok 13 - P1 [HV10] poll bao dung o moi trang thai (20 ms)
-ok 14 - P2 [HV10] poll dang ngu duoc danh thuc IN/OUT/HUP (179 ms)
-ok 15 - C1 [DD2] dang ngu thi khong giu lock (149 ms)
-ok 16 - C2 [DD1] 8 loi goi cung ngu, chi mot duoc phuc vu (5738 ms)
-#   5015 ms; sbpipe0: 12737 goi ghi = 12737 goi doc (815168 byte), mat 0, trung 0
-#   moi writer: 3618 3269 2952 2898; moi reader: 3233 2661 3551 3292
-#   sbpipe1: 6596742 byte khop tung byte; EAGAIN 419, EINTR 0
-ok 17 - C3 [DD1,HV6] stress 4 writer + 4 reader (5167 ms)
-#   5047 ms; sbpipe0: 16236 goi ghi = 16236 goi doc (1039104 byte), mat 0, trung 0
-#   moi writer: 4291 3903 3845 4197; moi reader: 4336 3703 4211 3986
-#   sbpipe1: 8696640 byte khop tung byte; EAGAIN 434, EINTR 140
-ok 18 - C4 [DD1,HV8] stress kem bao tin hieu (5238 ms)
+ok 3 - R1 [HV1,4,6,7,10] 30000 thao tac ngau nhien khop mo hinh FIFO (2835 ms)
+ok 4 - R2 [HV2] read ngu khi rong, day khi co du lieu (102 ms)
+ok 5 - R3 [HV3] EOF dung luc, sau khi het du lieu (164 ms)
+ok 6 - W1 [HV4] write lon luu toi da va tra so byte (34 ms)
+ok 7 - W2 [HV5] write ngu khi day, day khi co cho (95 ms)
+ok 8 - W3 [HV6] write <= 64 byte: tron ven hoac khong (3183 ms)
+ok 9 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (3598 ms)
+ok 10 - N1 [HV7] O_NONBLOCK tra EAGAIN (31 ms)
+ok 11 - N2 [HV8] tin hieu: EINTR, va chay lai voi SA_RESTART (368 ms)
+ok 12 - N3 [HV9] con tro xau: EFAULT, buffer nguyen ven (142 ms)
+ok 13 - P1 [HV10] poll bao dung o moi trang thai (36 ms)
+ok 14 - P2 [HV10] poll dang ngu duoc danh thuc IN/OUT/HUP (239 ms)
+ok 15 - C1 [DD2] dang ngu thi khong giu lock (172 ms)
+ok 16 - C2 [DD1] 8 loi goi cung ngu, chi mot duoc phuc vu (7159 ms)
+#   5039 ms; sbpipe0: 11733 goi ghi = 11733 goi doc (750912 byte), mat 0, trung 0
+#   moi writer: 3243 2770 2995 2725; moi reader: 2965 2345 3415 3008
+#   sbpipe1: 5534050 byte khop tung byte; EAGAIN 391, EINTR 0
+ok 17 - C3 [DD1,HV6] stress 4 writer + 4 reader (5223 ms)
+#   5014 ms; sbpipe0: 13945 goi ghi = 13945 goi doc (892480 byte), mat 0, trung 0
+#   moi writer: 3391 3131 4105 3318; moi reader: 3895 3384 3451 3215
+#   sbpipe1: 5279480 byte khop tung byte; EAGAIN 404, EINTR 145
+ok 18 - C4 [DD1,HV8] stress kem bao tin hieu (5188 ms)
 # dat 18/18
 ## 2. vong doi module
 #   rmmod khi file dang mo: ma 0, ''
 not ok - L1 [HV11] rmmod bi tu choi khi file dang mo
-[   40.892733] Internal error: Oops: 0000000096000007 [#1]  SMP
-[   40.894424] Modules linked in: [last unloaded: sbpipe(O)]
-[   40.894982] CPU: 0 UID: 0 PID: 219 Comm: sleep Tainted: G    B      O        7.0.0-sbp-lockdep #1 PREEMPT 
-[   40.895726] Tainted: [B]=BAD_PAGE, [O]=OOT_MODULE
-[   40.895951] Hardware name: linux,dummy-virt (DT)
-[   40.896717] pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-[   40.897060] pc : filp_flush+0x94/0xe0
-[   40.897311] lr : filp_flush+0x94/0xe0
-[   40.897493] sp : ffff8000829a7a80
-[   40.897655] x29: ffff8000829a7a80 x28: ffff00000262fd20 x27: ffff8000805a16e0
-[   40.898038] x26: 0000000000000001 x25: 0000000000000000 x24: ffff00000262fc00
-[   40.898363] x23: ffff00000262fc60 x22: ffff00000262fc68 x21: ffff800079e55360
-[   40.898658] x20: ffff00000262fc00 x19: ffff0000037be700 x18: 0000000000000000
-[   40.898994] x17: 3d3d3d3d3d3d3d3d x16: 3d3d3d3d3d3d3d3d x15: 3d3d3d3d3d3d3d3d
-[   40.899341] x14: 3d3d3d3d3d3d3d3d x13: 746e696174206c65 x12: ffff7000101e299d
-[   40.899651] x11: 1ffff000101e299c x10: ffff7000101e299c x9 : dfff800000000000
-[   40.900040] x8 : ffff800080f14ce7 x7 : 0000000000000001 x6 : ffff7000101e299c
-[   40.900811] x5 : ffff800080f14ce0 x4 : ffff7000101e299d x3 : 0000000000000000
-[   40.901116] x2 : 0000000000001020 x1 : ffff0000041e9640 x0 : 0000000000000001
-[   40.901529] Call trace:
-[   40.901695]  filp_flush+0x94/0xe0 (P)
-[   40.901900]  filp_close+0x14/0x30
-[   40.902089]  put_files_struct+0xf8/0x194
-[   40.902304]  exit_files+0x50/0x60
-[   40.902482]  do_exit+0x358/0xf78
-[   40.902677]  do_group_exit+0x54/0xe4
-[   40.902868]  get_signal+0xce8/0xde0
-[   40.903058]  arch_do_signal_or_restart+0xe0/0x324
-[   40.903296]  exit_to_user_mode_loop+0x114/0x16c
-[   40.903514]  el0_svc+0x180/0x1ac
-[   40.903696]  el0t_64_sync_handler+0x98/0xdc
-[   40.903921]  el0t_64_sync+0x154/0x158
-[   40.904604] Code: 97ffe425 f9402675 9101c2a0 97ffe422 (f9403aa2) 
-[   40.905049] ---[ end trace 0000000000000000 ]---
-[   40.907353] Fixing recursive fault but reboot is needed!
+[   46.819282] [ffff800079e55410] pgd=0000000000000000, p4d=100000004203f003, pud=1000000043181403, pmd=1000000043c22403, pte=0000000000000000
+[   46.826013] Internal error: Oops: 0000000096000007 [#1]  SMP
+[   46.829662] Modules linked in: [last unloaded: sbpipe(O)]
+[   46.830434] CPU: 1 UID: 0 PID: 218 Comm: sleep Tainted: G    B      O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   46.830770] Tainted: [B]=BAD_PAGE, [O]=OOT_MODULE
+[   46.830926] Hardware name: linux,dummy-virt (DT)
+[   46.831174] pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[   46.831599] pc : filp_flush+0x94/0xe0
+[   46.832045] lr : filp_flush+0x94/0xe0
+[   46.832902] sp : ffff8000829e7a80
+[   46.833359] x29: ffff8000829e7a80 x28: ffff0000033448a0 x27: ffff8000805a16e0
+[   46.834234] x26: 0000000000000001 x25: 0000000000000000 x24: ffff000003344780
+[   46.835086] x23: ffff0000033447e0 x22: ffff0000033447e8 x21: ffff800079e553a0
+[   46.835844] x20: ffff000003344780 x19: ffff0000035f7340 x18: 0000000000000000
+[   46.836812] x17: 3d3d3d3d3d3d3d3d x16: 3d3d3d3d3d3d3d3d x15: 3d3d3d3d3d3d3d3d
+[   46.837337] x14: 3d3d3d3d3d3d3d3d x13: 746e696174206c65 x12: ffff7000101e299d
+[   46.837698] x11: 1ffff000101e299c x10: ffff7000101e299c x9 : dfff800000000000
+[   46.838110] x8 : ffff800080f14ce7 x7 : 0000000000000001 x6 : ffff7000101e299c
+[   46.838427] x5 : ffff800080f14ce0 x4 : ffff7000101e299d x3 : 0000000000000000
+[   46.838711] x2 : 0000000000001020 x1 : ffff00000412ac80 x0 : 0000000000000001
+[   46.839072] Call trace:
+[   46.839225]  filp_flush+0x94/0xe0 (P)
+[   46.839555]  filp_close+0x14/0x30
+[   46.839926]  put_files_struct+0xf8/0x194
+[   46.840964]  exit_files+0x50/0x60
+[   46.841477]  do_exit+0x358/0xf78
+[   46.841851]  do_group_exit+0x54/0xe4
+[   46.842194]  get_signal+0xce8/0xde0
+[   46.842539]  arch_do_signal_or_restart+0xe0/0x324
+[   46.842977]  exit_to_user_mode_loop+0x114/0x16c
+[   46.843392]  el0_svc+0x180/0x1ac
+[   46.843763]  el0t_64_sync_handler+0x98/0xdc
+[   46.844433]  el0t_64_sync+0x154/0x158
+[   46.845218] Code: 97ffe425 f9402675 9101c2a0 97ffe422 (f9403aa2) 
+[   46.845824] ---[ end trace 0000000000000000 ]---
+[   46.846782] Fixing recursive fault but reboot is needed!

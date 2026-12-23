@@ -2,9 +2,9 @@ poll() khong dang ky writeq
 
 --- a/sbpipe.c
 +++ b/sbpipe.c
-@@ -247,5 +247,4 @@
- 	/* Đăng ký vào cả hai hàng đợi TRƯỚC khi đọc trạng thái. */
- 	poll_wait(filp, &sb->readq, pt);
--	poll_wait(filp, &sb->writeq, pt);
+@@ -240,5 +240,4 @@
  
- 	mutex_lock(&sb->lock);
+ 	poll_wait(filp, &dev->readq, wait);
+-	poll_wait(filp, &dev->writeq, wait);
+ 
+ 	mutex_lock(&dev->lock);

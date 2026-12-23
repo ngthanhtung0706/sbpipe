@@ -1,33 +1,33 @@
-# 2026-12-16 16:54:20 UTC | Linux 7.0.0-sbp-lockdep aarch64 | 4 CPU | stress 5s
+# 2026-12-23 03:57:03 UTC | Linux 7.0.0-sbp-lockdep aarch64 | 4 CPU | stress 5s
 # nen: #1 SMP PREEMPT Wed Dec 16 22:17:26 +07 2026
 ## 1. capacity mac dinh
 ok - S3 [CT3] capacity mac dinh la 4096
 # capacity=4096 seed=0x5b91e1
-ok 1 - S1 [CT1-3] hai node doc lap, class/device, dung luong (160 ms)
-ok 2 - S2 [CT4] lseek/pread/pwrite tra ESPIPE (27 ms)
+ok 1 - S1 [CT1-3] hai node doc lap, class/device, dung luong (261 ms)
+ok 2 - S2 [CT4] lseek/pread/pwrite tra ESPIPE (41 ms)
 #   30000 buoc, 6195351 byte, vong qua cuoi ring 1512 lan
-ok 3 - R1 [HV1,4,6,7,10] 30000 thao tac ngau nhien khop mo hinh FIFO (2215 ms)
-ok 4 - R2 [HV2] read ngu khi rong, day khi co du lieu (81 ms)
-ok 5 - R3 [HV3] EOF dung luc, sau khi het du lieu (125 ms)
-ok 6 - W1 [HV4] write lon luu toi da va tra so byte (34 ms)
-ok 7 - W2 [HV5] write ngu khi day, day khi co cho (90 ms)
-ok 8 - W3 [HV6] write <= 64 byte: tron ven hoac khong (2408 ms)
-ok 9 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (1573 ms)
-ok 10 - N1 [HV7] O_NONBLOCK tra EAGAIN (23 ms)
-ok 11 - N2 [HV8] tin hieu: EINTR, va chay lai voi SA_RESTART (324 ms)
-ok 12 - N3 [HV9] con tro xau: EFAULT, buffer nguyen ven (85 ms)
-ok 13 - P1 [HV10] poll bao dung o moi trang thai (24 ms)
-ok 14 - P2 [HV10] poll dang ngu duoc danh thuc IN/OUT/HUP (177 ms)
-ok 15 - C1 [DD2] dang ngu thi khong giu lock (131 ms)
-ok 16 - C2 [DD1] 8 loi goi cung ngu, chi mot duoc phuc vu (5536 ms)
-#   5016 ms; sbpipe0: 12357 goi ghi = 12357 goi doc (790848 byte), mat 0, trung 0
-#   moi writer: 3164 3296 3351 2546; moi reader: 3258 3017 3115 2967
-#   sbpipe1: 5857049 byte khop tung byte; EAGAIN 416, EINTR 0
-ok 17 - C3 [DD1,HV6] stress 4 writer + 4 reader (5157 ms)
-#   5005 ms; sbpipe0: 16725 goi ghi = 16725 goi doc (1070400 byte), mat 0, trung 0
-#   moi writer: 4223 3674 3637 5191; moi reader: 4159 4498 4043 4025
-#   sbpipe1: 6562225 byte khop tung byte; EAGAIN 529, EINTR 130
-ok 18 - C4 [DD1,HV8] stress kem bao tin hieu (5177 ms)
+ok 3 - R1 [HV1,4,6,7,10] 30000 thao tac ngau nhien khop mo hinh FIFO (3255 ms)
+ok 4 - R2 [HV2] read ngu khi rong, day khi co du lieu (125 ms)
+ok 5 - R3 [HV3] EOF dung luc, sau khi het du lieu (212 ms)
+ok 6 - W1 [HV4] write lon luu toi da va tra so byte (40 ms)
+ok 7 - W2 [HV5] write ngu khi day, day khi co cho (151 ms)
+ok 8 - W3 [HV6] write <= 64 byte: tron ven hoac khong (3822 ms)
+ok 9 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (3950 ms)
+ok 10 - N1 [HV7] O_NONBLOCK tra EAGAIN (37 ms)
+ok 11 - N2 [HV8] tin hieu: EINTR, va chay lai voi SA_RESTART (486 ms)
+ok 12 - N3 [HV9] con tro xau: EFAULT, buffer nguyen ven (187 ms)
+ok 13 - P1 [HV10] poll bao dung o moi trang thai (47 ms)
+ok 14 - P2 [HV10] poll dang ngu duoc danh thuc IN/OUT/HUP (307 ms)
+ok 15 - C1 [DD2] dang ngu thi khong giu lock (206 ms)
+ok 16 - C2 [DD1] 8 loi goi cung ngu, chi mot duoc phuc vu (7892 ms)
+#   5075 ms; sbpipe0: 8847 goi ghi = 8847 goi doc (566208 byte), mat 0, trung 0
+#   moi writer: 2163 2136 2213 2335; moi reader: 2133 2467 2199 2048
+#   sbpipe1: 5178306 byte khop tung byte; EAGAIN 350, EINTR 0
+ok 17 - C3 [DD1,HV6] stress 4 writer + 4 reader (5235 ms)
+#   5050 ms; sbpipe0: 9204 goi ghi = 9204 goi doc (589056 byte), mat 0, trung 0
+#   moi writer: 2657 2020 2250 2277; moi reader: 2097 2345 2618 2144
+#   sbpipe1: 4083385 byte khop tung byte; EAGAIN 278, EINTR 185
+ok 18 - C4 [DD1,HV8] stress kem bao tin hieu (5247 ms)
 # dat 18/18
 ## 2. vong doi module
 #   rmmod khi file dang mo: ma 1, 'rmmod: can't unload module 'sbpipe': Resource temporarily unavailable'
@@ -35,15 +35,15 @@ ok - L1 [HV11] rmmod bi tu choi khi file dang mo
 ok - L2 [HV11] dong file roi rmmod: khong con module, node, class, major
 ok - S4 [CT3] capacity khong hop le bi tu choi, khong de lai gi
 #   kmemleak:
-#   unreferenced object 0xffff000003c42000 (size 4096):
-#     comm "insmod", pid 72, jiffies 4294895533
+#   unreferenced object 0xffff000003ce6000 (size 4096):
+#     comm "insmod", pid 72, jiffies 4294896528
 #     hex dump (first 32 bytes):
-#       98 d0 00 36 fd 7e 35 ef a2 d0 55 de d7 33 e4 b6  ...6.~5...U..3..
-#       c1 08 3c a9 ce 40 7b 26 5c 90 b4 47 aa 5c 10 12  ..<..@{&\..G.\..
-#     backtrace (crc 7976e45d):
+#       82 2d 36 70 14 97 07 46 d7 e3 39 2f f8 b1 23 d6  .-6p...F..9/..#.
+#       e6 bc d0 6f a0 73 ff 76 66 fd c8 f8 d7 ae f3 41  ...o.s.vf......A
+#     backtrace (crc 363936e7):
 #       kmemleak_alloc+0x30/0x38
 #       __kvmalloc_node_noprof+0x48c/0x5a4
-#       0xffff800079e570b8
+#       0xffff800079e57100
 #       do_one_initcall+0xc4/0x614
 #       do_init_module+0x148/0x3d0
 #       load_module+0x28d8/0x2b10
@@ -112,132 +112,153 @@ KET QUA: KHONG DAT (L3)
 [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
 [    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
 [    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
-[    0.000087] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
-[    0.013924] Console: colour dummy device 80x25
-[    0.014481] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
-[    0.014529] ... MAX_LOCKDEP_SUBCLASSES:  8
-[    0.014565] ... MAX_LOCK_DEPTH:          48
-[    0.014594] ... MAX_LOCKDEP_KEYS:        8192
-[    0.014623] ... CLASSHASH_SIZE:          4096
-[    0.014648] ... MAX_LOCKDEP_ENTRIES:     32768
-[    0.014721] ... MAX_LOCKDEP_CHAINS:      65536
-[    0.014757] ... CHAINHASH_SIZE:          32768
-[    0.014784]  memory used by lock dependency info: 6429 kB
-[    0.014812]  memory used for stack traces: 4224 kB
-[    0.014840]  per task-struct memory footprint: 1920 bytes
-[    0.017205] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
-[    0.017481] pid_max: default: 32768 minimum: 301
-[    0.031903] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
-[    0.032089] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
-[    0.057625] VFS: Finished mounting rootfs on nullfs
-[    0.077259] Running RCU synchronous self tests
-[    0.077497] Running RCU synchronous self tests
-[    0.108232] cacheinfo: Unable to detect cache hierarchy for CPU 0
-[    0.169957] rcu: Hierarchical SRCU implementation.
-[    0.170061] rcu: 	Max phase no-delay instances is 1000.
-[    0.212744] smp: Bringing up secondary CPUs ...
-[    0.249611] Detected PIPT I-cache on CPU1
-[    0.251784] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
-[    0.280813] Detected PIPT I-cache on CPU2
-[    0.281759] CPU2: Booted secondary processor 0x0000000002 [0x411fd070]
-[    0.302864] Detected PIPT I-cache on CPU3
-[    0.303711] CPU3: Booted secondary processor 0x0000000003 [0x411fd070]
-[    0.306143] smp: Brought up 1 node, 4 CPUs
-[    0.306268] SMP: Total of 4 processors activated.
-[    0.306328] CPU: All CPU(s) started at EL1
-[    0.306449] CPU features: detected: 32-bit EL0 Support
-[    0.306514] CPU features: detected: CRC32 instructions
-[    0.374519] alternatives: applying system-wide alternatives
-[    0.510836] Memory: 1281576K/1572864K available (5120K kernel code, 5334K rwdata, 2156K rodata, 2624K init, 15583K bss, 284324K reserved, 0K cma-reserved)
-[    0.560803] devtmpfs: initialized
-[    0.793804] Running RCU synchronous self tests
-[    0.796916] Running RCU synchronous self tests
-[    0.808944] Running RCU Tasks wait API self tests
-[    0.817066] Running RCU Tasks Trace wait API self tests
-[    0.836781] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
-[    0.840929] posixtimers hash table entries: 2048 (order: 6, 147456 bytes, linear)
-[    0.842521] futex hash table entries: 1024 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
-[    0.842686] 25008 pages in range for non-PLT usage
-[    0.842778] 516528 pages in range for PLT usage
-[    0.864213] Callback from call_rcu_tasks_trace() invoked.
-[    0.893682] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
-[    0.916885] ASID allocator initialised with 65536 entries
-[    0.921839] Serial: AMBA PL011 UART driver
-[    0.955544] Callback from call_rcu_tasks() invoked.
-[    1.166244] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
-[    1.177056] printk: console [ttyAMA0] enabled
-[    1.349165] clocksource: Switched to clocksource arch_sys_counter
-[    1.950529] Unpacking initramfs...
-[    1.989481] workingset: timestamp_bits=62 max_order=19 bucket_order=0
-[    2.157798] rtc-pl031 9010000.pl031: registered as rtc0
-[    2.159472] rtc-pl031 9010000.pl031: setting system clock to 2026-12-16T16:54:09 UTC (1797440049)
-[    2.575459] Freeing initrd memory: 1552K
-[    3.165747] kmemleak: Kernel memory leak detector initialized (mem pool available: 15645)
-[    3.198170] clk: Disabling unused clocks
-[    3.278402] Freeing unused kernel memory: 2624K
-[    3.280570] Run /init as init process
-[    3.280708]   with arguments:
-[    3.280758]     /init
-[    3.280802]   with environment:
-[    3.280837]     HOME=/
-[    3.280879]     TERM=linux
-[    3.280908]     sbjob=test
-[    4.231164] sbpipe-test-61-1797440051
-[   13.123240] sbpipe: loading out-of-tree module taints kernel.
-[   13.170890] sbpipe: nap xong, major=254 capacity=4096
-[   18.949413] hrtimer: interrupt took 17481024 ns
-[   39.203576] sbpipe: da go
-[   39.587585] sbpipe: capacity=0 ngoai khoang [64, 16777216]
-[   39.861118] sbpipe: capacity=0 ngoai khoang [64, 16777216]
-[   40.206615] sbpipe: capacity=63 ngoai khoang [64, 16777216]
-[   40.427696] sbpipe: capacity=63 ngoai khoang [64, 16777216]
-[   40.762578] sbpipe: capacity=16777217 ngoai khoang [64, 16777216]
-[   40.970362] sbpipe: capacity=16777217 ngoai khoang [64, 16777216]
-[   41.267102] sbpipe: `-1' invalid for parameter `capacity'
-[   41.457793] sbpipe: `-1' invalid for parameter `capacity'
-[   41.727607] sbpipe: `abc' invalid for parameter `capacity'
-[   41.862491] sbpipe: `abc' invalid for parameter `capacity'
-[   42.203376] sbpipe: nap xong, major=254 capacity=64
-[   42.243579] sbpipe: da go
-[   42.531604] sbpipe: nap xong, major=254 capacity=841
-[   42.569049] sbpipe: da go
-[   42.916474] sbpipe: nap xong, major=254 capacity=1618
-[   42.953643] sbpipe: da go
-[   43.306098] sbpipe: nap xong, major=254 capacity=2395
-[   43.344896] sbpipe: da go
-[   43.643716] sbpipe: nap xong, major=254 capacity=3172
-[   43.679261] sbpipe: da go
-[   43.988519] sbpipe: nap xong, major=254 capacity=3949
-[   44.036302] sbpipe: da go
-[   44.334228] sbpipe: nap xong, major=254 capacity=4726
-[   44.369684] sbpipe: da go
-[   44.704492] sbpipe: nap xong, major=254 capacity=5503
-[   44.741649] sbpipe: da go
-[   45.043651] sbpipe: nap xong, major=254 capacity=6280
-[   45.080130] sbpipe: da go
-[   45.421174] sbpipe: nap xong, major=254 capacity=7057
-[   45.457694] sbpipe: da go
-[   45.767555] sbpipe: nap xong, major=254 capacity=7834
-[   45.807586] sbpipe: da go
-[   46.140488] sbpipe: nap xong, major=254 capacity=8611
-[   46.174920] sbpipe: da go
-[   46.455248] sbpipe: nap xong, major=254 capacity=9388
-[   46.485506] sbpipe: da go
-[   46.806523] sbpipe: nap xong, major=254 capacity=10165
-[   46.842443] sbpipe: da go
-[   47.143639] sbpipe: nap xong, major=254 capacity=10942
-[   47.186732] sbpipe: da go
-[   47.512525] sbpipe: nap xong, major=254 capacity=11719
-[   47.557062] sbpipe: da go
-[   47.886594] sbpipe: nap xong, major=254 capacity=12496
-[   47.927179] sbpipe: da go
-[   48.209944] sbpipe: nap xong, major=254 capacity=13273
-[   48.243448] sbpipe: da go
-[   48.559138] sbpipe: nap xong, major=254 capacity=14050
-[   48.598713] sbpipe: da go
-[   48.915248] sbpipe: nap xong, major=254 capacity=14827
-[   48.963728] sbpipe: da go
-[   57.877265] kmemleak: 12 new suspected memory leaks (see /sys/kernel/debug/kmemleak)
-[   66.543530] kmemleak: 14 new suspected memory leaks (see /sys/kernel/debug/kmemleak)
+[    0.000139] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.025308] Console: colour dummy device 80x25
+[    0.026680] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.026776] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.026843] ... MAX_LOCK_DEPTH:          48
+[    0.026897] ... MAX_LOCKDEP_KEYS:        8192
+[    0.026954] ... CLASSHASH_SIZE:          4096
+[    0.027003] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.027054] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.027103] ... CHAINHASH_SIZE:          32768
+[    0.027152]  memory used by lock dependency info: 6429 kB
+[    0.027204]  memory used for stack traces: 4224 kB
+[    0.027253]  per task-struct memory footprint: 1920 bytes
+[    0.031358] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.031826] pid_max: default: 32768 minimum: 301
+[    0.058314] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.058755] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.106584] VFS: Finished mounting rootfs on nullfs
+[    0.142787] Running RCU synchronous self tests
+[    0.143165] Running RCU synchronous self tests
+[    0.195364] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.293358] rcu: Hierarchical SRCU implementation.
+[    0.293498] rcu: 	Max phase no-delay instances is 1000.
+[    0.343803] smp: Bringing up secondary CPUs ...
+[    0.365570] Detected PIPT I-cache on CPU1
+[    0.370432] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
+[    0.410840] Detected PIPT I-cache on CPU2
+[    0.412378] CPU2: Booted secondary processor 0x0000000002 [0x411fd070]
+[    0.439473] Detected PIPT I-cache on CPU3
+[    0.440901] CPU3: Booted secondary processor 0x0000000003 [0x411fd070]
+[    0.447517] smp: Brought up 1 node, 4 CPUs
+[    0.447638] SMP: Total of 4 processors activated.
+[    0.447772] CPU: All CPU(s) started at EL1
+[    0.447962] CPU features: detected: 32-bit EL0 Support
+[    0.448058] CPU features: detected: CRC32 instructions
+[    0.503527] alternatives: applying system-wide alternatives
+[    0.708778] Memory: 1281564K/1572864K available (5120K kernel code, 5334K rwdata, 2156K rodata, 2624K init, 15583K bss, 284324K reserved, 0K cma-reserved)
+[    0.788122] devtmpfs: initialized
+[    1.097948] Running RCU synchronous self tests
+[    1.101454] Running RCU synchronous self tests
+[    1.114687] Running RCU Tasks wait API self tests
+[    1.127408] Running RCU Tasks Trace wait API self tests
+[    1.175866] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    1.182288] posixtimers hash table entries: 2048 (order: 6, 147456 bytes, linear)
+[    1.189061] futex hash table entries: 1024 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    1.189315] 25008 pages in range for non-PLT usage
+[    1.189419] 516528 pages in range for PLT usage
+[    1.196936] Callback from call_rcu_tasks_trace() invoked.
+[    1.258161] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    1.287496] Callback from call_rcu_tasks() invoked.
+[    1.289917] ASID allocator initialised with 65536 entries
+[    1.296225] Serial: AMBA PL011 UART driver
+[    1.666576] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    1.679340] printk: console [ttyAMA0] enabled
+[    1.896075] clocksource: Switched to clocksource arch_sys_counter
+[    2.801385] Unpacking initramfs...
+[    2.913419] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[    3.179546] rtc-pl031 9010000.pl031: registered as rtc0
+[    3.184003] rtc-pl031 9010000.pl031: setting system clock to 2026-12-23T03:56:49 UTC (1797998209)
+[    3.839987] Freeing initrd memory: 1552K
+[    4.721236] kmemleak: Kernel memory leak detector initialized (mem pool available: 15645)
+[    4.763217] clk: Disabling unused clocks
+[    4.903608] Freeing unused kernel memory: 2624K
+[    4.907738] Run /init as init process
+[    4.908133]   with arguments:
+[    4.908290]     /init
+[    4.908447]   with environment:
+[    4.908568]     HOME=/
+[    4.908747]     TERM=linux
+[    4.908810]     sbjob=test
+[    6.693197] sbpipe-test-61-1797998212
+[   17.223483] sbpipe: loading out-of-tree module taints kernel.
+[   17.267702] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=4096)
+[   17.272607] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=4096)
+[   21.302975] hrtimer: interrupt took 20538928 ns
+[   52.015627] sbpipe: unregistered
+[   52.556137] sbpipe: capacity=0 khong hop le
+[   52.819701] sbpipe: capacity=0 khong hop le
+[   53.395098] sbpipe: capacity=63 khong hop le
+[   53.664964] sbpipe: capacity=63 khong hop le
+[   54.159578] sbpipe: capacity=16777217 khong hop le
+[   54.436863] sbpipe: capacity=16777217 khong hop le
+[   54.958878] sbpipe: `-1' invalid for parameter `capacity'
+[   55.188408] sbpipe: `-1' invalid for parameter `capacity'
+[   55.640258] sbpipe: `abc' invalid for parameter `capacity'
+[   55.879550] sbpipe: `abc' invalid for parameter `capacity'
+[   56.422902] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=64)
+[   56.431796] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=64)
+[   56.520061] sbpipe: unregistered
+[   57.023840] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=841)
+[   57.032435] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=841)
+[   57.114701] sbpipe: unregistered
+[   57.595062] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=1618)
+[   57.604838] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=1618)
+[   57.689591] sbpipe: unregistered
+[   58.237625] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=2395)
+[   58.248428] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=2395)
+[   58.328853] sbpipe: unregistered
+[   58.798805] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=3172)
+[   58.808491] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=3172)
+[   58.873392] sbpipe: unregistered
+[   59.336604] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=3949)
+[   59.347487] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=3949)
+[   59.424823] sbpipe: unregistered
+[   59.868944] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=4726)
+[   59.884445] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=4726)
+[   59.951158] sbpipe: unregistered
+[   60.377992] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=5503)
+[   60.386757] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=5503)
+[   60.463193] sbpipe: unregistered
+[   60.887399] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=6280)
+[   60.896706] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=6280)
+[   60.977348] sbpipe: unregistered
+[   61.438530] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=7057)
+[   61.444939] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=7057)
+[   61.523252] sbpipe: unregistered
+[   61.994744] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=7834)
+[   62.003948] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=7834)
+[   62.076759] sbpipe: unregistered
+[   62.575058] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=8611)
+[   62.583890] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=8611)
+[   62.673260] sbpipe: unregistered
+[   63.132379] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=9388)
+[   63.143346] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=9388)
+[   63.233643] sbpipe: unregistered
+[   63.727472] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=10165)
+[   63.735066] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=10165)
+[   63.805160] sbpipe: unregistered
+[   64.289373] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=10942)
+[   64.299081] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=10942)
+[   64.376484] sbpipe: unregistered
+[   64.880714] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=11719)
+[   64.891902] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=11719)
+[   64.973512] sbpipe: unregistered
+[   65.430539] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=12496)
+[   65.436656] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=12496)
+[   65.521068] sbpipe: unregistered
+[   66.048153] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=13273)
+[   66.058997] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=13273)
+[   66.141003] sbpipe: unregistered
+[   66.680210] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=14050)
+[   66.688918] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=14050)
+[   66.775252] sbpipe: unregistered
+[   67.249057] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=14827)
+[   67.263574] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=14827)
+[   67.349091] sbpipe: unregistered
+[   77.916073] kmemleak: 12 new suspected memory leaks (see /sys/kernel/debug/kmemleak)
+[   87.897031] kmemleak: 14 new suspected memory leaks (see /sys/kernel/debug/kmemleak)
 === HET ===
-[   67.518072] reboot: Power down
+[   89.740479] reboot: Power down

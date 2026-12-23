@@ -1,10 +1,10 @@
-read() quen danh thuc writer
+read() khong danh thuc phia ghi
 
 --- a/sbpipe.c
 +++ b/sbpipe.c
-@@ -188,5 +188,4 @@
- 	mutex_unlock(&sb->lock);
+@@ -182,5 +182,4 @@
+ 	mutex_unlock(&dev->lock);
  
--	wake_up_interruptible_poll(&sb->writeq, EPOLLOUT | EPOLLWRNORM);
- 	return n;
+-	wake_up_interruptible_poll(&dev->writeq, EPOLLOUT | EPOLLWRNORM);
+ 	return count;
  out:

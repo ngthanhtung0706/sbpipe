@@ -6,7 +6,8 @@ Bài tập lớn môn Lập trình điều khiển thiết bị. Driver tạo ha
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `driver/` | Mã nguồn driver |
+| `driver/` | Mã nguồn driver, phát triển từ `simplebuf.c` |
+| `simplebuf/` | `simplebuf.c` ở bài 3 của Lab 5 |
 | `tests/sbtest.c` | Chương trình test (C, pthreads) |
 | `tests/mutants/` | 12 bản vá làm sai driver, dùng để kiểm tra bộ test |
 | `run_tests.sh` | Chạy toàn bộ test, mã thoát 0 nếu tất cả đều đạt |

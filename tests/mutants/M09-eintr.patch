@@ -1,11 +1,11 @@
-Tra -EINTR thay cho -ERESTARTSYS
+Tra -EINTR thay vi -ERESTARTSYS
 
 --- a/sbpipe.c
 +++ b/sbpipe.c
-@@ -173,5 +173,5 @@
- 		mutex_unlock(&sb->lock);
- 		if (wait_event_interruptible(sb->readq, sb_may_read(sb)))
+@@ -165,5 +165,5 @@
+ 		mutex_unlock(&dev->lock);	/* nha lock truoc khi ngu */
+ 		if (wait_event_interruptible(dev->readq, sb_can_read(dev)))
 -			return -ERESTARTSYS;
 +			return -EINTR;
- 		ret = sb_lock(sb);
- 		if (ret)
+ 		if (mutex_lock_interruptible(&dev->lock))
+ 			return -ERESTARTSYS;

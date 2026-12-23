@@ -1,8 +1,8 @@
-Bo hoan toan mutex
+Bo mutex
 
 --- a/sbpipe.c
 +++ b/sbpipe.c
-@@ -22,4 +22,13 @@
+@@ -21,4 +21,13 @@
  #include <linux/wait.h>
  
 +#undef mutex_lock
@@ -13,6 +13,6 @@ Bo hoan toan mutex
 +#define mutex_unlock(l)			((void)(l))
 +#define mutex_lock_interruptible(l)	((void)(l), 0)
 +#define lockdep_assert_held(l)		((void)(l))
-+#line 24 "sbpipe.c"
- #define SBPIPE_NAME	"sbpipe"
- #define SBPIPE_NDEV	2
++#line 23 "sbpipe.c"
+ #define DEVICE_NAME  "sbpipe"
+ #define DEVICE_COUNT 2

@@ -1,11 +1,11 @@
-Thuc day khong kiem tra lai dieu kien (if thay cho while)
+Thuc day khong kiem tra lai dieu kien
 
 --- a/sbpipe.c
 +++ b/sbpipe.c
-@@ -163,5 +163,5 @@
- 		return ret;
+@@ -155,5 +155,5 @@
+ 		return -ERESTARTSYS;
  
--	while (!sb_used(sb)) {
-+	if (!sb_used(sb)) {
- 		ret = 0;
- 		if (!sb->nwriters)
+-	while (sb_used(dev) == 0) {
++	if (sb_used(dev) == 0) {
+ 		ret = 0;		/* EOF */
+ 		if (dev->nwriters == 0)

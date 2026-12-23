@@ -1,237 +1,286 @@
-# 2026-12-16 16:32:56 UTC | Linux 7.0.0-sbp-lockdep aarch64 | 4 CPU | stress 5s
+# 2026-12-23 03:34:01 UTC | Linux 7.0.0-sbp-lockdep aarch64 | 4 CPU | stress 5s
 # nen: #1 SMP PREEMPT Wed Dec 16 22:17:26 +07 2026
 ## 1. capacity mac dinh
 ok - S3 [CT3] capacity mac dinh la 4096
 ** replaying previous printk message **
-[   13.327564] Call trace:
-[   13.327678]  show_stack+0x14/0x1c (C)
-[   13.328180]  dump_stack_lvl+0xb0/0xc0
-[   13.328268]  dump_stack+0x18/0x20
-[   13.328361]  __might_resched+0x204/0x328
-[   13.328446]  __might_sleep+0x68/0xbc
-[   13.328692]  __might_fault+0x50/0xbc
-[   13.328773]  sbpipe_read+0x2c8/0x408 [sbpipe]
-[   13.329030]  vfs_read+0x140/0x364
-[   13.329179]  ksys_read+0x144/0x174
-[   13.329276]  __arm64_sys_read+0x40/0x50
-[   13.329388]  invoke_syscall.constprop.0+0x5c/0x12c
-[   13.329470]  do_el0_svc+0x74/0x104
-[   13.329538]  el0_svc+0x38/0x1ac
-[   13.329598]  el0t_64_sync_handler+0x98/0xdc
-[   13.330323]  el0t_64_sync+0x154/0x158
-[   13.331314] 
-[   13.336100] =============================
-[   13.336268] [ BUG: Invalid wait context ]
-[   13.336466] 7.0.0-sbp-lockdep #1 Tainted: G        W  O       
-[   13.336738] -----------------------------
-[   13.336918] sbtest/76 is trying to lock:
-[   13.337060] ffff000003d0eff8 (&mm->mmap_lock){++++}-{4:4}, at: __might_fault+0x60/0xbc
-[   13.337634] other info that might help us debug this:
-[   13.337856] context-{5:5}
-[   13.338480] 2 locks held by sbtest/76:
-[   13.338730]  #0: ffff800079e522e0 (&sb->lock){+.+.}-{4:4}, at: sbpipe_read+0x1e0/0x408 [sbpipe]
-[   13.339199]  #1: ffff800079e52578 (bad_spin){+.+.}-{3:3}, at: sbpipe_read+0x2a4/0x408 [sbpipe]
-[   13.339690] stack backtrace:
-[   13.339849] CPU: 0 UID: 0 PID: 76 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
-[   13.340126] Tainted: [W]=WARN, [O]=OOT_MODULE
-[   13.340278] Hardware name: linux,dummy-virt (DT)
-[   13.340471] Call trace:
-[   13.340603]  show_stack+0x14/0x1c (C)
-[   13.340794]  dump_stack_lvl+0x84/0xc0
-[   13.340985]  dump_stack+0x18/0x20
-[   13.341168]  __lock_acquire+0x8e4/0x1eec
-[   13.341374]  lock_acquire+0x380/0x3e4
-[   13.341553]  __might_fault+0x90/0xbc
-[   13.341740]  sbpipe_read+0x2c8/0x408 [sbpipe]
-[   13.341948]  vfs_read+0x140/0x364
-[   13.342130]  ksys_read+0x144/0x174
-[   13.342311]  __arm64_sys_read+0x40/0x50
-[   13.342519]  invoke_syscall.constprop.0+0x5c/0x12c
-[   13.342726]  do_el0_svc+0x74/0x104
-[   13.342906]  el0_svc+0x38/0x1ac
-[   13.343541]  el0t_64_sync_handler+0x98/0xdc
-[   13.343754]  el0t_64_sync+0x154/0x158
+[   15.252499] CPU: 3 UID: 0 PID: 78 Comm: sbtest Tainted: G           O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   15.252782] Tainted: [O]=OOT_MODULE
+[   15.252839] Hardware name: linux,dummy-virt (DT)
+[   15.253124] Call trace:
+[   15.253267]  show_stack+0x14/0x1c (C)
+[   15.253769]  dump_stack_lvl+0xb0/0xc0
+[   15.254295]  dump_stack+0x18/0x20
+[   15.254385]  __might_resched+0x204/0x328
+[   15.254469]  __might_sleep+0x68/0xbc
+[   15.254544]  __might_fault+0x50/0xbc
+[   15.254626]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   15.255191]  vfs_read+0x140/0x364
+[   15.255370]  ksys_read+0x144/0x174
+[   15.255457]  __arm64_sys_read+0x40/0x50
+[   15.255568]  invoke_syscall.constprop.0+0x5c/0x12c
+[   15.255661]  do_el0_svc+0x74/0x104
+[   15.257371]  el0_svc+0x38/0x1ac
+[   15.257470]  el0t_64_sync_handler+0x98/0xdc
+[   15.257551]  el0t_64_sync+0x154/0x158
+[   15.258628] 
+[   15.264740] =============================
+[   15.265077] [ BUG: Invalid wait context ]
+[   15.265437] 7.0.0-sbp-lockdep #1 Tainted: G        W  O       
+[   15.266201] -----------------------------
+[   15.267161] sbtest/78 is trying to lock:
+[   15.267493] ffff00000347c578 (&mm->mmap_lock){++++}-{4:4}, at: __might_fault+0x60/0xbc
+[   15.269089] other info that might help us debug this:
+[   15.269883] context-{5:5}
+[   15.270182] 2 locks held by sbtest/78:
+[   15.271316]  #0: ffff800079e522f8 (&devices[i].lock){+.+.}-{4:4}, at: sbpipe_read+0x1e8/0x418 [sbpipe]
+[   15.271882]  #1: ffff800079e52578 (bad_spin){+.+.}-{3:3}, at: sbpipe_read+0x2ac/0x418 [sbpipe]
+[   15.272412] stack backtrace:
+[   15.272574] CPU: 3 UID: 0 PID: 78 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   15.272864] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   15.273036] Hardware name: linux,dummy-virt (DT)
+[   15.273202] Call trace:
+[   15.273324]  show_stack+0x14/0x1c (C)
+[   15.273523]  dump_stack_lvl+0x84/0xc0
+[   15.274057]  dump_stack+0x18/0x20
+[   15.274435]  __lock_acquire+0x8e4/0x1eec
+[   15.274639]  lock_acquire+0x380/0x3e4
+[   15.274840]  __might_fault+0x90/0xbc
+[   15.275059]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   15.275806]  vfs_read+0x140/0x364
+[   15.276094]  ksys_read+0x144/0x174
+[   15.276317]  __arm64_sys_read+0x40/0x50
+[   15.276530]  invoke_syscall.constprop.0+0x5c/0x12c
+[   15.276770]  do_el0_svc+0x74/0x104
+[   15.277056]  el0_svc+0x38/0x1ac
+[   15.277272]  el0t_64_sync_handler+0x98/0xdc
+[   15.277466]  el0t_64_sync+0x154/0x158
 # capacity=4096 seed=0x5b91e1
 #   dmesg: BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
 #   dmesg: Call trace:
 #   dmesg: [ BUG: Invalid wait context ]
 #   dmesg: Call trace:
-not ok 1 - S1 [CT1-3] hai node doc lap, class/device, dung luong (172 ms)
-ok 2 - S2 [CT4] lseek/pread/pwrite tra ESPIPE (14 ms)
-[   14.319695] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
-[   14.319944] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 78, name: sbtest
-[   14.320035] preempt_count: 1, expected: 0
-[   14.320109] RCU nest depth: 0, expected: 0
-[   14.320210] INFO: lockdep is turned off.
-[   14.320285] CPU: 2 UID: 0 PID: 78 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
-[   14.320405] Tainted: [W]=WARN, [O]=OOT_MODULE
-[   14.320435] Hardware name: linux,dummy-virt (DT)
-[   14.320468] Call trace:
-[   14.320491]  show_stack+0x14/0x1c (C)
-[   14.320685]  dump_stack_lvl+0xb0/0xc0
-[   14.320805]  dump_stack+0x18/0x20
-[   14.320901]  __might_resched+0x204/0x328
-[   14.320987]  __might_sleep+0x68/0xbc
-[   14.321087]  __might_fault+0x50/0xbc
-[   14.321168]  sbpipe_read+0x2c8/0x408 [sbpipe]
-[   14.321285]  vfs_read+0x140/0x364
-[   14.321394]  ksys_read+0x144/0x174
-[   14.321460]  __arm64_sys_read+0x40/0x50
-[   14.321525]  invoke_syscall.constprop.0+0x5c/0x12c
-[   14.321594]  do_el0_svc+0x74/0x104
-[   14.321653]  el0_svc+0x38/0x1ac
-[   14.321704]  el0t_64_sync_handler+0x98/0xdc
-[   14.321763]  el0t_64_sync+0x154/0x158
+not ok 1 - S1 [CT1-3] hai node doc lap, class/device, dung luong (230 ms)
+ok 2 - S2 [CT4] lseek/pread/pwrite tra ESPIPE (26 ms)
+[   16.238796] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+[   16.239128] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 80, name: sbtest
+[   16.239262] preempt_count: 1, expected: 0
+[   16.239367] RCU nest depth: 0, expected: 0
+[   16.239450] INFO: lockdep is turned off.
+[   16.239534] CPU: 3 UID: 0 PID: 80 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   16.239636] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   16.239671] Hardware name: linux,dummy-virt (DT)
+[   16.239732] Call trace:
+[   16.239785]  show_stack+0x14/0x1c (C)
+[   16.239934]  dump_stack_lvl+0xb0/0xc0
+[   16.240072]  dump_stack+0x18/0x20
+[   16.240165]  __might_resched+0x204/0x328
+[   16.240268]  __might_sleep+0x68/0xbc
+[   16.240367]  __might_fault+0x50/0xbc
+[   16.240474]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   16.240603]  vfs_read+0x140/0x364
+[   16.240693]  ksys_read+0x144/0x174
+[   16.240769]  __arm64_sys_read+0x40/0x50
+[   16.240857]  invoke_syscall.constprop.0+0x5c/0x12c
+[   16.240950]  do_el0_svc+0x74/0x104
+[   16.241049]  el0_svc+0x38/0x1ac
+[   16.241116]  el0t_64_sync_handler+0x98/0xdc
+[   16.241202]  el0t_64_sync+0x154/0x158
+[   17.239049] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+[   17.239333] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 80, name: sbtest
+[   17.239429] preempt_count: 1, expected: 0
+[   17.239502] RCU nest depth: 0, expected: 0
+[   17.239581] INFO: lockdep is turned off.
+[   17.239686] CPU: 3 UID: 0 PID: 80 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   17.239773] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   17.239803] Hardware name: linux,dummy-virt (DT)
+[   17.239836] Call trace:
+[   17.239859]  show_stack+0x14/0x1c (C)
+[   17.239967]  dump_stack_lvl+0xb0/0xc0
+[   17.240088]  dump_stack+0x18/0x20
+[   17.240179]  __might_resched+0x204/0x328
+[   17.240253]  __might_sleep+0x68/0xbc
+[   17.240319]  __might_fault+0x50/0xbc
+[   17.240391]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   17.240497]  vfs_read+0x140/0x364
+[   17.240569]  ksys_read+0x144/0x174
+[   17.240642]  __arm64_sys_read+0x40/0x50
+[   17.240710]  invoke_syscall.constprop.0+0x5c/0x12c
+[   17.240783]  do_el0_svc+0x74/0x104
+[   17.240848]  el0_svc+0x38/0x1ac
+[   17.240903]  el0t_64_sync_handler+0x98/0xdc
+[   17.240965]  el0t_64_sync+0x154/0x158
 #   30000 buoc, 6195351 byte, vong qua cuoi ring 1512 lan
 #   dmesg: BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
 #   dmesg: Call trace:
-not ok 3 - R1 [HV1,4,6,7,10] 30000 thao tac ngau nhien khop mo hinh FIFO (1778 ms)
+#   dmesg: BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+#   dmesg: Call trace:
+not ok 3 - R1 [HV1,4,6,7,10] 30000 thao tac ngau nhien khop mo hinh FIFO (2195 ms)
 #   dong 205: read buffer rong: tra ve 100 (Success) thay vi ngu
 not ok 4 - R2 [HV2] read ngu khi rong, day khi co du lieu (32 ms)
 #   dong 342: read(r, b, 16) = 16 (errno 0), mong doi 0
-not ok 5 - R3 [HV3] EOF dung luc, sau khi het du lieu (21 ms)
-[   35.234194] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
-[   35.235935] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 83, name: sbtest
-[   35.236047] preempt_count: 1, expected: 0
-[   35.236081] RCU nest depth: 0, expected: 0
-[   35.236112] INFO: lockdep is turned off.
-[   35.236177] CPU: 2 UID: 0 PID: 83 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
-[   35.236253] Tainted: [W]=WARN, [O]=OOT_MODULE
-[   35.236280] Hardware name: linux,dummy-virt (DT)
-[   35.236311] Call trace:
-[   35.236366]  show_stack+0x14/0x1c (C)
-[   35.236495]  dump_stack_lvl+0xb0/0xc0
-[   35.236576]  dump_stack+0x18/0x20
-[   35.236642]  __might_resched+0x204/0x328
-[   35.236706]  __might_sleep+0x68/0xbc
-[   35.236784]  __might_fault+0x50/0xbc
-[   35.236849]  sbpipe_read+0x2c8/0x408 [sbpipe]
-[   35.236965]  vfs_read+0x140/0x364
-[   35.237030]  ksys_read+0x144/0x174
-[   35.237091]  __arm64_sys_read+0x40/0x50
-[   35.237152]  invoke_syscall.constprop.0+0x5c/0x12c
-[   35.237215]  do_el0_svc+0x74/0x104
-[   35.237284]  el0_svc+0x38/0x1ac
-[   35.237379]  el0t_64_sync_handler+0x98/0xdc
-[   35.237444]  el0t_64_sync+0x154/0x158
+not ok 5 - R3 [HV3] EOF dung luc, sau khi het du lieu (20 ms)
+[   37.604186] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+[   37.604506] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 85, name: sbtest
+[   37.604631] preempt_count: 1, expected: 0
+[   37.604702] RCU nest depth: 0, expected: 0
+[   37.604773] INFO: lockdep is turned off.
+[   37.604862] CPU: 3 UID: 0 PID: 85 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   37.604944] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   37.604973] Hardware name: linux,dummy-virt (DT)
+[   37.605055] Call trace:
+[   37.605083]  show_stack+0x14/0x1c (C)
+[   37.605495]  dump_stack_lvl+0xb0/0xc0
+[   37.606215]  dump_stack+0x18/0x20
+[   37.606547]  __might_resched+0x204/0x328
+[   37.606737]  __might_sleep+0x68/0xbc
+[   37.606812]  __might_fault+0x50/0xbc
+[   37.606884]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   37.607230]  vfs_read+0x140/0x364
+[   37.608356]  ksys_read+0x144/0x174
+[   37.608469]  __arm64_sys_read+0x40/0x50
+[   37.608538]  invoke_syscall.constprop.0+0x5c/0x12c
+[   37.608613]  do_el0_svc+0x74/0x104
+[   37.608677]  el0_svc+0x38/0x1ac
+[   37.608736]  el0t_64_sync_handler+0x98/0xdc
+[   37.608797]  el0t_64_sync+0x154/0x158
 #   TREO: qua 20 s, giet test
-not ok 6 - W1 [HV4] write lon luu toi da va tra so byte (20012 ms)
-[   55.245643] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
-[   55.245884] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 84, name: sbtest
-[   55.245971] preempt_count: 1, expected: 0
-[   55.246035] RCU nest depth: 0, expected: 0
-[   55.246071] INFO: lockdep is turned off.
-[   55.246125] CPU: 0 UID: 0 PID: 84 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
-[   55.246198] Tainted: [W]=WARN, [O]=OOT_MODULE
-[   55.246254] Hardware name: linux,dummy-virt (DT)
-[   55.246297] Call trace:
-[   55.246323]  show_stack+0x14/0x1c (C)
-[   55.246463]  dump_stack_lvl+0xb0/0xc0
-[   55.246539]  dump_stack+0x18/0x20
-[   55.246606]  __might_resched+0x204/0x328
-[   55.246672]  __might_sleep+0x68/0xbc
-[   55.246732]  __might_fault+0x50/0xbc
-[   55.246795]  sbpipe_read+0x2c8/0x408 [sbpipe]
-[   55.246892]  vfs_read+0x140/0x364
-[   55.246958]  ksys_read+0x144/0x174
-[   55.247056]  __arm64_sys_read+0x40/0x50
-[   55.247128]  invoke_syscall.constprop.0+0x5c/0x12c
-[   55.247198]  do_el0_svc+0x74/0x104
-[   55.247258]  el0_svc+0x38/0x1ac
-[   55.247310]  el0t_64_sync_handler+0x98/0xdc
-[   55.247890]  el0t_64_sync+0x154/0x158
+not ok 6 - W1 [HV4] write lon luu toi da va tra so byte (20015 ms)
+[   57.628147] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+[   57.628691] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 86, name: sbtest
+[   57.629336] preempt_count: 1, expected: 0
+[   57.629395] RCU nest depth: 0, expected: 0
+[   57.629435] INFO: lockdep is turned off.
+[   57.629501] CPU: 1 UID: 0 PID: 86 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   57.629602] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   57.629635] Hardware name: linux,dummy-virt (DT)
+[   57.629671] Call trace:
+[   57.629696]  show_stack+0x14/0x1c (C)
+[   57.629849]  dump_stack_lvl+0xb0/0xc0
+[   57.629946]  dump_stack+0x18/0x20
+[   57.630062]  __might_resched+0x204/0x328
+[   57.630146]  __might_sleep+0x68/0xbc
+[   57.630219]  __might_fault+0x50/0xbc
+[   57.630294]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   57.630441]  vfs_read+0x140/0x364
+[   57.630520]  ksys_read+0x144/0x174
+[   57.630606]  __arm64_sys_read+0x40/0x50
+[   57.630682]  invoke_syscall.constprop.0+0x5c/0x12c
+[   57.630761]  do_el0_svc+0x74/0x104
+[   57.630836]  el0_svc+0x38/0x1ac
+[   57.630897]  el0t_64_sync_handler+0x98/0xdc
+[   57.630965]  el0t_64_sync+0x154/0x158
 #   TREO: qua 20 s, giet test
 #   dmesg: BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
 #   dmesg: Call trace:
-not ok 7 - W2 [HV5] write ngu khi day, day khi co cho (20013 ms)
+not ok 7 - W2 [HV5] write ngu khi day, day khi co cho (20019 ms)
 #   dong 121: ghi mau: -1 Resource temporarily unavailable
 #   dmesg: BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
 #   dmesg: Call trace:
-not ok 8 - W3 [HV6] write <= 64 byte: tron ven hoac khong (28 ms)
+not ok 8 - W3 [HV6] write <= 64 byte: tron ven hoac khong (37 ms)
 #   dong 479: luong ket thuc giua goi (-1)
 not ok 9 - W4 [HV6] 4 writer goi 8..64 byte khong xen ke (61 ms)
 #   dong 522: read(fd, b, 10) = 10 (Success), mong doi -1 (Resource temporarily unavailable)
-not ok 10 - N1 [HV7] O_NONBLOCK tra EAGAIN (38 ms)
+not ok 10 - N1 [HV7] O_NONBLOCK tra EAGAIN (25 ms)
 #   dong 205: truoc tin hieu: tra ve 64 (Success) thay vi ngu
-not ok 11 - N2 [HV8] tin hieu: EINTR, va chay lai voi SA_RESTART (24 ms)
+not ok 11 - N2 [HV8] tin hieu: EINTR, va chay lai voi SA_RESTART (40 ms)
 #   dong 121: ghi mau: -1 Resource temporarily unavailable
-not ok 12 - N3 [HV9] con tro xau: EFAULT, buffer nguyen ven (24 ms)
+not ok 12 - N3 [HV9] con tro xau: EFAULT, buffer nguyen ven (21 ms)
 #   dong 645: rong, khong writer: phai la HUP
-not ok 13 - P1 [HV10] poll bao dung o moi trang thai (17 ms)
+not ok 13 - P1 [HV10] poll bao dung o moi trang thai (19 ms)
 #   dong 205: poll IN: tra ve 1 (Success) thay vi ngu
-not ok 14 - P2 [HV10] poll dang ngu duoc danh thuc IN/OUT/HUP (24 ms)
+not ok 14 - P2 [HV10] poll dang ngu duoc danh thuc IN/OUT/HUP (39 ms)
 #   dong 205: read: tra ve 1 (Success) thay vi ngu
-not ok 15 - C1 [DD2] dang ngu thi khong giu lock (23 ms)
+not ok 15 - C1 [DD2] dang ngu thi khong giu lock (48 ms)
 #   dong 205: bay dan: tra ve 64 (Success) thay vi ngu
-not ok 16 - C2 [DD1] 8 loi goi cung ngu, chi mot duoc phuc vu (45 ms)
-#   dong 855: reader 0: header hong magic=5db60f68 wid=4182944516 seq=3569915503997503392
-not ok 17 - C3 [DD1,HV6] stress 4 writer + 4 reader (44 ms)
-#   dong 855: reader 0: header hong magic=1d76cf28 wid=3104992196 seq=17386889615581775712
-not ok 18 - C4 [DD1,HV8] stress kem bao tin hieu (43 ms)
+not ok 16 - C2 [DD1] 8 loi goi cung ngu, chi mot duoc phuc vu (69 ms)
+#   dong 855: reader 1: header hong magic=1d76cf28 wid=3104992196 seq=17386889615581775712
+not ok 17 - C3 [DD1,HV6] stress 4 writer + 4 reader (85 ms)
+#   dong 855: reader 0: header hong magic=9df64fa8 wid=965929796 seq=8199405090640922592
+not ok 18 - C4 [DD1,HV8] stress kem bao tin hieu (76 ms)
 # dat 1/18
 ## 2. vong doi module
 #   rmmod khi file dang mo: ma 1, 'rmmod: can't unload module 'sbpipe': Resource temporarily unavailable'
 ok - L1 [HV11] rmmod bi tu choi khi file dang mo
-[   58.003988] sbpipe: da go
+[   60.632573] sbpipe: unregistered
 ok - L2 [HV11] dong file roi rmmod: khong con module, node, class, major
-[   58.313794] sbpipe: capacity=0 ngoai khoang [64, 16777216]
-[   58.523073] sbpipe: capacity=0 ngoai khoang [64, 16777216]
-[   58.848799] sbpipe: capacity=63 ngoai khoang [64, 16777216]
-[   59.074231] sbpipe: capacity=63 ngoai khoang [64, 16777216]
-[   59.402001] sbpipe: capacity=16777217 ngoai khoang [64, 16777216]
-[   59.644660] sbpipe: capacity=16777217 ngoai khoang [64, 16777216]
-[   59.958727] sbpipe: `-1' invalid for parameter `capacity'
-[   60.153660] sbpipe: `-1' invalid for parameter `capacity'
-[   60.425798] sbpipe: `abc' invalid for parameter `capacity'
-[   60.621433] sbpipe: `abc' invalid for parameter `capacity'
+[   60.920849] sbpipe: capacity=0 khong hop le
+[   61.148430] sbpipe: capacity=0 khong hop le
+[   61.491848] sbpipe: capacity=63 khong hop le
+[   61.714317] sbpipe: capacity=63 khong hop le
+[   62.088934] sbpipe: capacity=16777217 khong hop le
+[   62.329433] sbpipe: capacity=16777217 khong hop le
+[   62.684177] sbpipe: `-1' invalid for parameter `capacity'
+[   62.899341] sbpipe: `-1' invalid for parameter `capacity'
+[   63.236778] sbpipe: `abc' invalid for parameter `capacity'
+[   63.447099] sbpipe: `abc' invalid for parameter `capacity'
 ok - S4 [CT3] capacity khong hop le bi tu choi, khong de lai gi
-[   60.937590] sbpipe: nap xong, major=254 capacity=64
-[   60.969128] sbpipe: da go
-[   61.257073] sbpipe: nap xong, major=254 capacity=841
-[   61.281981] sbpipe: da go
-[   61.625615] sbpipe: nap xong, major=254 capacity=1618
-[   61.659751] sbpipe: da go
-[   61.933834] sbpipe: nap xong, major=254 capacity=2395
-[   61.966576] sbpipe: da go
-[   62.258783] sbpipe: nap xong, major=254 capacity=3172
-[   62.288412] sbpipe: da go
-[   62.542587] sbpipe: nap xong, major=254 capacity=3949
-[   62.588803] sbpipe: da go
-[   62.874182] sbpipe: nap xong, major=254 capacity=4726
-[   62.903004] sbpipe: da go
-[   63.206577] sbpipe: nap xong, major=254 capacity=5503
-[   63.240868] sbpipe: da go
-[   63.549752] sbpipe: nap xong, major=254 capacity=6280
-[   63.584534] sbpipe: da go
-[   63.827237] sbpipe: nap xong, major=254 capacity=7057
-[   63.867305] sbpipe: da go
-[   64.132159] sbpipe: nap xong, major=254 capacity=7834
-[   64.158982] sbpipe: da go
-[   64.440567] sbpipe: nap xong, major=254 capacity=8611
-[   64.479571] sbpipe: da go
-[   64.761424] sbpipe: nap xong, major=254 capacity=9388
-[   64.795821] sbpipe: da go
-[   65.070891] sbpipe: nap xong, major=254 capacity=10165
-[   65.102211] sbpipe: da go
-[   65.368941] sbpipe: nap xong, major=254 capacity=10942
-[   65.406375] sbpipe: da go
-[   65.701450] sbpipe: nap xong, major=254 capacity=11719
-[   65.732057] sbpipe: da go
-[   66.066823] sbpipe: nap xong, major=254 capacity=12496
-[   66.097176] sbpipe: da go
-[   66.410733] sbpipe: nap xong, major=254 capacity=13273
-[   66.438643] sbpipe: da go
-[   66.751872] sbpipe: nap xong, major=254 capacity=14050
-[   66.792194] sbpipe: da go
-[   67.117400] sbpipe: nap xong, major=254 capacity=14827
-[   67.145409] sbpipe: da go
+[   63.800543] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=64)
+[   63.812098] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=64)
+[   63.864838] sbpipe: unregistered
+[   64.213446] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=841)
+[   64.218165] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=841)
+[   64.257454] sbpipe: unregistered
+[   64.552207] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=1618)
+[   64.559594] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=1618)
+[   64.600263] sbpipe: unregistered
+[   64.984629] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=2395)
+[   64.991037] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=2395)
+[   65.043978] sbpipe: unregistered
+[   65.413869] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=3172)
+[   65.419383] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=3172)
+[   65.483423] sbpipe: unregistered
+[   65.782177] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=3949)
+[   65.787360] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=3949)
+[   65.835528] sbpipe: unregistered
+[   66.223786] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=4726)
+[   66.229555] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=4726)
+[   66.278874] sbpipe: unregistered
+[   66.640761] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=5503)
+[   66.650919] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=5503)
+[   66.693219] sbpipe: unregistered
+[   67.032702] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=6280)
+[   67.041209] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=6280)
+[   67.100100] sbpipe: unregistered
+[   67.421524] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=7057)
+[   67.426170] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=7057)
+[   67.474166] sbpipe: unregistered
+[   67.819575] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=7834)
+[   67.825635] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=7834)
+[   67.875556] sbpipe: unregistered
+[   68.223125] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=8611)
+[   68.226926] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=8611)
+[   68.276844] sbpipe: unregistered
+[   68.601967] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=9388)
+[   68.608344] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=9388)
+[   68.653135] sbpipe: unregistered
+[   69.040627] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=10165)
+[   69.048544] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=10165)
+[   69.104732] sbpipe: unregistered
+[   69.445559] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=10942)
+[   69.451544] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=10942)
+[   69.504739] sbpipe: unregistered
+[   69.827804] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=11719)
+[   69.833576] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=11719)
+[   69.881304] sbpipe: unregistered
+[   70.210813] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=12496)
+[   70.217270] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=12496)
+[   70.256039] sbpipe: unregistered
+[   70.626129] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=13273)
+[   70.631415] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=13273)
+[   70.682447] sbpipe: unregistered
+[   71.038471] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=14050)
+[   71.047282] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=14050)
+[   71.099728] sbpipe: unregistered
+[   71.388605] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=14827)
+[   71.392662] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=14827)
+[   71.433224] sbpipe: unregistered
 ok - L3 [HV11] nap/go 20 lan khi ring con du lieu; kmemleak sach
 ## 4. dmesg toan bo lan chay
-#   [   13.321577] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
-#   [   13.327564] Call trace:
-#   [   13.336268] [ BUG: Invalid wait context ]
-#   [   13.340471] Call trace:
-#   [   14.319695] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+#   [   15.243096] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+#   [   15.253124] Call trace:
+#   [   15.265077] [ BUG: Invalid wait context ]
+#   [   15.273202] Call trace:
+#   [   16.238796] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
 not ok - K1 [DD2,DD3] dmesg khong co oops, BUG, WARNING
 # tong: 24 test, dat 6, khong dat 18
 KET QUA: KHONG DAT (S1 R1 R2 R3 W1 W2 W3 W4 N1 N2 N3 P1 P2 C1 C2 C3 C4 K1)
@@ -295,259 +344,304 @@ KET QUA: KHONG DAT (S1 R1 R2 R3 W1 W2 W3 W4 N1 N2 N3 P1 P2 C1 C2 C3 C4 K1)
 [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
 [    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
 [    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
-[    0.000083] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
-[    0.013501] Console: colour dummy device 80x25
-[    0.013990] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
-[    0.014029] ... MAX_LOCKDEP_SUBCLASSES:  8
-[    0.014064] ... MAX_LOCK_DEPTH:          48
-[    0.014093] ... MAX_LOCKDEP_KEYS:        8192
-[    0.014120] ... CLASSHASH_SIZE:          4096
-[    0.014145] ... MAX_LOCKDEP_ENTRIES:     32768
-[    0.014170] ... MAX_LOCKDEP_CHAINS:      65536
-[    0.014193] ... CHAINHASH_SIZE:          32768
-[    0.014216]  memory used by lock dependency info: 6429 kB
-[    0.014240]  memory used for stack traces: 4224 kB
-[    0.014264]  per task-struct memory footprint: 1920 bytes
-[    0.016515] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
-[    0.016746] pid_max: default: 32768 minimum: 301
-[    0.029146] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
-[    0.029307] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
-[    0.053066] VFS: Finished mounting rootfs on nullfs
-[    0.071436] Running RCU synchronous self tests
-[    0.071629] Running RCU synchronous self tests
-[    0.100278] cacheinfo: Unable to detect cache hierarchy for CPU 0
-[    0.154595] rcu: Hierarchical SRCU implementation.
-[    0.154680] rcu: 	Max phase no-delay instances is 1000.
-[    0.191363] smp: Bringing up secondary CPUs ...
-[    0.217480] Detected PIPT I-cache on CPU1
-[    0.220702] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
-[    0.248369] Detected PIPT I-cache on CPU2
-[    0.249700] CPU2: Booted secondary processor 0x0000000002 [0x411fd070]
-[    0.269384] Detected PIPT I-cache on CPU3
-[    0.270480] CPU3: Booted secondary processor 0x0000000003 [0x411fd070]
-[    0.273431] smp: Brought up 1 node, 4 CPUs
-[    0.273518] SMP: Total of 4 processors activated.
-[    0.273575] CPU: All CPU(s) started at EL1
-[    0.273705] CPU features: detected: 32-bit EL0 Support
-[    0.273766] CPU features: detected: CRC32 instructions
-[    0.314576] alternatives: applying system-wide alternatives
-[    0.430634] Memory: 1281564K/1572864K available (5120K kernel code, 5334K rwdata, 2156K rodata, 2624K init, 15583K bss, 284324K reserved, 0K cma-reserved)
-[    0.477525] devtmpfs: initialized
-[    0.698796] Running RCU synchronous self tests
-[    0.701620] Running RCU synchronous self tests
-[    0.710072] Running RCU Tasks wait API self tests
-[    0.823692] Running RCU Tasks Trace wait API self tests
-[    0.840202] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
-[    0.844101] posixtimers hash table entries: 2048 (order: 6, 147456 bytes, linear)
-[    0.846744] futex hash table entries: 1024 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
-[    0.847183] 25008 pages in range for non-PLT usage
-[    0.847277] 516528 pages in range for PLT usage
-[    0.865381] Callback from call_rcu_tasks_trace() invoked.
-[    0.892582] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
-[    0.910214] ASID allocator initialised with 65536 entries
-[    0.914729] Serial: AMBA PL011 UART driver
-[    0.942361] Callback from call_rcu_tasks() invoked.
-[    1.128026] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
-[    1.136637] printk: console [ttyAMA0] enabled
-[    1.284795] clocksource: Switched to clocksource arch_sys_counter
-[    1.840578] Unpacking initramfs...
-[    1.864381] workingset: timestamp_bits=62 max_order=19 bucket_order=0
-[    1.976786] rtc-pl031 9010000.pl031: registered as rtc0
-[    1.978085] rtc-pl031 9010000.pl031: setting system clock to 2026-12-16T16:32:45 UTC (1797438765)
-[    2.485976] Freeing initrd memory: 1552K
-[    2.918007] kmemleak: Kernel memory leak detector initialized (mem pool available: 15645)
-[    2.936092] clk: Disabling unused clocks
-[    3.017213] Freeing unused kernel memory: 2624K
-[    3.019296] Run /init as init process
-[    3.019913]   with arguments:
-[    3.020051]     /init
-[    3.020149]   with environment:
-[    3.020229]     HOME=/
-[    3.020314]     TERM=linux
-[    3.020422]     sbjob=test
-[    3.985723] sbpipe-test-60-1797438767
-[   13.005646] sbpipe: loading out-of-tree module taints kernel.
-[   13.051118] sbpipe: nap xong, major=254 capacity=4096
-[   13.321577] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
-[   13.321890] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 76, name: sbtest
-[   13.321999] preempt_count: 1, expected: 0
-[   13.322084] RCU nest depth: 0, expected: 0
-[   13.322179] 2 locks held by sbtest/76:
-[   13.322254]  #0: ffff800079e522e0 (&sb->lock){+.+.}-{4:4}, at: sbpipe_read+0x1e0/0x408 [sbpipe]
-[   13.325745]  #1: ffff800079e52578 (bad_spin){+.+.}-{3:3}, at: sbpipe_read+0x2a4/0x408 [sbpipe]
-[   13.326947] CPU: 0 UID: 0 PID: 76 Comm: sbtest Tainted: G           O        7.0.0-sbp-lockdep #1 PREEMPT 
-[   13.327239] Tainted: [O]=OOT_MODULE
-[   13.327289] Hardware name: linux,dummy-virt (DT)
-[   13.327564] Call trace:
-[   13.327678]  show_stack+0x14/0x1c (C)
-[   13.328180]  dump_stack_lvl+0xb0/0xc0
-[   13.328268]  dump_stack+0x18/0x20
-[   13.328361]  __might_resched+0x204/0x328
-[   13.328446]  __might_sleep+0x68/0xbc
-[   13.328692]  __might_fault+0x50/0xbc
-[   13.328773]  sbpipe_read+0x2c8/0x408 [sbpipe]
-[   13.329030]  vfs_read+0x140/0x364
-[   13.329179]  ksys_read+0x144/0x174
-[   13.329276]  __arm64_sys_read+0x40/0x50
-[   13.329388]  invoke_syscall.constprop.0+0x5c/0x12c
-[   13.329470]  do_el0_svc+0x74/0x104
-[   13.329538]  el0_svc+0x38/0x1ac
-[   13.329598]  el0t_64_sync_handler+0x98/0xdc
-[   13.330323]  el0t_64_sync+0x154/0x158
-[   13.331314] 
-[   13.336100] =============================
-[   13.336268] [ BUG: Invalid wait context ]
-[   13.336466] 7.0.0-sbp-lockdep #1 Tainted: G        W  O       
-[   13.336738] -----------------------------
-[   13.336918] sbtest/76 is trying to lock:
-[   13.337060] ffff000003d0eff8 (&mm->mmap_lock){++++}-{4:4}, at: __might_fault+0x60/0xbc
-[   13.337634] other info that might help us debug this:
-[   13.337856] context-{5:5}
-[   13.338480] 2 locks held by sbtest/76:
-[   13.338730]  #0: ffff800079e522e0 (&sb->lock){+.+.}-{4:4}, at: sbpipe_read+0x1e0/0x408 [sbpipe]
-[   13.339199]  #1: ffff800079e52578 (bad_spin){+.+.}-{3:3}, at: sbpipe_read+0x2a4/0x408 [sbpipe]
-[   13.339690] stack backtrace:
-[   13.339849] CPU: 0 UID: 0 PID: 76 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
-[   13.340126] Tainted: [W]=WARN, [O]=OOT_MODULE
-[   13.340278] Hardware name: linux,dummy-virt (DT)
-[   13.340471] Call trace:
-[   13.340603]  show_stack+0x14/0x1c (C)
-[   13.340794]  dump_stack_lvl+0x84/0xc0
-[   13.340985]  dump_stack+0x18/0x20
-[   13.341168]  __lock_acquire+0x8e4/0x1eec
-[   13.341374]  lock_acquire+0x380/0x3e4
-[   13.341553]  __might_fault+0x90/0xbc
-[   13.341740]  sbpipe_read+0x2c8/0x408 [sbpipe]
-[   13.341948]  vfs_read+0x140/0x364
-[   13.342130]  ksys_read+0x144/0x174
-[   13.342311]  __arm64_sys_read+0x40/0x50
-[   13.342519]  invoke_syscall.constprop.0+0x5c/0x12c
-[   13.342726]  do_el0_svc+0x74/0x104
-[   13.342906]  el0_svc+0x38/0x1ac
-[   13.343541]  el0t_64_sync_handler+0x98/0xdc
-[   13.343754]  el0t_64_sync+0x154/0x158
-[   14.319695] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
-[   14.319944] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 78, name: sbtest
-[   14.320035] preempt_count: 1, expected: 0
-[   14.320109] RCU nest depth: 0, expected: 0
-[   14.320210] INFO: lockdep is turned off.
-[   14.320285] CPU: 2 UID: 0 PID: 78 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
-[   14.320405] Tainted: [W]=WARN, [O]=OOT_MODULE
-[   14.320435] Hardware name: linux,dummy-virt (DT)
-[   14.320468] Call trace:
-[   14.320491]  show_stack+0x14/0x1c (C)
-[   14.320685]  dump_stack_lvl+0xb0/0xc0
-[   14.320805]  dump_stack+0x18/0x20
-[   14.320901]  __might_resched+0x204/0x328
-[   14.320987]  __might_sleep+0x68/0xbc
-[   14.321087]  __might_fault+0x50/0xbc
-[   14.321168]  sbpipe_read+0x2c8/0x408 [sbpipe]
-[   14.321285]  vfs_read+0x140/0x364
-[   14.321394]  ksys_read+0x144/0x174
-[   14.321460]  __arm64_sys_read+0x40/0x50
-[   14.321525]  invoke_syscall.constprop.0+0x5c/0x12c
-[   14.321594]  do_el0_svc+0x74/0x104
-[   14.321653]  el0_svc+0x38/0x1ac
-[   14.321704]  el0t_64_sync_handler+0x98/0xdc
-[   14.321763]  el0t_64_sync+0x154/0x158
-[   35.234194] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
-[   35.235935] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 83, name: sbtest
-[   35.236047] preempt_count: 1, expected: 0
-[   35.236081] RCU nest depth: 0, expected: 0
-[   35.236112] INFO: lockdep is turned off.
-[   35.236177] CPU: 2 UID: 0 PID: 83 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
-[   35.236253] Tainted: [W]=WARN, [O]=OOT_MODULE
-[   35.236280] Hardware name: linux,dummy-virt (DT)
-[   35.236311] Call trace:
-[   35.236366]  show_stack+0x14/0x1c (C)
-[   35.236495]  dump_stack_lvl+0xb0/0xc0
-[   35.236576]  dump_stack+0x18/0x20
-[   35.236642]  __might_resched+0x204/0x328
-[   35.236706]  __might_sleep+0x68/0xbc
-[   35.236784]  __might_fault+0x50/0xbc
-[   35.236849]  sbpipe_read+0x2c8/0x408 [sbpipe]
-[   35.236965]  vfs_read+0x140/0x364
-[   35.237030]  ksys_read+0x144/0x174
-[   35.237091]  __arm64_sys_read+0x40/0x50
-[   35.237152]  invoke_syscall.constprop.0+0x5c/0x12c
-[   35.237215]  do_el0_svc+0x74/0x104
-[   35.237284]  el0_svc+0x38/0x1ac
-[   35.237379]  el0t_64_sync_handler+0x98/0xdc
-[   35.237444]  el0t_64_sync+0x154/0x158
-[   55.245643] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
-[   55.245884] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 84, name: sbtest
-[   55.245971] preempt_count: 1, expected: 0
-[   55.246035] RCU nest depth: 0, expected: 0
-[   55.246071] INFO: lockdep is turned off.
-[   55.246125] CPU: 0 UID: 0 PID: 84 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
-[   55.246198] Tainted: [W]=WARN, [O]=OOT_MODULE
-[   55.246254] Hardware name: linux,dummy-virt (DT)
-[   55.246297] Call trace:
-[   55.246323]  show_stack+0x14/0x1c (C)
-[   55.246463]  dump_stack_lvl+0xb0/0xc0
-[   55.246539]  dump_stack+0x18/0x20
-[   55.246606]  __might_resched+0x204/0x328
-[   55.246672]  __might_sleep+0x68/0xbc
-[   55.246732]  __might_fault+0x50/0xbc
-[   55.246795]  sbpipe_read+0x2c8/0x408 [sbpipe]
-[   55.246892]  vfs_read+0x140/0x364
-[   55.246958]  ksys_read+0x144/0x174
-[   55.247056]  __arm64_sys_read+0x40/0x50
-[   55.247128]  invoke_syscall.constprop.0+0x5c/0x12c
-[   55.247198]  do_el0_svc+0x74/0x104
-[   55.247258]  el0_svc+0x38/0x1ac
-[   55.247310]  el0t_64_sync_handler+0x98/0xdc
-[   55.247890]  el0t_64_sync+0x154/0x158
-[   58.003988] sbpipe: da go
-[   58.313794] sbpipe: capacity=0 ngoai khoang [64, 16777216]
-[   58.523073] sbpipe: capacity=0 ngoai khoang [64, 16777216]
-[   58.848799] sbpipe: capacity=63 ngoai khoang [64, 16777216]
-[   59.074231] sbpipe: capacity=63 ngoai khoang [64, 16777216]
-[   59.402001] sbpipe: capacity=16777217 ngoai khoang [64, 16777216]
-[   59.644660] sbpipe: capacity=16777217 ngoai khoang [64, 16777216]
-[   59.958727] sbpipe: `-1' invalid for parameter `capacity'
-[   60.153660] sbpipe: `-1' invalid for parameter `capacity'
-[   60.425798] sbpipe: `abc' invalid for parameter `capacity'
-[   60.621433] sbpipe: `abc' invalid for parameter `capacity'
-[   60.937590] sbpipe: nap xong, major=254 capacity=64
-[   60.969128] sbpipe: da go
-[   61.257073] sbpipe: nap xong, major=254 capacity=841
-[   61.281981] sbpipe: da go
-[   61.625615] sbpipe: nap xong, major=254 capacity=1618
-[   61.659751] sbpipe: da go
-[   61.933834] sbpipe: nap xong, major=254 capacity=2395
-[   61.966576] sbpipe: da go
-[   62.258783] sbpipe: nap xong, major=254 capacity=3172
-[   62.288412] sbpipe: da go
-[   62.542587] sbpipe: nap xong, major=254 capacity=3949
-[   62.588803] sbpipe: da go
-[   62.874182] sbpipe: nap xong, major=254 capacity=4726
-[   62.903004] sbpipe: da go
-[   63.206577] sbpipe: nap xong, major=254 capacity=5503
-[   63.240868] sbpipe: da go
-[   63.549752] sbpipe: nap xong, major=254 capacity=6280
-[   63.584534] sbpipe: da go
-[   63.827237] sbpipe: nap xong, major=254 capacity=7057
-[   63.867305] sbpipe: da go
-[   64.132159] sbpipe: nap xong, major=254 capacity=7834
-[   64.158982] sbpipe: da go
-[   64.440567] sbpipe: nap xong, major=254 capacity=8611
-[   64.479571] sbpipe: da go
-[   64.761424] sbpipe: nap xong, major=254 capacity=9388
-[   64.795821] sbpipe: da go
-[   65.070891] sbpipe: nap xong, major=254 capacity=10165
-[   65.102211] sbpipe: da go
-[   65.368941] sbpipe: nap xong, major=254 capacity=10942
-[   65.406375] sbpipe: da go
-[   65.701450] sbpipe: nap xong, major=254 capacity=11719
-[   65.732057] sbpipe: da go
-[   66.066823] sbpipe: nap xong, major=254 capacity=12496
-[   66.097176] sbpipe: da go
-[   66.410733] sbpipe: nap xong, major=254 capacity=13273
-[   66.438643] sbpipe: da go
-[   66.751872] sbpipe: nap xong, major=254 capacity=14050
-[   66.792194] sbpipe: da go
-[   67.117400] sbpipe: nap xong, major=254 capacity=14827
-[   67.145409] sbpipe: da go
+[    0.000091] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.012883] Console: colour dummy device 80x25
+[    0.013440] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.013488] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.013521] ... MAX_LOCK_DEPTH:          48
+[    0.013549] ... MAX_LOCKDEP_KEYS:        8192
+[    0.013574] ... CLASSHASH_SIZE:          4096
+[    0.013598] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.013621] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.013644] ... CHAINHASH_SIZE:          32768
+[    0.013666]  memory used by lock dependency info: 6429 kB
+[    0.013688]  memory used for stack traces: 4224 kB
+[    0.013710]  per task-struct memory footprint: 1920 bytes
+[    0.016043] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.016298] pid_max: default: 32768 minimum: 301
+[    0.030698] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.030858] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.053929] VFS: Finished mounting rootfs on nullfs
+[    0.072144] Running RCU synchronous self tests
+[    0.072358] Running RCU synchronous self tests
+[    0.100880] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.151843] rcu: Hierarchical SRCU implementation.
+[    0.151943] rcu: 	Max phase no-delay instances is 1000.
+[    0.192085] smp: Bringing up secondary CPUs ...
+[    0.225608] Detected PIPT I-cache on CPU1
+[    0.227851] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
+[    0.260160] Detected PIPT I-cache on CPU2
+[    0.261343] CPU2: Booted secondary processor 0x0000000002 [0x411fd070]
+[    0.285188] Detected PIPT I-cache on CPU3
+[    0.286453] CPU3: Booted secondary processor 0x0000000003 [0x411fd070]
+[    0.289518] smp: Brought up 1 node, 4 CPUs
+[    0.289653] SMP: Total of 4 processors activated.
+[    0.289725] CPU: All CPU(s) started at EL1
+[    0.289897] CPU features: detected: 32-bit EL0 Support
+[    0.290002] CPU features: detected: CRC32 instructions
+[    0.341613] alternatives: applying system-wide alternatives
+[    0.508563] Memory: 1281564K/1572864K available (5120K kernel code, 5334K rwdata, 2156K rodata, 2624K init, 15583K bss, 284324K reserved, 0K cma-reserved)
+[    0.563108] devtmpfs: initialized
+[    0.847551] Running RCU synchronous self tests
+[    0.853164] Running RCU synchronous self tests
+[    0.866953] Running RCU Tasks wait API self tests
+[    0.883605] Running RCU Tasks Trace wait API self tests
+[    0.906744] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.913474] posixtimers hash table entries: 2048 (order: 6, 147456 bytes, linear)
+[    0.917926] futex hash table entries: 1024 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.918169] 25008 pages in range for non-PLT usage
+[    0.918270] 516528 pages in range for PLT usage
+[    0.938246] Callback from call_rcu_tasks_trace() invoked.
+[    0.977015] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    1.004296] ASID allocator initialised with 65536 entries
+[    1.010028] Serial: AMBA PL011 UART driver
+[    1.011122] Callback from call_rcu_tasks() invoked.
+[    1.233395] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    1.253171] printk: console [ttyAMA0] enabled
+[    1.419416] clocksource: Switched to clocksource arch_sys_counter
+[    2.200903] Unpacking initramfs...
+[    2.233007] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[    2.388218] rtc-pl031 9010000.pl031: registered as rtc0
+[    2.391562] rtc-pl031 9010000.pl031: setting system clock to 2026-12-23T03:33:49 UTC (1797996829)
+[    2.890234] Freeing initrd memory: 1552K
+[    3.627298] kmemleak: Kernel memory leak detector initialized (mem pool available: 15645)
+[    3.652928] clk: Disabling unused clocks
+[    3.769353] Freeing unused kernel memory: 2624K
+[    3.772362] Run /init as init process
+[    3.772639]   with arguments:
+[    3.772755]     /init
+[    3.772862]   with environment:
+[    3.772957]     HOME=/
+[    3.773047]     TERM=linux
+[    3.773090]     sbjob=test
+[    5.164965] sbpipe-test-62-1797996832
+[   14.834870] sbpipe: loading out-of-tree module taints kernel.
+[   14.879165] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=4096)
+[   14.882587] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=4096)
+[   15.243096] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+[   15.243513] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 78, name: sbtest
+[   15.243697] preempt_count: 1, expected: 0
+[   15.243879] RCU nest depth: 0, expected: 0
+[   15.244061] 2 locks held by sbtest/78:
+[   15.244153]  #0: ffff800079e522f8 (&devices[i].lock){+.+.}-{4:4}, at: sbpipe_read+0x1e8/0x418 [sbpipe]
+[   15.249874]  #1: ffff800079e52578 (bad_spin){+.+.}-{3:3}, at: sbpipe_read+0x2ac/0x418 [sbpipe]
+[   15.252499] CPU: 3 UID: 0 PID: 78 Comm: sbtest Tainted: G           O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   15.252782] Tainted: [O]=OOT_MODULE
+[   15.252839] Hardware name: linux,dummy-virt (DT)
+[   15.253124] Call trace:
+[   15.253267]  show_stack+0x14/0x1c (C)
+[   15.253769]  dump_stack_lvl+0xb0/0xc0
+[   15.254295]  dump_stack+0x18/0x20
+[   15.254385]  __might_resched+0x204/0x328
+[   15.254469]  __might_sleep+0x68/0xbc
+[   15.254544]  __might_fault+0x50/0xbc
+[   15.254626]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   15.255191]  vfs_read+0x140/0x364
+[   15.255370]  ksys_read+0x144/0x174
+[   15.255457]  __arm64_sys_read+0x40/0x50
+[   15.255568]  invoke_syscall.constprop.0+0x5c/0x12c
+[   15.255661]  do_el0_svc+0x74/0x104
+[   15.257371]  el0_svc+0x38/0x1ac
+[   15.257470]  el0t_64_sync_handler+0x98/0xdc
+[   15.257551]  el0t_64_sync+0x154/0x158
+[   15.258628] 
+[   15.264740] =============================
+[   15.265077] [ BUG: Invalid wait context ]
+[   15.265437] 7.0.0-sbp-lockdep #1 Tainted: G        W  O       
+[   15.266201] -----------------------------
+[   15.267161] sbtest/78 is trying to lock:
+[   15.267493] ffff00000347c578 (&mm->mmap_lock){++++}-{4:4}, at: __might_fault+0x60/0xbc
+[   15.269089] other info that might help us debug this:
+[   15.269883] context-{5:5}
+[   15.270182] 2 locks held by sbtest/78:
+[   15.271316]  #0: ffff800079e522f8 (&devices[i].lock){+.+.}-{4:4}, at: sbpipe_read+0x1e8/0x418 [sbpipe]
+[   15.271882]  #1: ffff800079e52578 (bad_spin){+.+.}-{3:3}, at: sbpipe_read+0x2ac/0x418 [sbpipe]
+[   15.272412] stack backtrace:
+[   15.272574] CPU: 3 UID: 0 PID: 78 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   15.272864] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   15.273036] Hardware name: linux,dummy-virt (DT)
+[   15.273202] Call trace:
+[   15.273324]  show_stack+0x14/0x1c (C)
+[   15.273523]  dump_stack_lvl+0x84/0xc0
+[   15.274057]  dump_stack+0x18/0x20
+[   15.274435]  __lock_acquire+0x8e4/0x1eec
+[   15.274639]  lock_acquire+0x380/0x3e4
+[   15.274840]  __might_fault+0x90/0xbc
+[   15.275059]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   15.275806]  vfs_read+0x140/0x364
+[   15.276094]  ksys_read+0x144/0x174
+[   15.276317]  __arm64_sys_read+0x40/0x50
+[   15.276530]  invoke_syscall.constprop.0+0x5c/0x12c
+[   15.276770]  do_el0_svc+0x74/0x104
+[   15.277056]  el0_svc+0x38/0x1ac
+[   15.277272]  el0t_64_sync_handler+0x98/0xdc
+[   15.277466]  el0t_64_sync+0x154/0x158
+[   16.238796] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+[   16.239128] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 80, name: sbtest
+[   16.239262] preempt_count: 1, expected: 0
+[   16.239367] RCU nest depth: 0, expected: 0
+[   16.239450] INFO: lockdep is turned off.
+[   16.239534] CPU: 3 UID: 0 PID: 80 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   16.239636] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   16.239671] Hardware name: linux,dummy-virt (DT)
+[   16.239732] Call trace:
+[   16.239785]  show_stack+0x14/0x1c (C)
+[   16.239934]  dump_stack_lvl+0xb0/0xc0
+[   16.240072]  dump_stack+0x18/0x20
+[   16.240165]  __might_resched+0x204/0x328
+[   16.240268]  __might_sleep+0x68/0xbc
+[   16.240367]  __might_fault+0x50/0xbc
+[   16.240474]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   16.240603]  vfs_read+0x140/0x364
+[   16.240693]  ksys_read+0x144/0x174
+[   16.240769]  __arm64_sys_read+0x40/0x50
+[   16.240857]  invoke_syscall.constprop.0+0x5c/0x12c
+[   16.240950]  do_el0_svc+0x74/0x104
+[   16.241049]  el0_svc+0x38/0x1ac
+[   16.241116]  el0t_64_sync_handler+0x98/0xdc
+[   16.241202]  el0t_64_sync+0x154/0x158
+[   17.239049] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+[   17.239333] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 80, name: sbtest
+[   17.239429] preempt_count: 1, expected: 0
+[   17.239502] RCU nest depth: 0, expected: 0
+[   17.239581] INFO: lockdep is turned off.
+[   17.239686] CPU: 3 UID: 0 PID: 80 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   17.239773] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   17.239803] Hardware name: linux,dummy-virt (DT)
+[   17.239836] Call trace:
+[   17.239859]  show_stack+0x14/0x1c (C)
+[   17.239967]  dump_stack_lvl+0xb0/0xc0
+[   17.240088]  dump_stack+0x18/0x20
+[   17.240179]  __might_resched+0x204/0x328
+[   17.240253]  __might_sleep+0x68/0xbc
+[   17.240319]  __might_fault+0x50/0xbc
+[   17.240391]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   17.240497]  vfs_read+0x140/0x364
+[   17.240569]  ksys_read+0x144/0x174
+[   17.240642]  __arm64_sys_read+0x40/0x50
+[   17.240710]  invoke_syscall.constprop.0+0x5c/0x12c
+[   17.240783]  do_el0_svc+0x74/0x104
+[   17.240848]  el0_svc+0x38/0x1ac
+[   17.240903]  el0t_64_sync_handler+0x98/0xdc
+[   17.240965]  el0t_64_sync+0x154/0x158
+[   37.604186] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+[   37.604506] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 85, name: sbtest
+[   37.604631] preempt_count: 1, expected: 0
+[   37.604702] RCU nest depth: 0, expected: 0
+[   37.604773] INFO: lockdep is turned off.
+[   37.604862] CPU: 3 UID: 0 PID: 85 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   37.604944] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   37.604973] Hardware name: linux,dummy-virt (DT)
+[   37.605055] Call trace:
+[   37.605083]  show_stack+0x14/0x1c (C)
+[   37.605495]  dump_stack_lvl+0xb0/0xc0
+[   37.606215]  dump_stack+0x18/0x20
+[   37.606547]  __might_resched+0x204/0x328
+[   37.606737]  __might_sleep+0x68/0xbc
+[   37.606812]  __might_fault+0x50/0xbc
+[   37.606884]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   37.607230]  vfs_read+0x140/0x364
+[   37.608356]  ksys_read+0x144/0x174
+[   37.608469]  __arm64_sys_read+0x40/0x50
+[   37.608538]  invoke_syscall.constprop.0+0x5c/0x12c
+[   37.608613]  do_el0_svc+0x74/0x104
+[   37.608677]  el0_svc+0x38/0x1ac
+[   37.608736]  el0t_64_sync_handler+0x98/0xdc
+[   37.608797]  el0t_64_sync+0x154/0x158
+[   57.628147] BUG: sleeping function called from invalid context at /home/claude/dl/src/linux-source-7.0.0/include/linux/uaccess.h:201
+[   57.628691] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 86, name: sbtest
+[   57.629336] preempt_count: 1, expected: 0
+[   57.629395] RCU nest depth: 0, expected: 0
+[   57.629435] INFO: lockdep is turned off.
+[   57.629501] CPU: 1 UID: 0 PID: 86 Comm: sbtest Tainted: G        W  O        7.0.0-sbp-lockdep #1 PREEMPT 
+[   57.629602] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   57.629635] Hardware name: linux,dummy-virt (DT)
+[   57.629671] Call trace:
+[   57.629696]  show_stack+0x14/0x1c (C)
+[   57.629849]  dump_stack_lvl+0xb0/0xc0
+[   57.629946]  dump_stack+0x18/0x20
+[   57.630062]  __might_resched+0x204/0x328
+[   57.630146]  __might_sleep+0x68/0xbc
+[   57.630219]  __might_fault+0x50/0xbc
+[   57.630294]  sbpipe_read+0x2d4/0x418 [sbpipe]
+[   57.630441]  vfs_read+0x140/0x364
+[   57.630520]  ksys_read+0x144/0x174
+[   57.630606]  __arm64_sys_read+0x40/0x50
+[   57.630682]  invoke_syscall.constprop.0+0x5c/0x12c
+[   57.630761]  do_el0_svc+0x74/0x104
+[   57.630836]  el0_svc+0x38/0x1ac
+[   57.630897]  el0t_64_sync_handler+0x98/0xdc
+[   57.630965]  el0t_64_sync+0x154/0x158
+[   60.632573] sbpipe: unregistered
+[   60.920849] sbpipe: capacity=0 khong hop le
+[   61.148430] sbpipe: capacity=0 khong hop le
+[   61.491848] sbpipe: capacity=63 khong hop le
+[   61.714317] sbpipe: capacity=63 khong hop le
+[   62.088934] sbpipe: capacity=16777217 khong hop le
+[   62.329433] sbpipe: capacity=16777217 khong hop le
+[   62.684177] sbpipe: `-1' invalid for parameter `capacity'
+[   62.899341] sbpipe: `-1' invalid for parameter `capacity'
+[   63.236778] sbpipe: `abc' invalid for parameter `capacity'
+[   63.447099] sbpipe: `abc' invalid for parameter `capacity'
+[   63.800543] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=64)
+[   63.812098] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=64)
+[   63.864838] sbpipe: unregistered
+[   64.213446] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=841)
+[   64.218165] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=841)
+[   64.257454] sbpipe: unregistered
+[   64.552207] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=1618)
+[   64.559594] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=1618)
+[   64.600263] sbpipe: unregistered
+[   64.984629] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=2395)
+[   64.991037] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=2395)
+[   65.043978] sbpipe: unregistered
+[   65.413869] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=3172)
+[   65.419383] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=3172)
+[   65.483423] sbpipe: unregistered
+[   65.782177] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=3949)
+[   65.787360] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=3949)
+[   65.835528] sbpipe: unregistered
+[   66.223786] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=4726)
+[   66.229555] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=4726)
+[   66.278874] sbpipe: unregistered
+[   66.640761] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=5503)
+[   66.650919] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=5503)
+[   66.693219] sbpipe: unregistered
+[   67.032702] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=6280)
+[   67.041209] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=6280)
+[   67.100100] sbpipe: unregistered
+[   67.421524] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=7057)
+[   67.426170] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=7057)
+[   67.474166] sbpipe: unregistered
+[   67.819575] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=7834)
+[   67.825635] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=7834)
+[   67.875556] sbpipe: unregistered
+[   68.223125] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=8611)
+[   68.226926] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=8611)
+[   68.276844] sbpipe: unregistered
+[   68.601967] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=9388)
+[   68.608344] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=9388)
+[   68.653135] sbpipe: unregistered
+[   69.040627] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=10165)
+[   69.048544] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=10165)
+[   69.104732] sbpipe: unregistered
+[   69.445559] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=10942)
+[   69.451544] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=10942)
+[   69.504739] sbpipe: unregistered
+[   69.827804] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=11719)
+[   69.833576] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=11719)
+[   69.881304] sbpipe: unregistered
+[   70.210813] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=12496)
+[   70.217270] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=12496)
+[   70.256039] sbpipe: unregistered
+[   70.626129] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=13273)
+[   70.631415] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=13273)
+[   70.682447] sbpipe: unregistered
+[   71.038471] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=14050)
+[   71.047282] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=14050)
+[   71.099728] sbpipe: unregistered
+[   71.388605] sbpipe: registered sbpipe0 (major=254, minor=0, capacity=14827)
+[   71.392662] sbpipe: registered sbpipe1 (major=254, minor=1, capacity=14827)
+[   71.433224] sbpipe: unregistered
 === HET ===
-[   83.952055] reboot: Power down
+[   89.727229] reboot: Power down

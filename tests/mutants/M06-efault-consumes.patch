@@ -1,14 +1,14 @@
-EFAULT van tieu thu du lieu
+Loi EFAULT nhung van xoa du lieu
 
 --- a/sbpipe.c
 +++ b/sbpipe.c
-@@ -181,6 +181,8 @@
- 	n = min_t(size_t, len, sb_used(sb));
- 	ret = sb_peek(sb, ubuf, n);
+@@ -175,6 +175,8 @@
+ 
+ 	ret = sb_copy_out(dev, buf, count);
 -	if (ret)
 +	if (ret) {
-+		WRITE_ONCE(sb->rpos, sb->rpos + n);
++		WRITE_ONCE(dev->rpos, dev->rpos + count);
  		goto out;
 +	}
  
- 	WRITE_ONCE(sb->rpos, sb->rpos + n);
+ 	WRITE_ONCE(dev->rpos, dev->rpos + count);
